@@ -29,9 +29,14 @@ export function resuelta(M, p, e0) {
 const paso = (t, c) => `<li><p><b>${html(t)}</b></p>${c}</li>`;
 /** Primera mitad de una sustitución entre dos subestructuras: se despeja una incógnita y todavía no hay valor. */
 export const despejada = (M, a) => `<p>${html(`Tiene dos incógnitas, ${a.incognita} y ${a.de}. Se despeja ${a.incognita} para sustituirla en otra ecuación que tenga esas mismas dos.`)}</p>${planteada(a)}${a.aislada ? eq(a.aislada) : ''}<div class="res">${html(a.despeje)}</div>`;
-/** Segunda mitad: rels son las relaciones abiertas; b, la ecuación en la que se sustituyen. */
-export function sustituida(M, rels, b) {
-  const usa = rels.filter(a => b.e.terminos.some(t => t.f.inc === a.incognita)), us = usa.map(a => a.incognita), tb = sinCero(b.titulo), x = b.incognita, a = usa[0], nota = lectura(M, b), dos = usa.length > 1;
+/** Relaciones abiertas que de verdad se sustituyen en la ecuación b: su incógnita aparece en ella. */
+export const sustituidasEn = (rels, b) => rels.filter(a => b.e.terminos.some(t => t.f.inc === a.incognita));
+/** Segunda mitad: rels son las relaciones abiertas; b, la ecuación en la que se sustituyen; e0, lo que se sabía antes.
+ *  Si b da su incógnita sin sustituir nada, el valor se lleva después a la relación. */
+export function sustituida(M, rels, b, e0) {
+  const usa = sustituidasEn(rels, b);
+  if (!usa.length) return `${resuelta(M, b, e0)}<p>${html(`${tx.lista(b.arrastra.map(q => q.inc))} ya ${b.arrastra.length > 1 ? 'estaban' : 'estaba'} en función de ${b.incognita}. Con ese valor se ${b.arrastra.length > 1 ? 'obtienen' : 'obtiene'}:`)}</p>${b.arrastra.map(q => `<div class="res">${html(q.texto + (q.valor ? ' ' + unidadDe(q.inc) : ''))}</div>`).join('')}`;
+  const us = usa.map(a => a.incognita), tb = sinCero(b.titulo), x = b.incognita, a = usa[0], nota = lectura(M, b), dos = usa.length > 1;
   const propia = b.e.terminos.some(t => t.f.inc === x); // si no, x solo entra al sustituir
   return `<ol class="sus">${[
     paso(dos || !propia ? `${tb} tiene ${dos ? 'dos incógnitas' : 'una incógnita'}, ${tx.lista(us)}, que ya ${dos ? 'están' : 'está'} en función de ${x}.` : `${tb} tiene dos incógnitas, ${us[0]} y ${x}, las mismas que ${sinCero(a.titulo)} ${tx.en(a.e.solido)}.`, `${planteada({ ...b, numeros: b.previa })}${usa.map(q => `<div class="res">${html(q.despeje)}</div>`).join('')}`),

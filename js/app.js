@@ -14,7 +14,7 @@ import { axiles } from './dibujo/resultados.js';
 import { html, esc } from './dibujo/svg.js';
 import { fmt, unidadDe } from './comun/numeros.js';
 import * as tx from './textos/es.js';
-import { despejada, mayus, nombreParte, planteada, porque, resuelta, sinCero, sustitucion, sustituida } from './vista/ecuaciones.js';
+import { despejada, mayus, nombreParte, planteada, porque, resuelta, sinCero, sustitucion, sustituida, sustituidasEn } from './vista/ecuaciones.js';
 import { extras as crearExtras } from './vista/extras.js';
 import { ampliar, escuchaAmpliar, figura } from './vista/figura.js';
 import { iniciarTema } from './vista/tema.js';
@@ -37,11 +37,12 @@ export function iniciar(raiz, { motor = null } = {}) {
   // pasos: ecuaciones resueltas («~»: deja una incógnita en función de otra) y, con «@», los resultados ya vistos.
   // desde: dónde empieza lo que hay en la mesa; lo anterior queda recogido encima.
   // parte, vistas y activa: lo que está aislado, ecuaciones a la vista y la que se dibuja.
+  // vuelta: pasos que había al volver a la misma subestructura.
   // eligiendo: se ha vuelto al dibujo para cambiar, sin soltar todavía lo aislado.
-  const est = { id: ejercicios[0].id, pasos: [], desde: 0, pregunta: 'todo', parte: null, vistas: [], activa: null, eligiendo: false };
+  const est = { id: ejercicios[0].id, pasos: [], desde: 0, pregunta: 'todo', parte: null, vistas: [], activa: null, eligiendo: false, vuelta: 0 };
   const dir = decodeURIComponent(location.hash.slice(1)); if (ejercicios.some(e => e.id === dir)) est.id = dir;
   let M = abre(est.id); const clave = () => 'compuestas.pasos.' + est.id;
-  const vacia = () => { est.parte = est.activa = null; est.vistas = []; est.eligiendo = false; };
+  const vacia = () => { est.parte = est.activa = null; est.vistas = []; est.eligiendo = false; est.vuelta = 0; };
   const recupera = () => { const p = memoria.lee(clave()); est.pasos = Array.isArray(p) && p.every(x => typeof x === 'string' && valido(x)) ? p : []; est.desde = est.pasos.length; vacia(); };
 
   // --- qué se pide y qué falta ---
@@ -90,11 +91,13 @@ export function iniciar(raiz, { motor = null } = {}) {
   function grupos(lista) {
     const g = []; lista.forEach((x, i) => { const u = g.at(-1); if (!esExtra(x) && u && u.s === solidoDe(x)) u.ids.push(x); else g.push({ s: esExtra(x) ? null : solidoDe(x), x, ids: [x], n: i }); }); return g;
   }
+  /** Dos ecuaciones que se combinan: de la primera se despeja una incógnita que se sustituye en la segunda. */
+  const juntas = ([a, b]) => b.arrastra?.length > 0 && sustituidasEn([a], b).length > 0;
   /** Ecuaciones resueltas de un grupo: cada una con lo que se sabía antes; las de una sustitución, juntas. */
   function resueltas(ids, antes) {
-    const out = []; for (let i = 0; i < ids.length; i++) { const e0 = estado([...antes, ...ids.slice(0, i)]), rel = ids[i].endsWith('~'), dos = rel && !e0.rel.size && i + 1 < ids.length && estado([...antes, ...ids.slice(0, i + 2)]).pasos.at(-1).arrastra?.length > 0, l = estado([...antes, ...ids.slice(0, i + (dos ? 2 : 1))]).pasos; out.push(dos ? { ids: [ids[i], ids[i + 1]], a: l.at(-2), b: l.at(-1), e0 } : { ids: [ids[i]], b: l.at(-1), e0, sola: rel, de: !rel && l.at(-1).arrastra.length ? e0.pasos.filter(p => p.tipo === 'relacion' && e0.rel.has(p.incognita)) : null }); if (dos) i++; } return out;
+    const out = []; for (let i = 0; i < ids.length; i++) { const e0 = estado([...antes, ...ids.slice(0, i)]), rel = estado([...antes, ...ids.slice(0, i + 1)]).pasos.at(-1).tipo === 'relacion', dos = rel && !e0.rel.size && i + 1 < ids.length && juntas(estado([...antes, ...ids.slice(0, i + 2)]).pasos.slice(-2)), l = estado([...antes, ...ids.slice(0, i + (dos ? 2 : 1))]).pasos; out.push(dos ? { ids: [ids[i], ids[i + 1]], a: l.at(-2), b: l.at(-1), e0 } : { ids: [ids[i]], b: l.at(-1), e0, sola: rel, de: !rel && l.at(-1).arrastra.length ? e0.pasos.filter(p => p.tipo === 'relacion' && e0.rel.has(p.incognita)) : null }); if (dos) i++; } return out;
   }
-  const texto = r => (r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b) : resuelta(M, r.b, r.e0)), titulo = r => (r.a ? `${sinCero(r.a.titulo)} y ${sinCero(r.b.titulo)}, por sustitución` : r.sola ? `${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.b.titulo + (r.de ? ', con la sustitución' : ''));
+  const texto = r => (r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b, r.e0) : resuelta(M, r.b, r.e0)), titulo = r => (r.a ? `${sinCero(r.a.titulo)} y ${sinCero(r.b.titulo)}, por sustitución` : r.sola ? `${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.b.titulo + (r.de && sustituidasEn(r.de, r.b).length ? ', con la sustitución' : ''));
   const dibujo = (r, sitio = ancho() * (r.a ? 0.8 : 0.94)) => [r.a, r.b].filter(Boolean).map(p => fig(solidoLibre(M.m, p.e.solido, { ec: p.e, valor: val(r.e0), ancho: ancho() }), sitio)).join('');
   function recogido(e) {
     const G = grupos(est.pasos.slice(0, est.desde)), abiertos = G.filter((g, i) => M.abiertos.has('g' + i)).length;
@@ -150,7 +153,9 @@ export function iniciar(raiz, { motor = null } = {}) {
       h = '¿Qué aíslas?'; c = `${marcha(0)}<p>${tx.comoElegir(M.sol)}</p>${T ? `<p class="otra">Ahora tienes ${html(tx.parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ''}${D(F[0], { ancho: Math.min(w, 860), breve: w < 560, altoMax: 260 })}
         ${F.length > 1 ? `<div class="cortes">${F.slice(1).map(f => { const muchos = f.grupos.filter(q => q.S.tipo === 'nudo').length > 2, a = dos && !muchos ? (w - 20) / 2 : w; return `<section${muchos ? ' class="entera"' : ''}><h3>${html(f.titulo)}</h3>${D(f, { ancho: a, altoMax: muchos ? 230 : 150, breve: a < 380 })}</section>`; }).join('')}</div>` : ''}`;
     } else {
-      const antes = estado(est.pasos.slice(0, est.desde)), cl = pendiente(est.pasos.slice(0, est.desde)), suya = !!cl && !esExtra(cl) && solidoDe(cl) === S.id, otra = cl && !esExtra(cl) && !suya ? M.sol.por(solidoDe(cl)) : null, previos = est.pasos.slice(0, est.desde), sola = suya && !cl.endsWith('~') ? null : M.R.posibles(S).map(q => M.R.plantear(q.id, antes)).find(p => sirveSola(p, antes, previos)), J = tx.juzgaParte(S, M.R.balance(S, antes), suya, otra, sola, antes.rel);
+      // la elección se juzga con lo que se sabía al hacerla; si se ha vuelto a la misma subestructura, con lo que se sabía al volver
+      const alElegir = est.pasos.slice(0, Math.max(est.desde, Math.min(est.vuelta, est.pasos.length)));
+      const antes = estado(alElegir), cl = pendiente(alElegir), suya = !!cl && !esExtra(cl) && solidoDe(cl) === S.id, otra = cl && !esExtra(cl) && !suya ? M.sol.por(solidoDe(cl)) : null, previos = alElegir, sola = suya && !cl.endsWith('~') ? null : M.R.posibles(S).map(q => M.R.plantear(q.id, antes)).find(p => sirveSola(p, antes, previos)), J = tx.juzgaParte(S, M.R.balance(S, antes), suya, otra, sola, antes.rel);
       const ver = j => `<p class="ver ${j.bien ? 'si' : 'ojo'}">${html(j.texto)}</p>`, b = M.R.balance(S, e), filas = [];
       for (const r of v.hechas) if (r.ids.some(i => est.vistas.includes(limpio(i)))) filas.push([est.vistas.indexOf(limpio(r.ids.at(-1))), r.b.id, titulo(r), texto(r)]);
       for (const p of v.planes) filas.push([est.vistas.indexOf(p.id), p.id, p.titulo, `${planteada(p)}${v.pareja?.includes(p.id) ? '' : ver(tx.juzgaEcuacion(p, S, b, deClase(p.id), p.tipo === 'resuelve' ? porque(M, p, e) : '', sirveSola(p, e) && M.sol.por(solidoDe(M.R.socia(p.id, e))), e.rel, M.R.directa(p, e, M.ej.camino.map(limpio))))}`]);
@@ -176,7 +181,7 @@ export function iniciar(raiz, { motor = null } = {}) {
   /** Vuelve al dibujo para cambiar. Lo resuelto se recoge; si solo se estaba mirando, se puede seguir donde se estaba. */
   const cambia = () => { if (bloque().length) return otraParte(); est.eligiendo = true; pinta({ nuevo: true }); };
   const vuelve = () => { est.eligiendo = false; pinta({ nuevo: true }); };
-  const elige = id => { const x = previo(id); if (x) return muestraExtra(x); if (id === est.parte) return vuelve(); const u = grupos(est.pasos).at(-1); if (u?.s === id) { reabre(); return pinta({ nuevo: true }); } if (est.pasos.length > est.desde) est.desde = est.pasos.length; vacia(); est.parte = id; pinta({ nuevo: true }); };
+  const elige = id => { const x = previo(id); if (x) return muestraExtra(x); if (id === est.parte) return vuelve(); const u = grupos(est.pasos).at(-1); if (u?.s === id) { reabre(); est.vuelta = est.pasos.length; return pinta({ nuevo: true }); } if (est.pasos.length > est.desde) est.desde = est.pasos.length; vacia(); est.parte = id; pinta({ nuevo: true }); };
   const muestra = id => { const ver = !est.vistas.includes(id); est.vistas = ver ? [...est.vistas, id] : est.vistas.filter(i => i !== id); est.activa = ver ? id : est.vistas.at(-1) || null; pinta({ fila: ver && id }); };
   const resuelve = ids => { est.pasos.push(...ids); est.activa = limpio(ids.at(-1)); pinta({ fila: est.activa }); };
   const muestraExtra = x => { est.desde = est.pasos.length; vacia(); est.pasos.push(x); pinta({ nuevo: true }); };

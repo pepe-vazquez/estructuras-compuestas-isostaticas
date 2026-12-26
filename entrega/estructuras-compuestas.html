@@ -125,7 +125,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 </div>
 </div></div>
 <header class="band hd"><div class="wrap">
-<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.0</span></h1>
+<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.1</span></h1>
 <p class="sub">Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.</p></div>
 </div></header>
 <main class="band sec"><div class="wrap">
@@ -1407,7 +1407,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const e = { ...ec(id), terminos: ordenar(todos.filter((t) => !nulo(t)), r.k), nulos: [...new Set(todos.filter(nulo).map((t) => t.f.inc))] }, s2 = sustituto(est), val2 = (i) => est.valores.get(i);
       const base = { id, e, titulo: titulo(e), letras: conLetras(e), numeros: conNumeros(e, s2), operada: operada(e, val2, s2) };
       if (!todos.length) return { ...base, tipo: "vacia" };
-      if (n === 0) return { ...base, tipo: "contenida" };
+      if (n === 0) return { ...base, tipo: "contenida", repetida: est.pasos.some((q) => q.id === id) };
       if (n > 1) return { ...base, tipo: n === 2 ? "dos" : "muchas", incognitas: [...r.k.keys()] };
       const [[x2, k]] = r.k, v = r.c === 0 ? 0 : -r.c / k, sg = Math.sign(k), num = -r.c * sg;
       return { ...base, tipo: "resuelve", incognita: x2, valor: v, despeje: despeje(e, est, x2, k, num, v), arrastra: [...est.rel].filter(([, q]) => q.de === x2).map(([u, q]) => {
@@ -1480,7 +1480,15 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         }
         rango++;
       }
-      return { inc, ecuaciones: S.soloMomentos ? 1 : S.tipo === "nudo" ? 2 : 3, entera: rango === inc.length, rango, suelta: E.some((r) => r.k.size === 1) };
+      return {
+        inc,
+        ecuaciones: S.soloMomentos ? 1 : S.tipo === "nudo" ? 2 : 3,
+        entera: rango === inc.length,
+        rango,
+        suelta: E.some((r) => r.k.size === 1),
+        usadas: est.pasos.filter((p) => p.e.solido.id === S.id).map((p) => p.titulo.replace(" = 0", "")),
+        empezado: est.pasos.length > 0
+      };
     }
     function aplicar(id, est, { relacionar = false } = {}) {
       const p = plantear(id, est);
@@ -1533,7 +1541,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         if (p.tipo === "contenida") continue;
         const r = aplicar(limpio2, s2, { relacionar: id.endsWith("~") });
         if (r.est === s2) continue;
-        plan.push({ id, da: r.paso.tipo === "resuelve" ? [r.paso.incognita, ...r.paso.arrastra.map((a2) => a2.inc)] : [], usa: usados(r.paso, s2), rel: r.paso.tipo === "relacion" ? [...r.est.rel.keys()].filter((k) => !s2.rel.has(k)) : [] });
+        plan.push({ id: r.paso.tipo === "relacion" ? id : limpio2, da: r.paso.tipo === "resuelve" ? [r.paso.incognita, ...r.paso.arrastra.map((a2) => a2.inc)] : [], usa: usados(r.paso, s2), rel: r.paso.tipo === "relacion" ? [...r.est.rel.keys()].filter((k) => !s2.rel.has(k)) : [] });
         s2 = r.est;
       }
       if (!pide) return plan[0]?.id || null;
@@ -2625,11 +2633,119 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     }, { altoMax: nudo ? 40 : 270, margen: 170, minimo: nudo ? 22 : Math.max(Math.min(22, 260 / caja(mundo)[0]), 210 / Math.max(...caja(mundo))) });
   }
 
+  // js/textos/es.js
+  var grupos = { prototipo: "Bielas y tirantes", cables: "Cables y poleas", celosias: "Celosías con pórticos y ménsulas", carritos: "Carritos", rotulas: "Rótulas, bielas y deslizadera" };
+  var lista = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} ${/^[iI]/.test(l.at(-1)) ? "e" : "y"} ${l.at(-1)}`;
+  var plural = (n, s2, p) => `${n} ${n === 1 ? s2 : p}`;
+  var con = (art, n) => art ? `${art} ${n}` : n;
+  var parte = (S) => ({ completa: "la estructura completa", cuerpo: null, celosia: S.varias ? con("la", S.nombre) : "la celosía", nudo: "el " + S.nombre, cable: "el " + S.nombre, corte: "el " + S.nombre, "corte-cable": "el " + S.nombre })[S.tipo] || con(S.art, S.nombre);
+  var en = (S) => `en ${parte(S)}`;
+  var de = (S) => `de ${parte(S)}`.replace(/^de el /, "del ");
+  function utiles(b, corto = false) {
+    if (b.rango === b.ecuaciones) return plural(b.ecuaciones, "ecuación", "ecuaciones");
+    if (!b.rango) return corto ? "ninguna útil" : "ninguna ecuación útil";
+    const verbo = b.empezado ? b.rango === 1 ? "queda " : "quedan " : b.rango < b.inc.length ? "solo " : "";
+    return `${verbo}${corto ? plural(b.rango, "útil", "útiles") : plural(b.rango, "ecuación útil", "ecuaciones útiles")}`;
+  }
+  var clases = (sol) => ["subestructura", ...sol.lista.some((S) => S.tipo === "nudo") ? ["nudo"] : [], ...sol.lista.some((S) => S.tipo.startsWith("corte")) ? ["corte"] : []];
+  var opciones = (sol) => {
+    const l = clases(sol);
+    return l.length > 1 ? `${l.slice(0, -1).join(", ")} o ${l.at(-1)}` : l[0];
+  };
+  var comoElegir = (sol) => {
+    const l = ["la estructura completa", ...clases(sol).map((c) => (c === "subestructura" ? "una " : "un ") + c)];
+    return `Pulsa en el dibujo ${l.slice(0, -1).join(", ")} o ${l.at(-1)}. Busca una opción con tantas ecuaciones útiles como incógnitas, o con una ecuación en la que solo quede una. Una ecuación es útil si todavía da información nueva.`;
+  };
+  function porque(p, S, desconocidas) {
+    const z = p.e.nulos || [];
+    return (z.length ? `${lista(z)} ${z.length > 1 ? "valen" : "vale"} 0 y no ${z.length > 1 ? "intervienen" : "interviene"}. ` : "") + motivo(p, S, desconocidas);
+  }
+  function motivo(p, S, desconocidas) {
+    const e = p.e, fuera = desconocidas.filter((i) => !e.terminos.some((t) => t.f.inc === i));
+    if (p.tipo === "relacion") return `Quedan dos incógnitas. Esta ecuación da una en función de la otra, y se sustituye en la siguiente.`;
+    if (e.tipo === "M") {
+      const f = lista(fuera);
+      if (S.tipo === "corte-cable" && !S.corte.bajo) return `La tracción del cable en ${e.centro} pasa por ${e.centro} y no genera momento. Solo queda ${p.incognita}.`;
+      return (fuera.length ? `${f} ${fuera.length > 1 ? "pasan" : "pasa"} por ${e.centro} y no ${fuera.length > 1 ? "generan" : "genera"} momento. Solo queda ${p.incognita}.` : `En esta ecuación solo queda por conocer ${p.incognita}.`) + directas(e);
+    }
+    const eje2 = e.tipo === "Fx" ? "horizontal" : "vertical";
+    if (e.terminos.length === 1) return e.nulos?.length ? `Solo queda ${p.incognita} en ${eje2}.` : `No hay ninguna otra fuerza ${eje2}.`;
+    return `En ${eje2} solo queda por conocer ${p.incognita}.`;
+  }
+  var simetria = (p) => p.tipo === "relacion" && p.igual ? "El nudo es simétrico: las dos bielas trabajan igual." : "";
+  function lectura(d, v) {
+    if (d.tipo === "axil") return v === 0 ? "La barra no trabaja." : v > 0 ? "A tracción." : "A compresión: el signo negativo indica que la barra empuja.";
+    if (v === 0) return "";
+    if (d.tipo === "momento") return v < 0 ? "El signo negativo indica que gira en sentido horario, al contrario de lo supuesto." : "";
+    if (d.biela) return `La biela ${d.biela} trabaja a ${v > 0 ? "compresión" : "tracción"}: solo transmite fuerza según su eje.`;
+    if (v < 0) return `El signo negativo indica que actúa en sentido contrario al supuesto${d.eje === "r" ? "." : ": "}${d.eje === "r" ? "" : d.eje === "x" ? "hacia la izquierda." : "hacia abajo."}`;
+    return "";
+  }
+  var estado = (d, v) => v === 0 ? "nula" : d.tipo === "axil" ? v > 0 ? "tracción" : "compresión" : d.tipo === "carga" ? "carga buscada" : d.tipo === "momento" ? v > 0 ? "antihorario" : "horario" : d.tipo === "union" ? `${d.carrito ? "carrito" : "unión"} en ${d.punto}` : d.eje === "r" ? d.biela ? `según la biela ${d.biela}` : d.segun ? `según ${d.segun}` : "perpendicular al plano" : d.dato === "Hc" ? "horizontal del cable" : d.eje === "x" ? v > 0 ? "hacia la derecha" : "hacia la izquierda" : v > 0 ? "hacia arriba" : "hacia abajo";
+  var seAisla = (S) => (S.tipo === "corte" ? `Se corta ${S.celosia} por ${lista(S.corte)} y se toma el ${S.nombre.split(" de la")[0]}. Las barras cortadas se suponen a tracción.` : S.tipo === "corte-cable" ? corteCable(S) : S.tipo === "completa" ? "Se toma la estructura completa." : `Se aísla ${parte(S)}.`) + (S.nota ? " " + S.nota : "");
+  var corteCable = (S) => `Se corta el cable en ${S.corte.punto} y se toma el lado ${S.corte.lado === "izq" ? "izquierdo" : "derecho"}. ${S.corte.bajo ? `En ${S.corte.punto}, su punto más bajo, el cable es horizontal: su tracción es H_c.` : `Se corta ahí porque su flecha es conocida. La fuerza del corte pasa por ${S.corte.punto} y no genera momento: ΣM_${S.corte.punto} con un solo lado da la ecuación que falta.`}`;
+  var faltaCable = (c) => c.bajo ? `corta el cable en ${c.punto}, su punto más bajo, y quédate con un solo lado, el izquierdo o el derecho` : `corta el cable en ${c.punto}, donde se conoce la flecha, y toma momentos en ${c.punto} con un solo lado, el izquierdo o el derecho`;
+  function juzgaParte(S, b, clase2, otra, despeja = null, rel = /* @__PURE__ */ new Map()) {
+    const n = b.inc.length, q = plural(n, "incógnita", "incógnitas"), ec = b.rango === b.ecuaciones ? plural(b.rango, "ecuación", "ecuaciones") : plural(b.rango, "ecuación útil", "ecuaciones útiles"), y = otra ? parte(otra) : "";
+    if (!n) return { bien: false, texto: `Aquí ya no queda ninguna incógnita: solo serviría para comprobar.${y ? ` Conviene aislar ahora ${y}.` : ""}` };
+    if (b.entera) return { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"}: tiene ${q} (${lista(b.inc)}${[...rel].map(([u, r]) => b.inc.includes(r.de) && S.fuerzas.some((f) => f.inc === u) ? `; ${u} ya está en función de ${r.de}` : "").join("")}) y ${ec}, así que se puede resolver por completo.${clase2 || !y ? "" : ` El camino de clase sigue por ${y}.`}` };
+    if (S.tipo === "cable" && n - b.rango === 1) {
+      const t2 = `Tiene ${q} (${lista(b.inc)}), pero el cable completo ${b.rango ? `solo da ${plural(b.rango, "ecuación independiente", "ecuaciones independientes")}` : "ya no da ninguna ecuación nueva"}. Para conseguir la que falta, ${faltaCable(S.corteEn)}.`;
+      return despeja || b.suelta ? { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"} para empezar. ${t2} Antes, busca aquí ${b.suelta ? "una ecuación con una sola incógnita" : "una ecuación con dos incógnitas y despeja una en función de la otra"}.` } : { bien: false, texto: t2 };
+    }
+    const t = `Tiene ${q} (${lista(b.inc)}) y ${b.rango === b.ecuaciones ? `solo ${ec} de equilibrio` : !b.rango ? "ninguna ecuación útil" : b.empezado ? `solo ${b.rango === 1 ? "queda" : "quedan"} ${ec}` : `solo ${ec}`}: así no se puede resolver por completo.${yaUsadas(b)}`;
+    if (despeja) return { bien: true, texto: `${t} Aun así ${clase2 ? "es buena elección" : "vale"}: hay una ecuación con solo dos incógnitas, ${lista(despeja.incognitas)}. Una se despeja en función de la otra y se sustituye después. Búscala.` };
+    if (b.suelta) return { bien: clase2, texto: `${t} ${clase2 ? "Aun así es buena elección, porque hay una ecuación con una sola incógnita. Búscala." : `Aun así, alguna ecuación suelta da un valor.${y ? ` El camino de clase sigue por ${y}.` : ""}`}` };
+    return { bien: false, texto: `${t}${y ? ` Conviene aislar antes ${y}.` : ""}` };
+  }
+  var yaUsadas = (b) => {
+    const l = [...new Set(b.usadas)];
+    return l.length && b.rango < b.ecuaciones ? ` ${lista(l)} ya se ${l.length > 1 ? "han" : "ha"} usado y no ${l.length > 1 ? "dan" : "da"} nada nuevo.` : "";
+  };
+  function juzgaEcuacion(p, S, b, clase2, porque3, socio = null, rel = /* @__PURE__ */ new Map(), directa = null) {
+    if (p.tipo === "resuelve") return { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"}. ${porque3}` };
+    if (p.tipo === "vacia" || p.tipo === "contenida") return { bien: false, texto: respuestas[p.tipo](p, S) };
+    const n = p.incognitas.length, t = `Es correcta, pero tiene ${n} incógnitas: ${lista(p.incognitas)}. Sola no se puede resolver.`;
+    if (socio && rel.size) {
+      const [[u, r]] = rel, v = p.incognitas.find((i) => i !== r.de);
+      return { bien: true, texto: `${t} Pero ${u} ya está en función de ${r.de}: si aquí se despeja ${v}, también en función de ${r.de}, las dos se sustituyen en una ecuación ${de(socio)}.` };
+    }
+    if (socio) return { bien: true, texto: `${t} Pero ${en(socio)} hay otra ecuación con esas mismas dos: aquí se despeja una y allí se sustituye.` };
+    if (b.suelta) return { bien: false, texto: `${t} Pero ${en(S)} hay otra ecuación con una sola incógnita: búscala.` };
+    if (n === 2 && b.entera && b.inc.length === 2) return { bien: clase2, texto: `${t} Con otra ecuación que tenga esas mismas dos se resuelve por sustitución.` };
+    if (directa) return { bien: false, texto: `${t} Pero ${directa.incognita} se obtiene directamente con ${directa.titulo.replace(" = 0", "")} ${en(directa.e.solido)}. Resuélvela allí y vuelve aquí.` };
+    if (S.tipo === "cable" && b.inc.length - b.rango === 1) return { bien: false, texto: `${t} ${p.e.centro === S.corteEn.punto ? `Con el cable completo entran los dos lados y ΣM_${p.e.centro} no aporta nada nuevo. Sirve si se corta el cable en ${p.e.centro} y se toma un solo lado.` : `La ecuación que falta no está en el cable completo: sale al cortarlo en ${S.corteEn.punto}.`}` };
+    return { bien: false, texto: `${t} Hay que conocer antes alguna de ellas aislando otra cosa.` };
+  }
+  var acciones = (S, est, sol) => {
+    const l = S.fuerzas.filter((f) => f.clase === "union" && f.inc && est.valores.get(f.inc) && est.pasos.some((p) => p.incognita === f.inc && p.e.solido.id !== S.id && ["cuerpo", "celosia", "cable", "corte-cable"].includes(p.e.solido.tipo))).map((f) => f.inc);
+    return l.length && ["cuerpo", "celosia"].includes(S.tipo) ? `Por acción y reacción, ${lista([...new Set(l)])} ${new Set(l).size > 1 ? "actúan" : "actúa"} sobre ${parte(S)} con el sentido contrario al que ${new Set(l).size > 1 ? "tienen" : "tiene"} en la otra subestructura.` : "";
+  };
+  var respuestas = {
+    vacia: (p, S) => `En ${parte(S)} no hay ninguna fuerza que intervenga en ${p.titulo}. Esta ecuación no aporta nada.`,
+    contenida: (p) => p.repetida ? "Esta ecuación ya se ha usado. Al sustituir en ella lo que se obtuvo, siempre da cero: ni aporta nada nuevo ni sirve para comprobar." : "La ecuación es correcta, pero no aporta nada nuevo: se deduce de las ya usadas. Solo sirve para comprobar las operaciones."
+  };
+  var resultados = { inicial: "el sólido libre inicial", final: "el sólido libre final", cable: "las tracciones del cable", bajo: "la posición del punto más bajo", polea: "la reacción de la polea", tension: "la tensión en el cable", descenso: "el descenso del apoyo", nulas: "las barras que no trabajan", ley: (a2) => `el tramo ${a2}`, dia: "los diagramas" };
+  var lados = (l) => {
+    const vert = (z) => Math.abs(z.t[0]) < 0.01, lado = (z) => vert(z) ? z.t[1] > 0 ? "a la derecha" : "a la izquierda" : z.t[0] > 0 ? "por debajo" : "por arriba", otros = [...new Set(l.map(lado))].filter((s2) => s2 !== "por debajo");
+    if (!otros.length) return "Los positivos (⊕) se dibujan por debajo y los negativos (⊖), por arriba.";
+    return `Los positivos (⊕) se dibujan ${[...l.some((z) => lado(z) === "por debajo") ? ["por debajo"] : [], ...otros.map((s2) => `${s2} en ${lista(l.filter((z) => lado(z) === s2).map((z) => z.id))}`)].join("; ")}. Los negativos (⊖), en el lado contrario.`;
+  };
+  var conQueSeComprueba = (puntos) => puntos ? "Se comprueba con momentos en puntos que no se han utilizado:" : "Ya se han tomado momentos en todos los puntos, así que se comprueba con sumas de fuerzas que no se han utilizado:";
+  var alcanceComprobacion = "Esta comprobación detecta errores en las operaciones, no en el planteamiento. Si en tu cuaderno te dejas una carga en todas las ecuaciones, la suma también da cero.";
+  function comprobacion(q) {
+    if (!q.exacta) return "La suma no da cero: hay que revisar las reacciones.";
+    if (q.resto === 0) return "La suma da cero: las operaciones son correctas.";
+    const M = q.e.tipo === "M", ud = M ? "kN·m" : "kN", p = Math.abs(q.resto) / q.mayor * 100;
+    return `La suma da ${fmt(q.resto)} ${ud}, ${p < 0.01 ? "menos del 0,01" : `un ${fmt(p)}`} % ${M ? "del momento mayor" : "de la fuerza mayor"} (${fmt(q.mayor)} ${ud}). Se debe a escribir ${M ? "las distancias y las fuerzas" : "las fuerzas"} con dos decimales: con todos los decimales da cero. Las operaciones son correctas.`;
+  }
+  var directas = (e) => e.terminos.filter((t) => t.arm?.eje === "b").map((t) => ` ${t.f.inc || t.f.nombre} es perpendicular a la barra que la une con ${e.centro}: su distancia se mide sobre la barra.`).join("");
+
   // js/dibujo/despiece.js
   var RESTO = 0.3;
   var suma = (p, d) => [p[0] + d[0], p[1] + d[1]];
-  var plural = (n, s2, p) => `${n} ${n === 1 ? s2 : p}`;
-  var leeOpcion = (nombre, b) => `${nombre}: ${b.inc.length ? `${plural(b.inc.length, "incógnita", "incógnitas")} (${b.inc.join(", ")}), ${plural(b.ecuaciones, "ecuación", "ecuaciones")}` : "todo conocido"}`;
+  var plural2 = (n, s2, p) => `${n} ${n === 1 ? s2 : p}`;
+  var leeOpcion = (nombre, b) => `${nombre}: ${b.inc.length ? `${plural2(b.inc.length, "incógnita", "incógnitas")} (${b.inc.join(", ")}), ${utiles(b)}` : "todo conocido"}`;
   function figuras(m, sol) {
     const d = m.ej.separa || {}, de2 = (t) => sol.lista.filter((S) => t.includes(S.tipo)), subs = de2(["cuerpo", "celosia", "cable"]), nudos2 = de2(["nudo"]);
     const dentro2 = (S) => m.celosias.some((c) => c.puntos.includes(S.puntos[0])), F = [{ titulo: "", marco: true, enlaces: true, grupos: [...subs.map((S) => ({ S, d: d[S.id] || [0, 0] })), ...nudos2.filter((S) => !dentro2(S)).map((S) => ({ S, d: [0, 0] }))] }];
@@ -2658,7 +2774,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       if (!w) mundo.push(pos(fig2.cable[0].corte.sig));
     }
     const etiqueta = (S) => {
-      const { nombre, b } = datos2(S), l = b.inc.length ? breve ? [plural(b.inc.length, "incógnita", "incógnitas"), plural(b.ecuaciones, "ecuación", "ecuaciones")] : [`${plural(b.inc.length, "incógnita", "incógnitas")}, ${plural(b.ecuaciones, "ecuación", "ecuaciones")}`] : ["todo conocido"];
+      const { nombre, b } = datos2(S), l = b.inc.length ? breve ? [plural2(b.inc.length, "incógnita", "incógnitas"), utiles(b, true)] : [`${plural2(b.inc.length, "incógnita", "incógnitas")}, ${utiles(b)}`] : ["todo conocido"];
       const inc = breve || !b.inc.length ? "" : b.inc.join(", ");
       return { nombre, l, inc, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map((t) => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(60, 28 + l.length * 17 + (inc ? 18 : 0)) };
     };
@@ -2818,103 +2934,6 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     return m;
   }
 
-  // js/textos/es.js
-  var grupos = { prototipo: "Bielas y tirantes", cables: "Cables y poleas", celosias: "Celosías con pórticos y ménsulas", carritos: "Carritos", rotulas: "Rótulas, bielas y deslizadera" };
-  var lista = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} ${/^[iI]/.test(l.at(-1)) ? "e" : "y"} ${l.at(-1)}`;
-  var plural2 = (n, s2, p) => `${n} ${n === 1 ? s2 : p}`;
-  var con = (art, n) => art ? `${art} ${n}` : n;
-  var parte = (S) => ({ completa: "la estructura completa", cuerpo: null, celosia: S.varias ? con("la", S.nombre) : "la celosía", nudo: "el " + S.nombre, cable: "el " + S.nombre, corte: "el " + S.nombre, "corte-cable": "el " + S.nombre })[S.tipo] || con(S.art, S.nombre);
-  var en = (S) => `en ${parte(S)}`;
-  var de = (S) => `de ${parte(S)}`.replace(/^de el /, "del ");
-  var clases = (sol) => ["subestructura", ...sol.lista.some((S) => S.tipo === "nudo") ? ["nudo"] : [], ...sol.lista.some((S) => S.tipo.startsWith("corte")) ? ["corte"] : []];
-  var opciones = (sol) => {
-    const l = clases(sol);
-    return l.length > 1 ? `${l.slice(0, -1).join(", ")} o ${l.at(-1)}` : l[0];
-  };
-  var comoElegir = (sol) => {
-    const l = ["la estructura completa", ...clases(sol).map((c) => (c === "subestructura" ? "una " : "un ") + c)];
-    return `Pulsa en el dibujo ${l.slice(0, -1).join(", ")} o ${l.at(-1)}. Busca una opción con tantas ecuaciones como incógnitas, o con una ecuación en la que solo quede una.`;
-  };
-  function porque(p, S, desconocidas) {
-    const z = p.e.nulos || [];
-    return (z.length ? `${lista(z)} ${z.length > 1 ? "valen" : "vale"} 0 y no ${z.length > 1 ? "intervienen" : "interviene"}. ` : "") + motivo(p, S, desconocidas);
-  }
-  function motivo(p, S, desconocidas) {
-    const e = p.e, fuera = desconocidas.filter((i) => !e.terminos.some((t) => t.f.inc === i));
-    if (p.tipo === "relacion") return `Quedan dos incógnitas. Esta ecuación da una en función de la otra, y se sustituye en la siguiente.`;
-    if (e.tipo === "M") {
-      const f = lista(fuera);
-      if (S.tipo === "corte-cable" && !S.corte.bajo) return `La tracción del cable en ${e.centro} pasa por ${e.centro} y no genera momento. Solo queda ${p.incognita}.`;
-      return (fuera.length ? `${f} ${fuera.length > 1 ? "pasan" : "pasa"} por ${e.centro} y no ${fuera.length > 1 ? "generan" : "genera"} momento. Solo queda ${p.incognita}.` : `En esta ecuación solo queda por conocer ${p.incognita}.`) + directas(e);
-    }
-    const eje2 = e.tipo === "Fx" ? "horizontal" : "vertical";
-    if (e.terminos.length === 1) return e.nulos?.length ? `Solo queda ${p.incognita} en ${eje2}.` : `No hay ninguna otra fuerza ${eje2}.`;
-    return `En ${eje2} solo queda por conocer ${p.incognita}.`;
-  }
-  var simetria = (p) => p.tipo === "relacion" && p.igual ? "El nudo es simétrico: las dos bielas trabajan igual." : "";
-  function lectura(d, v) {
-    if (d.tipo === "axil") return v === 0 ? "La barra no trabaja." : v > 0 ? "A tracción." : "A compresión: el signo negativo indica que la barra empuja.";
-    if (v === 0) return "";
-    if (d.tipo === "momento") return v < 0 ? "El signo negativo indica que gira en sentido horario, al contrario de lo supuesto." : "";
-    if (d.biela) return `La biela ${d.biela} trabaja a ${v > 0 ? "compresión" : "tracción"}: solo transmite fuerza según su eje.`;
-    if (v < 0) return `El signo negativo indica que actúa en sentido contrario al supuesto${d.eje === "r" ? "." : ": "}${d.eje === "r" ? "" : d.eje === "x" ? "hacia la izquierda." : "hacia abajo."}`;
-    return "";
-  }
-  var estado = (d, v) => v === 0 ? "nula" : d.tipo === "axil" ? v > 0 ? "tracción" : "compresión" : d.tipo === "carga" ? "carga buscada" : d.tipo === "momento" ? v > 0 ? "antihorario" : "horario" : d.tipo === "union" ? `${d.carrito ? "carrito" : "unión"} en ${d.punto}` : d.eje === "r" ? d.biela ? `según la biela ${d.biela}` : d.segun ? `según ${d.segun}` : "perpendicular al plano" : d.dato === "Hc" ? "horizontal del cable" : d.eje === "x" ? v > 0 ? "hacia la derecha" : "hacia la izquierda" : v > 0 ? "hacia arriba" : "hacia abajo";
-  var seAisla = (S) => (S.tipo === "corte" ? `Se corta ${S.celosia} por ${lista(S.corte)} y se toma el ${S.nombre.split(" de la")[0]}. Las barras cortadas se suponen a tracción.` : S.tipo === "corte-cable" ? corteCable(S) : S.tipo === "completa" ? "Se toma la estructura completa." : `Se aísla ${parte(S)}.`) + (S.nota ? " " + S.nota : "");
-  var corteCable = (S) => `Se corta el cable en ${S.corte.punto} y se toma el lado ${S.corte.lado === "izq" ? "izquierdo" : "derecho"}. ${S.corte.bajo ? `En ${S.corte.punto}, su punto más bajo, el cable es horizontal: su tracción es H_c.` : `Se corta ahí porque su flecha es conocida. La fuerza del corte pasa por ${S.corte.punto} y no genera momento: ΣM_${S.corte.punto} con un solo lado da la ecuación que falta.`}`;
-  var faltaCable = (c) => c.bajo ? `corta el cable en ${c.punto}, su punto más bajo, y quédate con un solo lado, el izquierdo o el derecho` : `corta el cable en ${c.punto}, donde se conoce la flecha, y toma momentos en ${c.punto} con un solo lado, el izquierdo o el derecho`;
-  function juzgaParte(S, b, clase2, otra, despeja = null, rel = /* @__PURE__ */ new Map()) {
-    const n = b.inc.length, q = plural2(n, "incógnita", "incógnitas"), ec = plural2(b.ecuaciones, "ecuación", "ecuaciones"), y = otra ? parte(otra) : "";
-    if (!n) return { bien: false, texto: `Aquí ya no queda ninguna incógnita: solo serviría para comprobar.${y ? ` Conviene aislar ahora ${y}.` : ""}` };
-    if (b.entera) return { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"}: tiene ${q} (${lista(b.inc)}${[...rel].map(([u, r]) => b.inc.includes(r.de) && S.fuerzas.some((f) => f.inc === u) ? `; ${u} ya está en función de ${r.de}` : "").join("")}) y ${ec}, así que se puede resolver por completo.${clase2 || !y ? "" : ` El camino de clase sigue por ${y}.`}` };
-    if (S.tipo === "cable" && n - b.rango === 1) {
-      const t2 = `Tiene ${q} (${lista(b.inc)}), pero el cable completo ${b.rango ? `solo da ${plural2(b.rango, "ecuación independiente", "ecuaciones independientes")}` : "ya no da ninguna ecuación nueva"}. Para conseguir la que falta, ${faltaCable(S.corteEn)}.`;
-      return despeja || b.suelta ? { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"} para empezar. ${t2} Antes, busca aquí ${b.suelta ? "una ecuación con una sola incógnita" : "una ecuación con dos incógnitas y despeja una en función de la otra"}.` } : { bien: false, texto: t2 };
-    }
-    const t = `Tiene ${q} (${lista(b.inc)}) y ${n > b.ecuaciones ? `solo ${ec} de equilibrio` : `${ec}, pero solo ${b.rango} ${b.rango === 1 ? "sirve" : "sirven"} para obtenerlas`}: así no se puede resolver por completo.`;
-    if (despeja) return { bien: true, texto: `${t} Aun así ${clase2 ? "es buena elección" : "vale"}: hay una ecuación con solo dos incógnitas, ${lista(despeja.incognitas)}. Una se despeja en función de la otra y se sustituye después. Búscala.` };
-    if (b.suelta) return { bien: clase2, texto: `${t} ${clase2 ? "Aun así es buena elección, porque hay una ecuación con una sola incógnita. Búscala." : `Aun así, alguna ecuación suelta da un valor.${y ? ` El camino de clase sigue por ${y}.` : ""}`}` };
-    return { bien: false, texto: `${t}${y ? ` Conviene aislar antes ${y}.` : ""}` };
-  }
-  function juzgaEcuacion(p, S, b, clase2, porque3, socio = null, rel = /* @__PURE__ */ new Map(), directa = null) {
-    if (p.tipo === "resuelve") return { bien: true, texto: `${clase2 ? "Buena elección" : "También vale"}. ${porque3}` };
-    if (p.tipo === "vacia" || p.tipo === "contenida") return { bien: false, texto: respuestas[p.tipo](p, S) };
-    const n = p.incognitas.length, t = `Es correcta, pero tiene ${n} incógnitas: ${lista(p.incognitas)}. Sola no se puede resolver.`;
-    if (socio && rel.size) {
-      const [[u, r]] = rel, v = p.incognitas.find((i) => i !== r.de);
-      return { bien: true, texto: `${t} Pero ${u} ya está en función de ${r.de}: si aquí se despeja ${v}, también en función de ${r.de}, las dos se sustituyen en una ecuación ${de(socio)}.` };
-    }
-    if (socio) return { bien: true, texto: `${t} Pero ${en(socio)} hay otra ecuación con esas mismas dos: aquí se despeja una y allí se sustituye.` };
-    if (b.suelta) return { bien: false, texto: `${t} Pero ${en(S)} hay otra ecuación con una sola incógnita: búscala.` };
-    if (n === 2 && b.entera && b.inc.length === 2) return { bien: clase2, texto: `${t} Con otra ecuación que tenga esas mismas dos se resuelve por sustitución.` };
-    if (directa) return { bien: false, texto: `${t} Pero ${directa.incognita} se obtiene directamente con ${directa.titulo.replace(" = 0", "")} ${en(directa.e.solido)}. Resuélvela allí y vuelve aquí.` };
-    if (S.tipo === "cable" && b.inc.length - b.rango === 1) return { bien: false, texto: `${t} ${p.e.centro === S.corteEn.punto ? `Con el cable completo entran los dos lados y ΣM_${p.e.centro} no aporta nada nuevo. Sirve si se corta el cable en ${p.e.centro} y se toma un solo lado.` : `La ecuación que falta no está en el cable completo: sale al cortarlo en ${S.corteEn.punto}.`}` };
-    return { bien: false, texto: `${t} Hay que conocer antes alguna de ellas aislando otra cosa.` };
-  }
-  var acciones = (S, est, sol) => {
-    const l = S.fuerzas.filter((f) => f.clase === "union" && f.inc && est.valores.get(f.inc) && est.pasos.some((p) => p.incognita === f.inc && p.e.solido.id !== S.id && ["cuerpo", "celosia", "cable", "corte-cable"].includes(p.e.solido.tipo))).map((f) => f.inc);
-    return l.length && ["cuerpo", "celosia"].includes(S.tipo) ? `Por acción y reacción, ${lista([...new Set(l)])} ${new Set(l).size > 1 ? "actúan" : "actúa"} sobre ${parte(S)} con el sentido contrario al que ${new Set(l).size > 1 ? "tienen" : "tiene"} en la otra subestructura.` : "";
-  };
-  var respuestas = {
-    vacia: (p, S) => `En ${parte(S)} no hay ninguna fuerza que intervenga en ${p.titulo}. Esta ecuación no aporta nada.`,
-    contenida: () => "La ecuación es correcta, pero no aporta ninguna incógnita nueva. Sirve como comprobación."
-  };
-  var resultados = { inicial: "el sólido libre inicial", final: "el sólido libre final", cable: "las tracciones del cable", bajo: "la posición del punto más bajo", polea: "la reacción de la polea", tension: "la tensión en el cable", descenso: "el descenso del apoyo", nulas: "las barras que no trabajan", ley: (a2) => `el tramo ${a2}`, dia: "los diagramas" };
-  var lados = (l) => {
-    const vert = (z) => Math.abs(z.t[0]) < 0.01, lado = (z) => vert(z) ? z.t[1] > 0 ? "a la derecha" : "a la izquierda" : z.t[0] > 0 ? "por debajo" : "por arriba", otros = [...new Set(l.map(lado))].filter((s2) => s2 !== "por debajo");
-    if (!otros.length) return "Los positivos (⊕) se dibujan por debajo y los negativos (⊖), por arriba.";
-    return `Los positivos (⊕) se dibujan ${[...l.some((z) => lado(z) === "por debajo") ? ["por debajo"] : [], ...otros.map((s2) => `${s2} en ${lista(l.filter((z) => lado(z) === s2).map((z) => z.id))}`)].join("; ")}. Los negativos (⊖), en el lado contrario.`;
-  };
-  var conQueSeComprueba = (puntos) => puntos ? "Se comprueba con momentos en puntos que no se han utilizado:" : "Ya se han tomado momentos en todos los puntos, así que se comprueba con sumas de fuerzas que no se han utilizado:";
-  function comprobacion(q) {
-    if (!q.exacta) return "La suma no da cero: hay que revisar las reacciones.";
-    if (q.resto === 0) return "La suma da cero: las reacciones son correctas.";
-    const M = q.e.tipo === "M", ud = M ? "kN·m" : "kN", p = Math.abs(q.resto) / q.mayor * 100;
-    return `La suma da ${fmt(q.resto)} ${ud}, ${p < 0.01 ? "menos del 0,01" : `un ${fmt(p)}`} % ${M ? "del momento mayor" : "de la fuerza mayor"} (${fmt(q.mayor)} ${ud}). Se debe a escribir ${M ? "las distancias y las fuerzas" : "las fuerzas"} con dos decimales: con todos los decimales da cero. Las reacciones son correctas.`;
-  }
-  var directas = (e) => e.terminos.filter((t) => t.arm?.eje === "b").map((t) => ` ${t.f.inc || t.f.nombre} es perpendicular a la barra que la une con ${e.centro}: su distancia se mide sobre la barra.`).join("");
-
   // js/vista/ecuaciones.js
   var mayus = (s2) => s2[0].toUpperCase() + s2.slice(1);
   var eq = (s2, cls = "") => `<div class="eq ${cls}">${html(s2).replace(/⟦/g, "<mark>").replace(/⟧/g, "</mark>")}</div>`;
@@ -2938,8 +2957,11 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   }
   var paso = (t, c) => `<li><p><b>${html(t)}</b></p>${c}</li>`;
   var despejada = (M, a2) => `<p>${html(`Tiene dos incógnitas, ${a2.incognita} y ${a2.de}. Se despeja ${a2.incognita} para sustituirla en otra ecuación que tenga esas mismas dos.`)}</p>${planteada(a2)}${a2.aislada ? eq(a2.aislada) : ""}<div class="res">${html(a2.despeje)}</div>`;
-  function sustituida(M, rels, b) {
-    const usa = rels.filter((a3) => b.e.terminos.some((t) => t.f.inc === a3.incognita)), us = usa.map((a3) => a3.incognita), tb = sinCero(b.titulo), x2 = b.incognita, a2 = usa[0], nota = lectura2(M, b), dos = usa.length > 1;
+  var sustituidasEn = (rels, b) => rels.filter((a2) => b.e.terminos.some((t) => t.f.inc === a2.incognita));
+  function sustituida(M, rels, b, e0) {
+    const usa = sustituidasEn(rels, b);
+    if (!usa.length) return `${resuelta(M, b, e0)}<p>${html(`${lista(b.arrastra.map((q) => q.inc))} ya ${b.arrastra.length > 1 ? "estaban" : "estaba"} en función de ${b.incognita}. Con ese valor se ${b.arrastra.length > 1 ? "obtienen" : "obtiene"}:`)}</p>${b.arrastra.map((q) => `<div class="res">${html(q.texto + (q.valor ? " " + unidadDe(q.inc) : ""))}</div>`).join("")}`;
+    const us = usa.map((a3) => a3.incognita), tb = sinCero(b.titulo), x2 = b.incognita, a2 = usa[0], nota = lectura2(M, b), dos = usa.length > 1;
     const propia = b.e.terminos.some((t) => t.f.inc === x2);
     return `<ol class="sus">${[
       paso(dos || !propia ? `${tb} tiene ${dos ? "dos incógnitas" : "una incógnita"}, ${lista(us)}, que ya ${dos ? "están" : "está"} en función de ${x2}.` : `${tb} tiene dos incógnitas, ${us[0]} y ${x2}, las mismas que ${sinCero(a2.titulo)} ${en(a2.e.solido)}.`, `${planteada({ ...b, numeros: b.previa })}${usa.map((q) => `<div class="res">${html(q.despeje)}</div>`).join("")}`),
@@ -3251,7 +3273,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const o = solidoLibre(M.m, libre, { valor: v, ancho: anchoT(), real: true, forma: M.forma });
         const partes = [comp, ...M.sol.lista.filter((S) => ["cuerpo", "celosia", "cable"].includes(S.tipo))], prueba = (o2) => partes.map((S) => M.R.comprobar(S, e, o2)).filter(Boolean);
         const enPuntos = prueba(), chk = enPuntos.length ? enPuntos : prueba({ fuerzas: true });
-        return caja2("Sólido libre final y comprobación", `<p>${libre === comp ? "Cada reacción" : `${html(mayus(parteCorta(libre)))}: cada fuerza`} está dibujada en su sentido real.${o.nulas.length ? ` ${html(`${lista(o.nulas)} ${o.nulas.length > 1 ? "son nulas" : "es nula"}.`)}` : ""}${notaCable(v)}</p>${falta(libre) ? "" : fig(o)}${chk.length ? `<p>${conQueSeComprueba(enPuntos.length > 0)}</p>` : ""}${chk.map((q) => `<div class="chk"><div class="txt"><b>${html(mayus(parteCorta(q.solido)))}, ${html(q.titulo.replace(" = 0", ""))}</b>${eq(`${q.numeros} = ${fmt(q.resto)}`)}<p>${html(directas(q.e))} ${comprobacion(q)}</p></div>${fig(solidoLibre(M.m, q.solido, { ec: q.dibujo, valor: v, ancho: Math.min(anchoT(), 560), forma: M.forma }))}</div>`).join("")}`);
+        return caja2("Sólido libre final y comprobación", `<p>${libre === comp ? "Cada reacción" : `${html(mayus(parteCorta(libre)))}: cada fuerza`} está dibujada en su sentido real.${o.nulas.length ? ` ${html(`${lista(o.nulas)} ${o.nulas.length > 1 ? "son nulas" : "es nula"}.`)}` : ""}${notaCable(v)}</p>${falta(libre) ? "" : fig(o)}${chk.length ? `<p>${conQueSeComprueba(enPuntos.length > 0)}</p>` : ""}${chk.map((q) => `<div class="chk"><div class="txt"><b>${html(mayus(parteCorta(q.solido)))}, ${html(q.titulo.replace(" = 0", ""))}</b>${eq(`${q.numeros} = ${fmt(q.resto)}`)}<p>${html(directas(q.e))} ${comprobacion(q)}</p></div>${fig(solidoLibre(M.m, q.solido, { ec: q.dibujo, valor: v, ancho: Math.min(anchoT(), 560), forma: M.forma }))}</div>`).join("")}${chk.length ? `<p>${alcanceComprobacion}</p>` : ""}`);
       }
       if (t === "cable" && M.m.pieza(a2).bajo) return parabola(tramosCable(M.m, a2, v));
       if (t === "cable") {
@@ -3404,7 +3426,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       }
       return modelos.get(id);
     };
-    const est = { id: indice_default[0].id, pasos: [], desde: 0, pregunta: "todo", parte: null, vistas: [], activa: null, eligiendo: false };
+    const est = { id: indice_default[0].id, pasos: [], desde: 0, pregunta: "todo", parte: null, vistas: [], activa: null, eligiendo: false, vuelta: 0 };
     const dir = decodeURIComponent(location.hash.slice(1));
     if (indice_default.some((e) => e.id === dir)) est.id = dir;
     let M = abre(est.id);
@@ -3413,6 +3435,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       est.parte = est.activa = null;
       est.vistas = [];
       est.eligiendo = false;
+      est.vuelta = 0;
     };
     const recupera = () => {
       const p = memoria.lee(clave2());
@@ -3490,16 +3513,17 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       });
       return g;
     }
+    const juntas = ([a2, b]) => b.arrastra?.length > 0 && sustituidasEn([a2], b).length > 0;
     function resueltas(ids, antes) {
       const out = [];
       for (let i = 0; i < ids.length; i++) {
-        const e0 = estado2([...antes, ...ids.slice(0, i)]), rel = ids[i].endsWith("~"), dos = rel && !e0.rel.size && i + 1 < ids.length && estado2([...antes, ...ids.slice(0, i + 2)]).pasos.at(-1).arrastra?.length > 0, l = estado2([...antes, ...ids.slice(0, i + (dos ? 2 : 1))]).pasos;
+        const e0 = estado2([...antes, ...ids.slice(0, i)]), rel = estado2([...antes, ...ids.slice(0, i + 1)]).pasos.at(-1).tipo === "relacion", dos = rel && !e0.rel.size && i + 1 < ids.length && juntas(estado2([...antes, ...ids.slice(0, i + 2)]).pasos.slice(-2)), l = estado2([...antes, ...ids.slice(0, i + (dos ? 2 : 1))]).pasos;
         out.push(dos ? { ids: [ids[i], ids[i + 1]], a: l.at(-2), b: l.at(-1), e0 } : { ids: [ids[i]], b: l.at(-1), e0, sola: rel, de: !rel && l.at(-1).arrastra.length ? e0.pasos.filter((p) => p.tipo === "relacion" && e0.rel.has(p.incognita)) : null });
         if (dos) i++;
       }
       return out;
     }
-    const texto = (r) => r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b) : resuelta(M, r.b, r.e0), titulo2 = (r) => r.a ? `${sinCero(r.a.titulo)} y ${sinCero(r.b.titulo)}, por sustitución` : r.sola ? `${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.b.titulo + (r.de ? ", con la sustitución" : "");
+    const texto = (r) => r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b, r.e0) : resuelta(M, r.b, r.e0), titulo2 = (r) => r.a ? `${sinCero(r.a.titulo)} y ${sinCero(r.b.titulo)}, por sustitución` : r.sola ? `${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.b.titulo + (r.de && sustituidasEn(r.de, r.b).length ? ", con la sustitución" : "");
     const dibujo = (r, sitio = ancho() * (r.a ? 0.8 : 0.94)) => [r.a, r.b].filter(Boolean).map((p) => fig2(solidoLibre(M.m, p.e.solido, { ec: p.e, valor: val2(r.e0), ancho: ancho() }), sitio)).join("");
     function recogido(e) {
       const G = grupos2(est.pasos.slice(0, est.desde)), abiertos = G.filter((g, i) => M.abiertos.has("g" + i)).length;
@@ -3572,7 +3596,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
           return `<section${muchos ? ' class="entera"' : ""}><h3>${html(f2.titulo)}</h3>${D(f2, { ancho: a3, altoMax: muchos ? 230 : 150, breve: a3 < 380 })}</section>`;
         }).join("")}</div>` : ""}`;
       } else {
-        const antes = estado2(est.pasos.slice(0, est.desde)), cl = pendiente(est.pasos.slice(0, est.desde)), suya = !!cl && !esExtra(cl) && solidoDe(cl) === S.id, otra = cl && !esExtra(cl) && !suya ? M.sol.por(solidoDe(cl)) : null, previos = est.pasos.slice(0, est.desde), sola = suya && !cl.endsWith("~") ? null : M.R.posibles(S).map((q) => M.R.plantear(q.id, antes)).find((p) => sirveSola(p, antes, previos)), J = juzgaParte(S, M.R.balance(S, antes), suya, otra, sola, antes.rel);
+        const alElegir = est.pasos.slice(0, Math.max(est.desde, Math.min(est.vuelta, est.pasos.length)));
+        const antes = estado2(alElegir), cl = pendiente(alElegir), suya = !!cl && !esExtra(cl) && solidoDe(cl) === S.id, otra = cl && !esExtra(cl) && !suya ? M.sol.por(solidoDe(cl)) : null, previos = alElegir, sola = suya && !cl.endsWith("~") ? null : M.R.posibles(S).map((q) => M.R.plantear(q.id, antes)).find((p) => sirveSola(p, antes, previos)), J = juzgaParte(S, M.R.balance(S, antes), suya, otra, sola, antes.rel);
         const ver = (j) => `<p class="ver ${j.bien ? "si" : "ojo"}">${html(j.texto)}</p>`, b = M.R.balance(S, e), filas = [];
         for (const r of v.hechas) if (r.ids.some((i) => est.vistas.includes(limpio(i)))) filas.push([est.vistas.indexOf(limpio(r.ids.at(-1))), r.b.id, titulo2(r), texto(r)]);
         for (const p of v.planes) filas.push([est.vistas.indexOf(p.id), p.id, p.titulo, `${planteada(p)}${v.pareja?.includes(p.id) ? "" : ver(juzgaEcuacion(p, S, b, deClase(p.id), p.tipo === "resuelve" ? porque2(M, p, e) : "", sirveSola(p, e) && M.sol.por(solidoDe(M.R.socia(p.id, e))), e.rel, M.R.directa(p, e, M.ej.camino.map(limpio))))}`]);
@@ -3623,6 +3648,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const u = grupos2(est.pasos).at(-1);
       if (u?.s === id) {
         reabre();
+        est.vuelta = est.pasos.length;
         return pinta({ nuevo: true });
       }
       if (est.pasos.length > est.desde) est.desde = est.pasos.length;

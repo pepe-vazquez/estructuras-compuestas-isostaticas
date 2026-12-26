@@ -37,7 +37,7 @@ export function crearResolucion(m, sol) {
     const e = { ...ec(id), terminos: ordenar(todos.filter(t => !nulo(t)), r.k), nulos: [...new Set(todos.filter(nulo).map(t => t.f.inc))] }, s = sustituto(est), val = i => est.valores.get(i);
     const base = { id, e, titulo: titulo(e), letras: conLetras(e), numeros: conNumeros(e, s), operada: operada(e, val, s) };
     if (!todos.length) return { ...base, tipo: 'vacia' };
-    if (n === 0) return { ...base, tipo: 'contenida' };
+    if (n === 0) return { ...base, tipo: 'contenida', repetida: est.pasos.some(q => q.id === id) }; // repetida: es la misma ecuación, no comprueba nada
     if (n > 1) return { ...base, tipo: n === 2 ? 'dos' : 'muchas', incognitas: [...r.k.keys()] };
     const [[x, k]] = r.k, v = r.c === 0 ? 0 : -r.c / k, sg = Math.sign(k), num = -r.c * sg;
     return { ...base, tipo: 'resuelve', incognita: x, valor: v, despeje: despeje(e, est, x, k, num, v), arrastra: [...est.rel].filter(([, q]) => q.de === x).map(([u, q]) => { const w = q.k * v + q.c; return { inc: u, valor: w, de: x, texto: Math.abs(q.k - 1) < 1e-9 && !q.c ? `${u} = ${x} = ${fmt(w)}` : `${u} = ${enFuncion(q, fmtPar(v))} = ${fmt(w)}` }; }) };
@@ -87,12 +87,15 @@ export function crearResolucion(m, sol) {
       if (p.tipo === 'dos' && q.tipo === 'dos' && p.incognitas.every(i => q.incognitas.includes(i)) && plantear(b, aplicar(a, est, { relacionar: true }).est).tipo === 'resuelve') return [a, b]; }
     return null;
   }
-  /** Incógnitas de un sólido, ecuaciones independientes que las contienen y si alguna ecuación tiene solo una. */
+  /** Incógnitas de un sólido y ecuaciones que todavía sirven para obtenerlas (criterio 3.2).
+   *  ecuaciones: las del sólido; rango: las útiles, o independientes, que quedan; usadas: las ya utilizadas en él;
+   *  empezado: si ya se ha resuelto algo; suelta: si alguna ecuación tiene una sola incógnita. */
   function balance(S, est) {
     const inc = [...new Set(S.fuerzas.filter(f => f.inc && !est.valores.has(f.inc)).map(f => (est.rel.has(f.inc) ? est.rel.get(f.inc).de : f.inc)))], E = posibles(m, S).map(e => reducir(e, est)), A = E.map(r => inc.map(i => r.k.get(i) || 0)); let rango = 0;
     for (let c = 0; c < inc.length; c++) { const p = A.slice(rango).reduce((b, f, i) => (Math.abs(f[c]) > Math.abs(A[b][c]) ? i + rango : b), rango); if (!A[p] || Math.abs(A[p][c]) < 1e-9) continue; [A[rango], A[p]] = [A[p], A[rango]];
       for (let i = rango + 1; i < A.length; i++) { const w = A[i][c] / A[rango][c]; A[i] = A[i].map((v, j) => v - w * A[rango][j]); } rango++; }
-    return { inc, ecuaciones: S.soloMomentos ? 1 : S.tipo === 'nudo' ? 2 : 3, entera: rango === inc.length, rango, suelta: E.some(r => r.k.size === 1) };
+    return { inc, ecuaciones: S.soloMomentos ? 1 : S.tipo === 'nudo' ? 2 : 3, entera: rango === inc.length, rango, suelta: E.some(r => r.k.size === 1),
+      usadas: est.pasos.filter(p => p.e.solido.id === S.id).map(p => p.titulo.replace(' = 0', '')), empezado: est.pasos.length > 0 };
   }
 
   function aplicar(id, est, { relacionar = false } = {}) {
@@ -132,7 +135,8 @@ export function crearResolucion(m, sol) {
       if (p.tipo === 'contenida') continue;
       const r = aplicar(limpio, s, { relacionar: id.endsWith('~') });
       if (r.est === s) continue;
-      plan.push({ id, da: r.paso.tipo === 'resuelve' ? [r.paso.incognita, ...r.paso.arrastra.map(a => a.inc)] : [], usa: usados(r.paso, s), rel: r.paso.tipo === 'relacion' ? [...r.est.rel.keys()].filter(k => !s.rel.has(k)) : [] });
+      // si por otro orden ya da un valor, no se guarda como despeje («~»)
+      plan.push({ id: r.paso.tipo === 'relacion' ? id : limpio, da: r.paso.tipo === 'resuelve' ? [r.paso.incognita, ...r.paso.arrastra.map(a => a.inc)] : [], usa: usados(r.paso, s), rel: r.paso.tipo === 'relacion' ? [...r.est.rel.keys()].filter(k => !s.rel.has(k)) : [] });
       s = r.est;
     }
     if (!pide) return plan[0]?.id || null;

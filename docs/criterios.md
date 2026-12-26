@@ -14,7 +14,7 @@ Los criterios comunes a todas las aplicaciones, de cálculo y de dibujo, están 
 - No se calcula lo que no hace falta (2025, V_E).
 - **Cables con un punto de flecha conocida** (Pepe, 26-12-2026): el cable completo solo da dos ecuaciones independientes para sus tres incógnitas. La que falta se obtiene cortando el cable en el punto cuya flecha se conoce y tomando momentos en él con un solo lado, el izquierdo o el derecho. El alumno puede elegir cualquiera de los dos y siempre llega al resultado. Si el cable es parabólico, se corta en su punto más bajo.
 - **Ninguna elección razonable queda sin salida**: si una ecuación no basta, se dice qué falta y dónde se obtiene, y si no aporta nada nuevo, también se dice.
-- Al final se comprueba con momentos en un punto no utilizado y, si la suma no da cero, se dice qué porcentaje es del término mayor y que se debe a escribir con dos decimales. Antes de decirlo, la aplicación comprueba que con todos los decimales da cero (Pepe, 26-12-2026).
+- Al final se comprueba con momentos en un punto no utilizado y, si la suma no da cero, se dice qué porcentaje es del término mayor y que se debe a escribir con dos decimales. Antes de decirlo, la aplicación comprueba que con todos los decimales da cero (Pepe, 26-12-2026). Solo comprueba las operaciones, no el planteamiento, y así se dice (criterio común 5.13).
 
 - Si las dos incógnitas están en subestructuras distintas, se despeja una en la primera y se sustituye en la segunda (2006, celosía de 2007).
 
@@ -57,7 +57,7 @@ Los criterios comunes a todas las aplicaciones, de cálculo y de dibujo, están 
 
 **Pensar antes de ver**
 - Un solo recorrido, siempre en el mismo sitio: elegir la parte, elegir la ecuación y resolver. Lo resuelto se recoge encima por partes y la página no salta.
-- Se elige sobre el dibujo de la estructura dividida. Cada opción lleva sus incógnitas y sus ecuaciones, que se actualizan al resolver. Solo se cuenta: no se dice cuál conviene hasta que se elige o se pide.
+- Se elige sobre el dibujo de la estructura dividida. Cada opción lleva sus incógnitas y las ecuaciones útiles que le quedan (criterio común 3.2; Pepe, 26-12-2026), que se actualizan al resolver. Solo se cuenta: no se dice cuál conviene hasta que se elige o se pide.
 - «Subestructura» es el pórtico, la viga, la celosía o el cable. Los nudos y los cortes no son subestructuras y se llaman por su nombre. La estructura completa, tampoco.
 - La elección se puede cambiar en cualquier momento, antes y después de ver ecuaciones, sin perder lo resuelto.
 - El botón principal lleva siempre al paso siguiente. Quien prefiera elegir pulsa la parte y las ecuaciones: cada una se ve con una pulsación y se oculta con otra, y puede haber varias a la vista.

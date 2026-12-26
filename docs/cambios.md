@@ -1,5 +1,13 @@
 # Cambios
 
+## Versión 1.1: rigor (26-12-2026)
+- El dibujo donde se elige dice cuántas ecuaciones útiles quedan: «3 incógnitas, quedan 2 ecuaciones útiles». Antes ponía siempre 3, aunque ya se hubieran usado (1985) o no fueran independientes (cables). El mensaje de cada elección sale del mismo recuento.
+- Al volver a la misma subestructura, el mensaje se actualiza y dice qué ecuaciones ya se han usado.
+- Una ecuación ya usada no se presenta como comprobación.
+- La comprobación final dice que las operaciones son correctas y explica qué errores no detecta.
+- Corregido un fallo anterior: con algunos despejes en otro orden, un paso no se podía desplegar o decía «undefined».
+- Pruebas nuevas: el recuento frente a un rango calculado aparte, los mensajes, y 8 recorridos al azar por ejercicio con todo desplegado.
+
 ## Encabezado, pie y favicon comunes (26-12-2026)
 - La banda del grupo de innovación con los logotipos, el título con la versión y el pie son los de Articuladas, Diagramas, Cables e Inercia. El modo claro u oscuro se cambia en el pie y se recuerda.
 - Una casa gris, dibujada como estructura compuesta y a la izquierda de los logotipos, lleva a la página de aplicaciones.

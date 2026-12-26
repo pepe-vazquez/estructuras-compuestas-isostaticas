@@ -4,13 +4,14 @@ import { Lienzo, ajustar, esc, html, largo, r1 } from './svg.js';
 import { apoyo, articulacion, carrito, mapa } from './figuras.js';
 import { caja, posiciones, simbolo } from './esquema.js';
 import { recorrido } from '../modelo/cable.js';
+import { utiles } from '../textos/es.js';
 
 const RESTO = 0.3; // parte que se dibuja de una barra cortada
 const suma = (p, d) => [p[0] + d[0], p[1] + d[1]];
 const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 
 /** Lo que se lee en una opción. b: balance de incógnitas y ecuaciones. */
-export const leeOpcion = (nombre, b) => `${nombre}: ${b.inc.length ? `${plural(b.inc.length, 'incógnita', 'incógnitas')} (${b.inc.join(', ')}), ${plural(b.ecuaciones, 'ecuación', 'ecuaciones')}` : 'todo conocido'}`;
+export const leeOpcion = (nombre, b) => `${nombre}: ${b.inc.length ? `${plural(b.inc.length, 'incógnita', 'incógnitas')} (${b.inc.join(', ')}), ${utiles(b)}` : 'todo conocido'}`;
 
 /** Figuras del ejercicio: la principal y, si los hay, los nudos y los cortes de una subestructura. */
 export function figuras(m, sol) {
@@ -33,7 +34,7 @@ export function despiece(m, sol, fig, { ancho = 700, altoMax = 300, datos, elegi
   const suelto = (k, z) => suma(pos(k), casa(k)?.d || casa(z.puntos.find(q => q !== k))?.d || [0, 0]);
   const enlaces = fig.enlaces ? m.sueltas.filter(z => !fig.grupos.some(o => o.S.piezas.includes(z.id) && o.S.tipo !== 'nudo')) : [], mundo = [...fig.grupos.flatMap(g => g.S.puntos.map(mov(g))), ...enlaces.flatMap(z => z.puntos.map(k => suelto(k, z)))];
   if (fig.cable) { const w = fig.cable.length > 1 ? 40 : 0; fig.sep = w; if (!w) mundo.push(pos(fig.cable[0].corte.sig)); }
-  const etiqueta = S => { const { nombre, b } = datos(S), l = b.inc.length ? (breve ? [plural(b.inc.length, 'incógnita', 'incógnitas'), plural(b.ecuaciones, 'ecuación', 'ecuaciones')] : [`${plural(b.inc.length, 'incógnita', 'incógnitas')}, ${plural(b.ecuaciones, 'ecuación', 'ecuaciones')}`]) : ['todo conocido'];
+  const etiqueta = S => { const { nombre, b } = datos(S), l = b.inc.length ? (breve ? [plural(b.inc.length, 'incógnita', 'incógnitas'), utiles(b, true)] : [`${plural(b.inc.length, 'incógnita', 'incógnitas')}, ${utiles(b)}`]) : ['todo conocido'];
     const inc = breve || !b.inc.length ? '' : b.inc.join(', '); return { nombre, l, inc, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map(t => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(60, 28 + l.length * 17 + (inc ? 18 : 0)) }; };
   return ajustar(ancho, caja(mundo), k => {
     const g = new Lienzo(), T = mapa(k), ops = [];

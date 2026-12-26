@@ -5,7 +5,9 @@
 | 1 | Prototipo con 1984, enero de 2023, 1996 y 2025, sin editor | Aprobada por Pepe el 23-12-2026, en su cuarta versión |
 | 2 | Los demás exámenes sin cables cargados: 15 ejercicios | Entregada el 24-12-2026, con las respuestas de Pepe del 25-12 aplicadas |
 | 3 | Cables cargados y poleas: 9 ejercicios | En revisión |
-| Siguientes | Las del pliego de la aplicación | Sin empezar |
+| Evolución docente, versión 1 | Rigor: ecuaciones útiles y alcance de la comprobación | Entregada el 26-12-2026, en revisión |
+| Evolución docente, versión 2 | Piezas separadas, con las fuerzas de unión en las dos | Muestra con tres ejercicios |
+| Evolución docente, versiones 3 y 4 | «Por mi cuenta»; mapa y hoja de resumen (https://claude.ai/artifact/4eSvggwXbh4z4iiPKjSrn4) | Sin empezar |
 
 ## Decidido con Pepe
 

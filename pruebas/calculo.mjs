@@ -29,7 +29,7 @@ const abs0 = v => (Math.abs(v) < 1e-9 ? 0 : v);
 /** Texto del redondeo: la suma da cero con todos los decimales, la unidad es la suya y una reacción equivocada no se da por buena. */
 function resto(id, q, S, e, R, fuerzas) {
   const t = tx.comprobacion(q), M = q.e.tipo === 'M', n = `${id} ${q.e.id}: «${t}»`;
-  ok(q.exacta && t.endsWith('eacciones son correctas.'), `${n} no cuadra con todos los decimales`);
+  ok(q.exacta && t.endsWith('as operaciones son correctas.') && !/reacciones son correctas/.test(t), `${n} no cuadra con todos los decimales`);
   if (q.resto) { const [, s, ud, p, mayor] = t.match(/^La suma da (−?[\d,]+) (kN·m|kN), (?:un|menos del) ([\d,]+) % del? .*?\(([\d,]+) kN/) || [];
     ok(ud === (M ? 'kN·m' : 'kN') && t.includes(M ? 'momento' : 'fuerza mayor') && !(!M && /momento|distancia/.test(t)), `${n} unidad`); ok(/[1-9]/.test(p || ''), `${n} porcentaje nulo`);
     const z = v => +v.replace('−', '-').replace(',', '.'); cerca(z(p), Math.max(0.01, (Math.abs(z(s)) / z(mayor)) * 100), 0.006, `${n} porcentaje`); }
@@ -177,5 +177,30 @@ for (const ej of ejercicios) {
   for (const S of sol.lista.filter(S => S.tipo === 'cable' && !S.corteEn.bajo)) for (const q of R.posibles(S).filter(q => q.tipo === 'M' && q.centro !== S.corteEn.punto)) for (const lado of ['izq', 'der']) {
     const c = `${S.id}-${lado}:M:${S.corteEn.punto}`, a = sigue(inicio, q.id), b = a && sigue(a, c), d = sigue(inicio, c);
     ok(b, `${id}: tras ${q.id} no se puede seguir por ${c}`); ok(d, `${id}: no se puede empezar por ${c}`); if (b) acaba(b, 'el cable'); if (d) acaba(d, 'el cable'); }
+}
+// Recuento de ecuaciones útiles (criterio 3.2). El número que se lee se compara con el rango de una matriz que se
+// monta aquí con las fuerzas del sólido y momentos en un punto ajeno a la estructura, sin usar las ecuaciones de la aplicación.
+const rango = A => { A = A.map(f => [...f]); let r = 0; for (let c = 0; c < (A[0]?.length || 0) && r < A.length; c++) { let p = r; for (let i = r; i < A.length; i++) if (Math.abs(A[i][c]) > Math.abs(A[p][c])) p = i; if (Math.abs(A[p][c]) < 1e-8) continue; [A[r], A[p]] = [A[p], A[r]];
+  for (let i = r + 1; i < A.length; i++) { const k = A[i][c] / A[r][c]; for (let j = c; j < A[i].length; j++) A[i][j] -= k * A[r][j]; } r++; } return r; };
+function quedan(m, S, s) {
+  const O = S.soloMomentos ? m.pos(S.centros[0]) : [-3.7, 2.9], real = i => (s.rel.has(i) ? s.rel.get(i).de : i), F = S.fuerzas.filter(f => f.inc && !s.valores.has(f.inc)), inc = [...new Set(F.map(f => real(f.inc)))];
+  const fila = g => inc.map(i => F.filter(f => real(f.inc) === i).reduce((a, f) => a + g(f) * (s.rel.has(f.inc) ? s.rel.get(f.inc).k : 1), 0)), M = fila(f => f.momento || (f.p[0] - O[0]) * f.u[1] - (f.p[1] - O[1]) * f.u[0]);
+  return { inc, n: rango(S.soloMomentos ? [M] : S.tipo === 'nudo' ? [fila(f => f.u[0]), fila(f => f.u[1])] : [fila(f => f.u[0]), fila(f => f.u[1]), M]) };
+}
+for (const ej of ejercicios) {
+  const { m, sol, R } = monta(ej), id = ej.id, todas = sol.lista.flatMap(S => R.posibles(S)).map(q => q.id); let semilla = 23; const azar = n => (semilla = (semilla * 16807) % 2147483647) % n;
+  const mira = ids => { const s = R.rehacer(ids);
+    for (const S of sol.lista) { const b = R.balance(S, s), q = quedan(m, S, s); if (!b.inc.length) continue; const t = tx.utiles(b), corto = tx.utiles(b, true), lee = x => (/ninguna/.test(x) ? 0 : +x.match(/\d/)[0]), J = tx.juzgaParte(S, b, false, null).texto;
+      ok(b.inc.length === q.inc.length && lee(t) === q.n && lee(corto) === q.n, `${id} ${S.id} con ${ids}: dice «${t}» y quedan ${q.n}`);
+      ok(q.n === b.ecuaciones || /útil/.test(t), `${id} ${S.id}: no dice que solo ${q.n} son útiles`); ok(!/queda/.test(t) || ids.length > 0, `${id} ${S.id}: «${t}» antes de empezar`);
+      ok(/se puede resolver por completo/.test(J) && !/no se puede resolver por completo/.test(J) ? q.n === b.inc.length : q.n < b.inc.length, `${id} ${S.id} con ${ids}: «${J}» con ${b.inc.length} incógnitas y ${q.n} útiles`); }
+    // una ecuación ya usada no se presenta como comprobación; otra que ya no aporta nada, sí, pero solo de las operaciones
+    for (const z of todas) { const p = R.plantear(z, s); if (p.tipo !== 'contenida') continue; const ya = ids.some(i => i.replace('~', '') === z), t = tx.juzgaEcuacion(p, p.e.solido, R.balance(p.e.solido, s), false, '').texto; ok(ya ? /ya se ha usado/.test(t) && /ni sirve para comprobar/.test(t) : /comprobar las operaciones/.test(t), `${id} ${z} con ${ids}: «${t}»`); } };
+  for (let i = 0; i <= ej.camino.length; i++) mira(ej.camino.slice(0, i));
+  for (let n = 0; n < 12; n++) { const ids = []; for (let i = 0; i < 9; i++) { const s = R.rehacer(ids), una = todas.filter(q => R.plantear(q, s).tipo === 'resuelve'), dos = i < 4 ? todas.filter(q => R.plantear(q, s).tipo === 'dos' && R.socia(q, s)) : [], q = dos.length && (azar(2) || !una.length) ? dos[azar(dos.length)] + '~' : una[azar(una.length)]; if (!q) break; ids.push(q); mira([...ids]); } }
+}
+{ // 1985 (Pepe, 26-12-2026): al despejar Ax en la viga quedan 3 incógnitas y 2 ecuaciones útiles
+  const { sol, R } = monta(ejercicios.find(e => e.id === '1985')), S = sol.por('viga'), n = ids => { const b = R.balance(S, R.rehacer(ids)); return `${b.inc.length} incógnitas, ${tx.utiles(b)}`; };
+  ok(n([]) === '4 incógnitas, 3 ecuaciones', '1985, al empezar: ' + n([])); ok(n(['viga:Fx~']) === '3 incógnitas, quedan 2 ecuaciones útiles', '1985, tras el despeje: ' + n(['viga:Fx~']));
 }
 fin('Cálculo');
