@@ -1,0 +1,64 @@
+# Cambios
+
+## Cables con un punto de flecha conocida (26-12-2026)
+- 2016-17: el recorrido empieza por el cable completo y sigue cortando en C. Antes, quien empezaba por el cable completo y seguía por el lado que no era el de su relación se quedaba sin salida.
+- Los cables cortados ofrecen los dos lados en todos los ejercicios. Se admiten dos relaciones abiertas en función de la misma incógnita.
+- Los avisos dicen qué ecuación falta y dónde se obtiene, y en qué subestructura sale sola una incógnita.
+- Los cortes hablan de «lado izquierdo» y «lado derecho». La distancia directa lleva su ángulo recto en el dibujo.
+- Las componentes de una fuerza proyectada van siempre en su punto de aplicación, también en las barras cortadas (1996 y soporte con celosía).
+- Colores comunes a las cuatro aplicaciones.
+- Pruebas nuevas: parejas de elecciones en los 28 ejercicios y los dos lados de cada cable.
+
+## Proyecciones y cotas (25-12-2026)
+- Las distancias en metros se escriben siempre con dos decimales.
+- En las leyes, las fuerzas inclinadas se descomponen en x e y con su ángulo con la horizontal. Antes, en una barra vertical o inclinada, se usaba su ángulo con la barra (control de 2024 y mástil).
+- Momentos de una fuerza perpendicular a la barra que la une con el punto: distancia directa, sobre la barra (1984 con carrito, 1985 y soporte).
+- Comprobación final: el resto del redondeo se explica con su unidad y su porcentaje, y se verifica antes con todos los decimales.
+- Dos pruebas nuevas impiden que se pierda cualquiera de las dos reglas.
+
+## Fase 3: cables cargados y poleas
+- Nueve ejercicios nuevos: control de noviembre de 2024, pórtico con cable y polea, mástil con polea, 2005-06, 2016-17, pieza colgada de 2000, 2015, celosía con cable de 2024 y dos celosías unidas por un cable. Con 2025, forman la pestaña «Cables y poleas».
+- Cable parabólico, con sus extremos a la misma o a distinta altura; cable del que cuelga una pieza; carga incógnita; tracción dada y poleas.
+- Reacción de una polea, tensión en el cable y descenso de un apoyo.
+- En las celosías de barras cortas, el axil se escribe a lo largo de cada barra.
+- Corregidos los enunciados de 1985, 2000 (deslizadera) y 2006 según las respuestas de Pepe.
+- La comprobación final redondea igual que los números escritos.
+- La comprobación final no usa ningún punto en el que ya se hayan tomado momentos, tampoco si se tomaron en otra parte. Si el alumno los gasta todos, se comprueba con una suma de fuerzas sin plantear.
+- Los 28 ejercicios tienen sólido libre final y comprobación. Si no se piden todas las reacciones, se dibuja y se comprueba la parte resuelta.
+- En el dibujo del enunciado, las cargas repartidas llevan siempre su valor.
+- En el móvil, los dibujos se ven enteros. Los que quedan pequeños tienen un botón para ampliarlos.
+- La letra de cada nudo y la flecha de cada reacción quedan siempre más cerca de su nudo que de cualquier otro, si hay sitio.
+- En las estructuras que no son un pórtico, los diagramas dicen a qué lado van los positivos en los tramos verticales.
+
+## Fase 2: los demás exámenes sin cables cargados
+- Quince ejercicios nuevos, agrupados por tipo: celosías con pórticos y ménsulas, carritos, y rótulas, bielas y deslizadera.
+- Vínculos nuevos: empotramiento, deslizadera, apoyo en plano inclinado y carrito entre dos subestructuras. Cargas en cualquier dirección y momentos aplicados.
+- Sustitución entre dos subestructuras: se despeja una incógnita en una y se sustituye en la otra.
+- Los coeficientes de una relación se escriben con los decimales necesarios (0,375), porque después multiplican a otro resultado.
+- Los dibujos que no caben al lado del texto pasan debajo. Las etiquetas del dibujo donde se elige se reparten mejor en el móvil.
+- El signo de los diagramas se corta en el cero exacto.
+
+## Cuarta versión del prototipo
+- Se elige qué se aísla sobre el dibujo de la estructura dividida, con incógnitas y ecuaciones en cada opción.
+- «Cambiar de elección» en cualquier momento, sin perder lo resuelto.
+- «Subestructura» en lugar de «parte». Nudos y cortes, por su nombre.
+
+## Tercera versión del prototipo
+- Un solo recorrido en un sitio fijo: parte, ecuación, resultado. Lo resuelto se recoge encima.
+- Ecuaciones que se muestran y se ocultan, varias a la vez, con respuesta a cada elección.
+- Sustitución desarrollada en cinco pasos.
+- Esquemas de los tramos con proyecciones, ángulo y brazos, como en Diagramas.
+- «No genera momento» y operaciones intermedias plegadas.
+
+## Segunda versión del prototipo
+- Monigote de Diagramas en momentos, comprobaciones y tramos. Cada comprobación tiene su propio esquema.
+- Pasos en tres tiempos y elección propia junto a «Siguiente paso».
+- Enunciado fijo a la izquierda con los resultados obtenidos sobre él; en el móvil se abre con un botón.
+- 2025 con 5 ecuaciones. En 1996, EM se llama siempre cable.
+- Fuerzas que no intervienen, más oscuras.
+
+## Prototipo, fase 1
+- Cuatro ejercicios resueltos paso a paso, con elección propia de la ecuación y resolución de una sola pregunta.
+- Esquema de cada paso, leyes, diagramas de N, V y Mf, y tracciones, ángulos y forma del cable.
+- Dos cálculos independientes que se contrastan.
+- Pruebas de cálculo, de navegador y de contraste.

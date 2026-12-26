@@ -1,0 +1,20 @@
+export default {
+  id: '2017', titulo: '2016-17 · Pórtico, barra con momento y cable', resumen: 'Pórtico, barra articulada y cable con tres cargas', grupo: 'cables',
+  enunciado: 'El pórtico está articulado en G y en H se une a la barra HK, articulada en K y con un momento aplicado en su punto medio, J. El cable ABCDE se une al pórtico en A y se ancla en E, 4,00 m más abajo. El punto C queda 2,50 m por debajo de E. La altura de B y la de D son consecuencia del equilibrio.',
+  puntos: { A: [0, 10], B: [4, null, 4.2], C: [10, 3.5], D: [16, null, 4.4], E: [22, 6], F: [0, 5], G: [0, 0], H: [-9.6, 5], I: [-12, 5], J: [-6.8, -1], K: [-4, -7] },
+  piezas: [{ id: 'columna', puntos: ['A', 'F', 'G'] }, { id: 'viga', puntos: ['I', 'H', 'F'] }, { id: 'barra', puntos: ['K', 'J', 'H'] },
+    { id: 'cable', clase: 'cable', puntos: ['A', 'B', 'C', 'D', 'E'], conocido: 'C', nombre: 'cable ABCDE', art: 'el' }],
+  soldados: [{ punto: 'F', piezas: ['columna', 'viga'] }],
+  apoyos: [{ punto: 'G', tipo: 'fijo' }, { punto: 'K', tipo: 'fijo' }, { punto: 'E', tipo: 'fijo', giro: 90 }],
+  cargas: [{ tipo: 'repartida', nombre: 'q', pieza: 'viga', desde: 'I', hasta: 'F', q: 30, medida: 'barra' }, { tipo: 'momento', nombre: 'M', pieza: 'barra', punto: 'J', M: 30 },
+    { tipo: 'puntual', nombre: 'P_1', punto: 'B', F: [0, -10], arriba: true }, { tipo: 'puntual', nombre: 'P_2', punto: 'C', F: [0, -3], arriba: true }, { tipo: 'puntual', nombre: 'P_3', punto: 'D', F: [0, -6], arriba: true }],
+  partes: [{ id: 'barra', pieza: 'barra', nombre: 'barra HK', art: 'la' }, { id: 'portico', pieza: 'columna', nombre: 'pórtico IFAG', art: 'el' }],
+  separa: { barra: [-1, -2.5], cable: [2.5, 0] },
+  cotas: { abajo: [-12, -9.6, -4, 0, 4, 10, 16, 22], izquierda: [-7, 0, 5, 10], derecha: [3.5, 6, 10] },
+  preguntas: [
+    { id: 'a', texto: 'Esfuerzos máximos que se producen en el cable y ángulos.', pide: ['V_E', 'H_c', 'V_A'], cable: 'cable' },
+    { id: 'b', texto: 'Reacciones de vínculo en G y K.', pide: ['Gx', 'Gy', 'Kx', 'Ky'], final: true },
+    { id: 'c', texto: 'Diagramas de esfuerzos cortantes, axiles y momentos flectores del pórtico.', leyes: ['IH', 'HF', 'AF', 'FG'] },
+  ],
+  camino: ['cable:M:A~', 'cable-der:M:C', 'cable:Fy', 'barra:M:K~', 'portico:M:G', 'portico:Fx', 'portico:Fy', 'barra:Fx', 'barra:Fy'],
+};

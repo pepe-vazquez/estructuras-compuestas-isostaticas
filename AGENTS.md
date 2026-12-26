@@ -1,0 +1,11 @@
+# Cómo trabajar en este proyecto
+
+1. Lee el documento único de criterios de la asignatura (https://claude.ai/artifact/Fo8baz9xDjwCBiwHHAUVG3; copia en `/mnt/project-files/criterios/criterios.md`) y `docs/criterios.md`, que tiene lo propio de esta aplicación, antes de tocar cálculo, ecuaciones o dibujos. Los criterios son de clase y no se cambian sin que lo pida Pepe.
+2. Es una aplicación independiente. No se modifican desde aquí las otras aplicaciones de la asignatura.
+3. JavaScript nativo con módulos y SVG, sin dependencias. Unas 400 líneas por archivo como máximo.
+4. `js/didactica` no puede leer `js/motor`, ni al revés. Solo `js/contraste.js` conoce los dos.
+5. Los valores de referencia de un ejercicio nuevo se calculan aparte, en `pruebas/referencias.py`, con los datos tecleados del enunciado.
+6. Después de cada cambio: `node pruebas/calculo.mjs`, `node herramientas/un-archivo.mjs`, `node pruebas/navegador.cjs` y `node pruebas/contraste.cjs`. No se entrega nada con una prueba en rojo, y se miran los dibujos.
+7. Los textos van en castellano y en `js/textos/es.js` cuando son frases de la explicación.
+8. El monigote es común a todas las aplicaciones de la asignatura: se copia tal cual, no se redibuja.
+9. Cada entrega se anota en `docs/cambios.md`.

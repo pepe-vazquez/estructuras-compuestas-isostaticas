@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructuras compuestas isostáticas</title>
+<meta name="description" content="Aplicación docente para resolver a mano, paso a paso, estructuras isostáticas compuestas: barras, celosías, bielas, tirantes y cables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main id="app" class="wrap">
+  <header class="cab">
+    <div><h1>Estructuras compuestas isostáticas</h1><p class="sub">Veintiocho ejercicios, resueltos paso a paso</p></div>
+    <button type="button" class="btn" id="tema" aria-pressed="false">Modo oscuro</button>
+  </header>
+  <div id="grupos" class="grupos" role="tablist" aria-label="Tipo de estructura"></div>
+  <div id="ejs" class="ejs" role="radiogroup" aria-label="Ejercicio"></div>
+  <div class="plano">
+  <aside class="izq">
+    <h2 id="tit"></h2><p id="enu"></p>
+    <div class="fig" id="dibujo"></div><div class="resu" id="res"></div>
+  </aside>
+  <div id="der">
+    <div class="arriba">
+      <label>Qué se resuelve <select id="pide"></select></label>
+      <span class="bar"><button type="button" class="btn" id="todo">Resolver hasta el final</button><button type="button" class="btn" id="cero">Empezar de nuevo</button></span>
+    </div>
+    <p id="fallo" class="fallo" role="alert" hidden>Los dos cálculos de la aplicación no coinciden en este ejercicio, así que la resolución no se muestra. Avisa a tu profesor.</p>
+    <div id="cuerpo">
+      <section id="lista" aria-label="Pasos resueltos" hidden>
+        <div class="cabl"><h3>Lo ya resuelto</h3><button type="button" class="lnk" id="abre">Desplegar todo</button></div>
+        <ol id="hechos"></ol>
+      </section>
+      <section id="mesa" aria-label="Paso en curso"></section>
+      <div id="barra">
+        <p id="guia"></p><p id="falta"></p>
+        <div class="bar"><button type="button" class="btn" id="ver" aria-expanded="false" aria-controls="flota">Enunciado</button><button type="button" class="btn" id="atras">Deshacer</button><button type="button" class="btn pri" id="sig">Siguiente</button></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div id="flota" class="fig resu" hidden></div>
+  <p id="voz" class="voz" role="status"></p>
+  <footer>
+    <p>Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Unidades: kN, m y kN·m. Se muestran dos decimales, pero se calcula con todos.</p>
+    <p>Pepe Vázquez-Rodríguez © 2026. Licencia MIT. Escuela Técnica Superior de Arquitectura, Universidade da Coruña.</p>
+  </footer>
+</main>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

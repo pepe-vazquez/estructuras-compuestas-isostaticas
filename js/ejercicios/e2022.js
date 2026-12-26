@@ -1,0 +1,20 @@
+export default {
+  id: '2022', titulo: '2022 · Pórtico con celosía', resumen: 'Pórtico y celosía en voladizo', grupo: 'celosias',
+  enunciado: 'El pórtico ABCDE sostiene en voladizo una celosía, unida al pilar con las barras CF, CG y DG. El apoyo A es móvil y el apoyo E, fijo. En C la viga y el pilar están unidos rígidamente.',
+  puntos: { A: [0, 0], B: [3, 4], C: [7, 4], D: [7, 2], E: [7, 0], F: [9, 4], G: [9, 2], H: [11, 2] },
+  piezas: [{ id: 'viga', puntos: ['A', 'B', 'C'] }, { id: 'pilar', puntos: ['C', 'D', 'E'] }, ...['CF', 'CG', 'DG', 'FG', 'FH', 'GH'].map(b => ({ puntos: [...b] }))],
+  soldados: [{ punto: 'C', piezas: ['viga', 'pilar'] }], sueltas: ['CF', 'CG', 'DG'],
+  apoyos: [{ punto: 'A', tipo: 'movil' }, { punto: 'E', tipo: 'fijo' }],
+  cargas: [{ tipo: 'repartida', nombre: 'q_1', pieza: 'viga', desde: 'A', hasta: 'B', q: 2, medida: 'barra' }, { tipo: 'repartida', nombre: 'q_2', pieza: 'viga', desde: 'B', hasta: 'C', q: 1, medida: 'barra' },
+    { tipo: 'puntual', nombre: 'P_1', punto: 'F', F: [0, -10] }, { tipo: 'puntual', nombre: 'P_2', punto: 'H', F: [0, -20] }],
+  partes: [{ id: 'celosia', pieza: 'FG', nombre: 'celosía FGH', art: 'la' }, { id: 'portico', pieza: 'viga', nombre: 'pórtico', art: 'el' }],
+  nudos: ['H', 'F', 'G'],
+  separa: { celosia: [2, 0] },
+  cotas: { abajo: [0, 3, 7, 9, 11], derecha: [0, 2, 4] },
+  preguntas: [
+    { id: 'a', texto: 'Reacciones de vínculo y su comprobación.', pide: ['Ex', 'Ay', 'Ey'], final: true },
+    { id: 'b', texto: 'Esfuerzos en las barras de la celosía.', pide: ['N_FH', 'N_GH', 'N_CF', 'N_FG', 'N_CG', 'N_DG'] },
+    { id: 'c', texto: 'Leyes y diagramas característicos del pórtico.', leyes: ['AB', 'BC', 'CD', 'DE'] },
+  ],
+  camino: ['completa:Fx', 'completa:M:E', 'completa:Fy', 'nudo-H:Fy', 'nudo-H:Fx', 'nudo-F:Fx', 'nudo-F:Fy', 'nudo-G:Fy', 'nudo-G:Fx'],
+};
