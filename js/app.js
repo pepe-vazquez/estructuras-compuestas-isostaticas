@@ -17,6 +17,7 @@ import * as tx from './textos/es.js';
 import { despejada, mayus, nombreParte, planteada, porque, resuelta, sinCero, sustitucion, sustituida } from './vista/ecuaciones.js';
 import { extras as crearExtras } from './vista/extras.js';
 import { ampliar, escuchaAmpliar, figura } from './vista/figura.js';
+import { iniciarTema } from './vista/tema.js';
 
 const memoria = { lee: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, pon: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin memoria */ } } };
 const limpio = id => id.replace('~', ''), esExtra = x => x[0] === '@', solidoDe = id => limpio(id).split(':')[0];
@@ -65,7 +66,7 @@ export function iniciar(raiz, { motor = null } = {}) {
   const deClase = id => M.ej.camino.some(c => limpio(c) === limpio(id));
 
   // --- medidas de los dibujos ---
-  const hueco = () => ($('#mesa').clientWidth || 700) - 36, ancho = () => Math.max(300, Math.min(560, hueco() >= 700 ? hueco() * 0.52 : hueco())), anchoT = () => Math.max(300, Math.min(880, hueco()));
+  const hueco = () => ($('#mesa').clientWidth || 700) - 36, ancho = () => Math.max(300, Math.min(560, hueco() >= 664 ? hueco() * 0.52 : hueco())), anchoT = () => Math.max(300, Math.min(880, hueco()));
   const fig = (o, sitio = ancho() * 0.94) => figura(o, sitio);
 
   function izquierda(e) {
@@ -145,7 +146,7 @@ export function iniciar(raiz, { motor = null } = {}) {
     else if (!n && !S && !est.eligiendo) { h = ''; c = ''; }
     else if (!S && !est.eligiendo && esExtra(n)) { const antes = n.startsWith('@bajo'); h = antes ? 'Antes de empezar' : 'Ecuaciones terminadas'; c = `<p>${antes ? 'Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo.' : `Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es ${html(nombreExtra(n))}.`}</p>`; }
     else if (!S) {
-      const T = est.parte && M.sol.por(est.parte), w = anchoT(), F = figuras(M.m, M.sol), dos = $('#der').clientWidth >= 735, D = (f, o) => fig(despiece(M.m, M.sol, f, { datos: q => ({ nombre: q.tipo === 'corte' || q.tipo === 'corte-cable' ? `Lado ${/der$/.test(q.id) ? 'derecho' : 'izquierdo'}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, ...o }));
+      const T = est.parte && M.sol.por(est.parte), w = anchoT(), F = figuras(M.m, M.sol), dos = $('#der').clientWidth >= 700, D = (f, o) => fig(despiece(M.m, M.sol, f, { datos: q => ({ nombre: q.tipo === 'corte' || q.tipo === 'corte-cable' ? `Lado ${/der$/.test(q.id) ? 'derecho' : 'izquierdo'}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, ...o }));
       h = '¿Qué aíslas?'; c = `${marcha(0)}<p>${tx.comoElegir(M.sol)}</p>${T ? `<p class="otra">Ahora tienes ${html(tx.parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ''}${D(F[0], { ancho: Math.min(w, 860), breve: w < 560, altoMax: 260 })}
         ${F.length > 1 ? `<div class="cortes">${F.slice(1).map(f => { const muchos = f.grupos.filter(q => q.S.tipo === 'nudo').length > 2, a = dos && !muchos ? (w - 20) / 2 : w; return `<section${muchos ? ' class="entera"' : ''}><h3>${html(f.titulo)}</h3>${D(f, { ancho: a, altoMax: muchos ? 230 : 150, breve: a < 380 })}</section>`; }).join('')}</div>` : ''}`;
     } else {
@@ -192,9 +193,11 @@ export function iniciar(raiz, { motor = null } = {}) {
     pinta();
   }
 
+  /** Alto de la banda superior cuando se queda fija; el enunciado y los dibujos se colocan debajo. */
+  const techo = () => { const g = $('.gie'), h = getComputedStyle(g).position === 'sticky' ? g.getBoundingClientRect().height : 0; document.documentElement.style.setProperty('--techo', h + 'px'); return h; };
   /** Repinta sin que la página salte: el elemento de referencia se queda donde estaba. */
   function pinta({ nuevo = false, fila = null, ancla = '#mesa' } = {}) {
-    const donde = s => $(s)?.getBoundingClientRect().top, y0 = donde(ancla), foco = document.activeElement, f = foco && raiz.contains(foco) ? (foco.id ? '#' + CSS.escape(foco.id) : Object.entries(foco.dataset).map(([k, w]) => `[data-${k}="${CSS.escape(w)}"]`).join('')) : '';
+    const donde = s => (s ? $(s)?.getBoundingClientRect().top : undefined), y0 = donde(ancla), foco = document.activeElement, f = foco && raiz.contains(foco) ? (foco.id ? '#' + CSS.escape(foco.id) : Object.entries(foco.dataset).map(([k, w]) => `[data-${k}="${CSS.escape(w)}"]`).join('')) : '';
     const e = estado(), v = val(e), cab = est.pasos.find(x => x.startsWith('@cable:')); M.forma = cab ? tramosCable(M.m, cab.split(':')[1], v).forma : null;
     // Contraste con el motor completo, por encima de los dos cálculos
     const ls = est.pasos.filter(x => x.startsWith('@ley:')).map(x => M.L.ley(x.slice(5), v)); let mal; try { mal = contrastar(M.m, M.sol, M.comp, e.valores, ls); } catch { mal = [{ id: 'contraste' }]; }
@@ -204,8 +207,8 @@ export function iniciar(raiz, { motor = null } = {}) {
     if (f && document.activeElement !== foco) $(f)?.focus({ preventScroll: true });
     if (nuevo && foco && !foco.isConnected) $('#mesa h2')?.focus({ preventScroll: true }); // quien usa el teclado sigue en el paso nuevo
     if (y0 == null) return;
-    const y1 = donde(ancla); if (nuevo && (y0 < 50 || y0 > innerHeight * 0.35)) scrollBy(0, y1 - 62); else if (Math.abs(y1 - y0) > 0.5) scrollBy(0, y1 - y0);
-    if (fila) { const r = document.getElementById('f-' + fila)?.getBoundingClientRect(), pie = $('#barra').getBoundingClientRect().height + 12; if (r && r.bottom > innerHeight - pie) scrollBy(0, Math.min(r.bottom - innerHeight + pie, r.top - 12)); }
+    const y1 = donde(ancla), t = techo(); if (nuevo && (y0 < t + 50 || y0 > innerHeight * 0.35)) scrollBy(0, y1 - t - 62); else if (Math.abs(y1 - y0) > 0.5) scrollBy(0, y1 - y0);
+    if (fila) { const r = document.getElementById('f-' + fila)?.getBoundingClientRect(), pie = $('#barra').getBoundingClientRect().height + 12; if (r && r.bottom > innerHeight - pie) scrollBy(0, Math.min(r.bottom - innerHeight + pie, r.top - techo() - 12)); }
     $('#voz').textContent = nuevo ? $('#mesa h2')?.textContent || '' : '';
   }
 
@@ -226,12 +229,11 @@ export function iniciar(raiz, { motor = null } = {}) {
     else if (b.id === 'cero') { est.pasos = []; est.desde = 0; M.abiertos.clear(); vacia(); pinta({ nuevo: true }); }
     else if (b.id === 'abre') { const G = grupos(est.pasos.slice(0, est.desde)), todos = G.every((g, i) => M.abiertos.has('g' + i)); G.forEach((g, i) => M.abiertos[todos ? 'delete' : 'add']('g' + i)); pinta({ ancla: '#lista' }); }
     else if (b.id === 'ver') { const f = $('#flota'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); b.textContent = f.hidden ? 'Enunciado' : 'Ocultar'; }
-    else if (b.id === 'tema') { const o = document.documentElement, osc = (o.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'; o.dataset.theme = osc ? 'light' : 'dark'; b.setAttribute('aria-pressed', String(!osc)); }
   });
-  escuchaAmpliar(raiz);
+  escuchaAmpliar(raiz); iniciarTema($('#thm')); techo();
   raiz.addEventListener('keydown', ev => { const op = ev.target.closest?.('.op'); if (op && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); elige(op.dataset.parte); } });
   raiz.addEventListener('change', ev => { if (ev.target.id === 'pide') { est.pregunta = ev.target.value; pinta(); } });
-  let w = raiz.clientWidth, t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (raiz.clientWidth !== w) { w = raiz.clientWidth; pinta(); } }, 150); });
-  recupera(); pinta({ ancla: '#ejs' });
+  let w = raiz.clientWidth, t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (raiz.clientWidth !== w) { w = raiz.clientWidth; techo(); pinta(); } }, 150); });
+  recupera(); pinta({ ancla: null }); // al abrir, la página se queda arriba
   return { est, pinta, pendiente, modelo: () => M, abre };
 }

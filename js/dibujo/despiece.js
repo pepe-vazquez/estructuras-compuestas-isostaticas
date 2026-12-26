@@ -34,7 +34,7 @@ export function despiece(m, sol, fig, { ancho = 700, altoMax = 300, datos, elegi
   const enlaces = fig.enlaces ? m.sueltas.filter(z => !fig.grupos.some(o => o.S.piezas.includes(z.id) && o.S.tipo !== 'nudo')) : [], mundo = [...fig.grupos.flatMap(g => g.S.puntos.map(mov(g))), ...enlaces.flatMap(z => z.puntos.map(k => suelto(k, z)))];
   if (fig.cable) { const w = fig.cable.length > 1 ? 40 : 0; fig.sep = w; if (!w) mundo.push(pos(fig.cable[0].corte.sig)); }
   const etiqueta = S => { const { nombre, b } = datos(S), l = b.inc.length ? (breve ? [plural(b.inc.length, 'incógnita', 'incógnitas'), plural(b.ecuaciones, 'ecuación', 'ecuaciones')] : [`${plural(b.inc.length, 'incógnita', 'incógnitas')}, ${plural(b.ecuaciones, 'ecuación', 'ecuaciones')}`]) : ['todo conocido'];
-    const inc = breve || !b.inc.length ? '' : b.inc.join(', '); return { nombre, l, inc, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map(t => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(58, 28 + l.length * 17 + (inc ? 18 : 0)) }; };
+    const inc = breve || !b.inc.length ? '' : b.inc.join(', '); return { nombre, l, inc, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map(t => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(60, 28 + l.length * 17 + (inc ? 18 : 0)) }; };
   return ajustar(ancho, caja(mundo), k => {
     const g = new Lienzo(), T = mapa(k), ops = [];
     const zona = (S, dentro, cls = '') => { const e = etiqueta(S); return `<g class="op${S.id === elegida ? ' sel' : ''}${cls}" data-parte="${esc(S.id)}" role="button" tabindex="0"${S.id === elegida ? ' aria-current="true"' : ''} aria-label="${esc(e.lee.replace(/_/g, ' '))}">${dentro}</g>`; };

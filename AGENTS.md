@@ -8,4 +8,5 @@
 6. Después de cada cambio: `node pruebas/calculo.mjs`, `node herramientas/un-archivo.mjs`, `node pruebas/navegador.cjs` y `node pruebas/contraste.cjs`. No se entrega nada con una prueba en rojo, y se miran los dibujos.
 7. Los textos van en castellano y en `js/textos/es.js` cuando son frases de la explicación.
 8. El monigote es común a todas las aplicaciones de la asignatura: se copia tal cual, no se redibuja.
-9. Cada entrega se anota en `docs/cambios.md`.
+9. El encabezado y el pie son comunes a las aplicaciones de la asignatura: mismas clases y mismos textos. No se cambian solo aquí.
+10. Cada entrega se anota en `docs/cambios.md`.

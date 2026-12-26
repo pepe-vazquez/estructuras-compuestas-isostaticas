@@ -45,10 +45,10 @@ const lista = p => p.evaluate(() => [...document.querySelectorAll('#res li b')].
       ok(!z.length, `${id} tras ${n} pulsaciones, el enunciado enseña ${z}`);
       const nombre = await p.textContent('#sig'), t0 = await p.evaluate(() => document.querySelector('#mesa h2')?.textContent), y0 = await p.evaluate(() => document.querySelector('#mesa').getBoundingClientRect().top);
       await p.click('#sig');
-      const r = await p.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(), f = [...document.querySelectorAll('.fila')].at(-1)?.getBoundingClientRect(); return { b: q('#sig'), m: q('#mesa').top, f: f && f.bottom, barra: q('#barra').top, h: document.querySelector('#mesa h2')?.textContent, alto: innerHeight, fin: document.documentElement.scrollHeight - innerHeight - scrollY }; });
+      const r = await p.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(), f = [...document.querySelectorAll('.fila')].at(-1)?.getBoundingClientRect(); return { b: q('#sig'), m: q('#mesa').top, techo: q('.gie').bottom > 0 && getComputedStyle(document.querySelector('.gie')).position === 'sticky' ? q('.gie').bottom : 0, f: f && f.bottom, ft: f && f.top, barra: q('#barra').top, h: document.querySelector('#mesa h2')?.textContent, alto: innerHeight, fin: document.documentElement.scrollHeight - innerHeight - scrollY }; });
       ok(r.b.top > 0 && r.b.bottom <= r.alto, `${id}, «${nombre}»: el botón se va de la vista`);
-      if (r.h !== t0) ok(r.m >= -1 && r.m < r.alto * 0.4, `${id}, «${nombre}»: el paso nuevo no empieza a la vista (${r.m})`);
-      else ok(Math.abs(r.m - y0) < 2 || (r.f && r.f <= r.barra + 1), `${id}, «${nombre}»: la página salta de ${y0} a ${r.m}`);
+      if (r.h !== t0) ok(r.m >= r.techo - 1 && r.m < r.alto * 0.4, `${id}, «${nombre}»: el paso nuevo no empieza a la vista (${r.m})`);
+      else ok(Math.abs(r.m - y0) < 2 || (r.f && (r.f <= r.barra + 1 || Math.abs(r.ft - r.techo - 12) < 2)), `${id}, «${nombre}»: la página salta de ${y0} a ${r.m}`);
       ok(await p.evaluate(() => [...document.querySelectorAll('#mesa .fig,#mesa .tab,.izq .fig')].every(e => e.scrollWidth <= e.clientWidth + 1)), `${id}, «${nombre}», ${n}: se corta un dibujo`);
       ok((await lista(p)).length - antes.length <= 2, `${id}, «${nombre}»: aparecen varios resultados a la vez`); }
     ok(await p.isVisible('#fin'), `${id}: el recorrido no termina`);
@@ -81,6 +81,13 @@ const lista = p => p.evaluate(() => [...document.querySelectorAll('#res li b')].
       await c(`[data-ec="cable:M:${e}"]`); ok(/^Despejar/.test(await p.textContent('#sig')), `${n}: no deja despejar`); await c('#sig'); ok(/Cortar el cable en C/.test(await p.textContent('#sig')), `${n}: no lleva al corte`);
       await c('#otra', `[data-parte="cable-${lado}"] .car`, `[data-ec="cable-${lado}:M:C"]`); ok(/^(Despejar|Resolver)/.test(await p.textContent('#sig')), `${n}: el lado no tiene salida`);
       let i = 0; for (; i < 12 && !(await lista(p)).includes('Hc'); i++) await c('#sig'); ok(i < 12, `${n}: no se obtiene H_c`); ok(!/undefined|NaN|⟦/.test(await mesa()), `${n}: texto roto`); (await p.evaluate(mira)).forEach(t => mal.push(`${n}: ${t}`)); await c('#todo'); ok(await p.isVisible('#fin'), `${n}: no termina`); }
+    await p.close(); });
+  // encabezado y pie comunes: imágenes, modo oscuro recordado, nada tapado por la banda fija
+  if (con('1984')) for (const w of [1440, 1280, 768, 390]) tareas.push(async () => { const p = await nueva(w, 'light'); await abre(p, '1984'); const n = `encabezado a ${w}px`;
+    ok(await p.evaluate(() => scrollY === 0), `${n}: la página no se abre arriba`); ok(await p.evaluate(() => document.querySelector('.lg').firstElementChild.matches('a.ir-apps[href="https://pepe-vazquez.github.io/apps/"]:not([target])') && document.querySelector('.ir-apps').getBoundingClientRect().height === 52 && new Set([...document.querySelector('.lg').children].map(e => e.getBoundingClientRect().top)).size === 1 && [...document.images].length === 4 && [...document.images].every(i => i.naturalWidth > 0 && i.alt)), `${n}: falta un logotipo o el icono de vuelta`);
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${n}: se desborda`); ok(!!await p.locator('link[rel=icon]').count(), `${n}: sin favicon`);
+    const t = () => p.textContent('#thm span'), f = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor); ok(await t() === 'Modo oscuro' && await f() === 'rgb(255, 255, 255)', `${n}: empieza en claro`); await p.click('#thm'); ok(await t() === 'Modo claro' && await f() === 'rgb(18, 20, 23)', `${n}: no pasa a oscuro`); await p.reload(); ok(await f() === 'rgb(18, 20, 23)', `${n}: no recuerda el modo`);
+    await p.click('#sig'); ok(await p.evaluate(() => { const g = document.querySelector('.gie').getBoundingClientRect(), h = document.querySelector('#mesa h2').getBoundingClientRect(); return h.top >= g.bottom; }), `${n}: la banda tapa el paso`);
     await p.close(); });
   // elecciones propias
   if (con('1984')) tareas.push(async () => { const p = await nueva(1440, 'light'), c = (...s) => s.reduce((a, x) => a.then(() => p.click(x)), Promise.resolve()), mesa = () => p.textContent('#mesa'), filas = () => p.locator('.fila').count(); await abre(p, '1984');

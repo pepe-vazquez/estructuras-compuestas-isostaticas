@@ -5,17 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estructuras compuestas isostáticas</title>
 <meta name="description" content="Aplicación docente para resolver a mano, paso a paso, estructuras isostáticas compuestas: barras, celosías, bielas, tirantes y cables.">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<main id="app" class="wrap">
-  <header class="cab">
-    <div><h1>Estructuras compuestas isostáticas</h1><p class="sub">Veintiocho ejercicios, resueltos paso a paso</p></div>
-    <button type="button" class="btn" id="tema" aria-pressed="false">Modo oscuro</button>
-  </header>
+<div id="app">
+<!-- Encabezado común a las aplicaciones de la asignatura: misma estructura y clases que en Articuladas y Cables -->
+<div class="band gie"><div class="wrap gie-w">
+<p>Grupo de innovación educativa: Diseño de Estructuras Arquitectónicas. Escuela Técnica Superior de Arquitectura. Universidade da Coruña. Diciembre 2026.</p>
+<div class="lg"><a class="ir-apps" href="https://pepe-vazquez.github.io/apps/" title="Volver a todas las aplicaciones" aria-label="Volver a todas las aplicaciones"><svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><path d="M9 43L43 43" stroke-width="1.4"/><path d="M9 43L9 22.5L26 8L43 22.5L43 43" stroke-width="3.6"/><circle cx="9" cy="43" r="3"/><circle cx="43" cy="43" r="3"/><circle cx="26" cy="8" r="3"/></svg></a>
+<a href="https://www.udc.gal/es/gea/" target="_blank" rel="noopener" title="Departamento (DCEACA)"><img src="img/logo-departamento.png" alt="Logotipo del Departamento" width="52" height="52"></a>
+<a href="https://etsa.udc.es/web/" target="_blank" rel="noopener" title="ETSAC"><img class="lgi" src="img/logo-etsac.png" alt="Logotipo de la ETSAC" width="52" height="52"></a>
+<a href="https://www.udc.gal/es/" target="_blank" rel="noopener" title="Universidade da Coruña"><img src="img/logo-udc.png" alt="Logotipo de la Universidade da Coruña" width="52" height="52"></a>
+</div>
+</div></div>
+<header class="band hd"><div class="wrap">
+<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.0</span></h1>
+<p class="sub">Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.</p></div>
+</div></header>
+<main class="band sec"><div class="wrap">
   <div id="grupos" class="grupos" role="tablist" aria-label="Tipo de estructura"></div>
   <div id="ejs" class="ejs" role="radiogroup" aria-label="Ejercicio"></div>
   <div class="plano">
@@ -44,11 +58,13 @@
   </div>
   <div id="flota" class="fig resu" hidden></div>
   <p id="voz" class="voz" role="status"></p>
-  <footer>
-    <p>Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Unidades: kN, m y kN·m. Se muestran dos decimales, pero se calcula con todos.</p>
-    <p>Pepe Vázquez-Rodríguez © 2026. Licencia MIT. Escuela Técnica Superior de Arquitectura, Universidade da Coruña.</p>
-  </footer>
-</main>
+</div></main>
+<!-- Entre el ejercicio y el pie: sitio para el apartado de teoría, <section class="band"><div class="wrap">…</div></section> -->
+<footer class="band ft"><div class="wrap">
+<p class="autoria">Aplicación realizada por Pepe Vázquez-Rodríguez, con Claude como principal desarrollador, como herramienta de aprendizaje para el estudiantado de la materia Fundamentos Físicos para la Arquitectura 1 de la Escuela Técnica Superior de Arquitectura de A Coruña. Forma parte de un conjunto de <a href="https://pepe-vazquez.github.io/apps/" target="_blank" rel="noopener" title="Catálogo de aplicaciones de Física 1">aplicaciones de estructuras</a>.<br>Los resultados que aparecen en pantalla deben ser revisados con cuidado por el usuario de acuerdo con la documentación compartida por el profesor en el campus virtual y en el equipo de Teams de la materia.<br><span class="mut">Unidades: kN, m y kN·m. Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Se muestran dos decimales, pero se calcula con todos.</span></p>
+<div class="fab"><a href="https://fabacademy.org/2025/labs/aindustriosa/students/pepe-vazquez/" target="_blank" rel="noopener" title="Fab Academy: Pepe Vázquez-Rodríguez"><img class="lgi" src="img/logo-fabacademy.png" alt="Logotipo de Pepe Vázquez-Rodríguez en Fab Academy" width="52" height="52"></a><span class="fabt"><span class="pv">Pepe Vázquez-Rodríguez © 2026</span><span class="lic">Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.</span></span><button type="button" class="thm" id="thm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Modo oscuro</span></button></div>
+</div></footer>
+</div>
 <script type="module" src="js/principal.js"></script>
 </body>
 </html>

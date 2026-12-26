@@ -1,5 +1,11 @@
 # Cambios
 
+## Encabezado, pie y favicon comunes (26-12-2026)
+- La banda del grupo de innovación con los logotipos, el título con la versión y el pie son los de Articuladas, Diagramas, Cables e Inercia. El modo claro u oscuro se cambia en el pie y se recuerda.
+- Una casa gris, dibujada como estructura compuesta y a la izquierda de los logotipos, lleva a la página de aplicaciones.
+- Favicon e iconos propios en `img/icons/` (el dibujo está en `icono.svg`): las dos subestructuras separadas, con las fuerzas de unión iguales y de sentido contrario.
+- Los márgenes de la página son los de las otras aplicaciones. El cálculo no cambia.
+
 ## Cables con un punto de flecha conocida (26-12-2026)
 - 2016-17: el recorrido empieza por el cable completo y sigue cortando en C. Antes, quien empezaba por el cable completo y seguía por el lado que no era el de su relación se quedaba sin salida.
 - Los cables cortados ofrecen los dos lados en todos los ejercicios. Se admiten dos relaciones abiertas en función de la misma incógnita.

@@ -17,4 +17,4 @@ node pruebas/contraste.cjs         # qué hace la ventana si los dos cálculos n
 
 La documentación está en `docs/`: criterios, arquitectura, plan y cambios. Es una aplicación independiente de las demás de la asignatura y no comparte código con ellas.
 
-Pepe Vázquez-Rodríguez © 2026. Licencia MIT.
+Pepe Vázquez-Rodríguez © 2026. Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.
