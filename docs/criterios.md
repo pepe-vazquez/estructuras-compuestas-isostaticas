@@ -57,7 +57,7 @@ Los criterios comunes a todas las aplicaciones, de cálculo y de dibujo, están 
 
 **Pensar antes de ver**
 - Un solo recorrido, siempre en el mismo sitio: elegir la parte, elegir la ecuación y resolver. Lo resuelto se recoge encima por partes y la página no salta.
-- Se elige sobre el dibujo de la estructura dividida. Cada opción lleva sus incógnitas y las ecuaciones útiles que le quedan (criterio común 3.2; Pepe, 26-12-2026), que se actualizan al resolver. Solo se cuenta: no se dice cuál conviene hasta que se elige o se pide.
+- Se elige sobre el dibujo de la estructura dividida. Al señalar una opción aparecen sus fuerzas, con el mismo sentido que en su esquema, y se atenúa lo demás (criterio común 8.12; Pepe, 26-12-2026). Cada opción lleva sus incógnitas y las ecuaciones útiles que le quedan (criterio común 3.2; Pepe, 26-12-2026), que se actualizan al resolver. Solo se cuenta: no se dice cuál conviene hasta que se elige o se pide.
 - «Subestructura» es el pórtico, la viga, la celosía o el cable. Los nudos y los cortes no son subestructuras y se llaman por su nombre. La estructura completa, tampoco.
 - La elección se puede cambiar en cualquier momento, antes y después de ver ecuaciones, sin perder lo resuelto.
 - El botón principal lleva siempre al paso siguiente. Quien prefiera elegir pulsa la parte y las ecuaciones: cada una se ve con una pulsación y se oculta con otra, y puede haber varias a la vista.

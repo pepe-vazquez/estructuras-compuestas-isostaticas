@@ -111,6 +111,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 .cortes .entera{grid-column:1/-1}
 /* dibujos que no caben al lado del texto: debajo, a todo el ancho */
 .dos.dos:has(.larga){grid-template-columns:minmax(0,1fr)}.dos:has(.larga) .lam{position:static;display:flex;flex-wrap:wrap;gap:14px}
+
+/* fuerzas de cada opción, al señalarla */
+.fz{visibility:hidden;pointer-events:none}.fz.ve{visibility:visible}.desp .op{transition:opacity .12s}.esq .op .ci .nx{fill:var(--un)}.desp.aisla .op:not(.ve):not(.todo){opacity:.3}
 </style>
 </head>
 <body>
@@ -125,7 +128,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 </div>
 </div></div>
 <header class="band hd"><div class="wrap">
-<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.1</span></h1>
+<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.2</span></h1>
 <p class="sub">Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.</p></div>
 </div></header>
 <main class="band sec"><div class="wrap">
@@ -304,7 +307,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     cargas: [{ tipo: "puntual", nombre: "P_1", punto: "B", F: [4, 0] }, { tipo: "puntual", nombre: "P_2", punto: "F", F: [0, -10] }, { tipo: "repartida", nombre: "q", pieza: "der", desde: "I", hasta: "J", q: 2, medida: "barra" }],
     partes: [{ id: "celosia", pieza: "EF", nombre: "celosía", art: "la" }, { id: "izq", pieza: "izq", nombre: "ménsula ABCD", art: "la" }, { id: "der", pieza: "der", nombre: "ménsula KJIH", art: "la" }],
     nudos: ["G", "E"],
-    separa: { celosia: [0, 1.2], izq: [-1, 0], der: [1, 0] },
+    separa: { celosia: [0, 1.2], izq: [0, 0], der: [1, 0] },
     cotas: { abajo: [0, 3, 5.5, 8, 12], izquierda: [0, 2.5, 5, 7, 8.5] },
     preguntas: [
       { id: "a", texto: "Reacciones de vínculo en A y K.", pide: ["N_DE", "Hx", "Hy", "Ax", "Ay", "M_A", "Kx", "Ky", "M_K"], final: true },
@@ -1896,7 +1899,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const w = Math.min(c[2], q[2]) - Math.max(c[0], q[0]) + 3 * a2, h2 = Math.min(c[3], q[3]) - Math.max(c[1], q[1]) + a2;
         if (w > 0 && h2 > 0) s2 += 40 + w * h2;
       }
+      const x0 = c[0] - 4 - aire, y0 = c[1] - 1 - aire, x1 = c[2] + 4 + aire, y1 = c[3] + 1 + aire;
       for (const [p, q, k] of this.lineas) {
+        if (p[0] < x0 && q[0] < x0 || p[0] > x1 && q[0] > x1 || p[1] < y0 && q[1] < y0 || p[1] > y1 && q[1] > y1) continue;
         const l = dentro(p, q, [c[0] - 4 - aire, c[1] - 1 - aire, c[2] + 4 + aire, c[3] + 1 + aire]);
         if (l > 0) s2 += k * (10 + l);
       }
@@ -1971,14 +1976,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     }
     return t1 > t0 ? (t1 - t0) * Math.hypot(...d) : 0;
   }
-  function ajustar(ancho, mundo, pinta, { altoMax = 430, minimo = 13, margen = 120 } = {}) {
-    minimo = Math.min(minimo, 380 / Math.max(...mundo, 1));
+  function ajustar(ancho, mundo, pinta, { altoMax = 430, minimo: minimo2 = 13, margen = 120 } = {}) {
+    minimo2 = Math.min(minimo2, 380 / Math.max(...mundo, 1));
     if (ancho < 380 && ancho > 200) ancho *= 1.2;
     let k = Math.min((ancho - margen) / Math.max(mundo[0], 0.5), altoMax / Math.max(mundo[1], 0.5), 110), out;
     for (let i = 0; i < 6; i++) {
-      k = Math.max(k, minimo);
+      k = Math.max(k, minimo2);
       out = pinta(k);
-      if (out.ancho <= ancho || k <= minimo) break;
+      if (out.ancho <= ancho || k <= minimo2) break;
       k *= Math.max(0.6, (ancho - (out.ancho - mundo[0] * k)) / Math.max(mundo[0] * k, 1));
     }
     return out;
@@ -2633,6 +2638,87 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     }, { altoMax: nudo ? 40 : 270, margen: 170, minimo: nudo ? 22 : Math.max(Math.min(22, 260 / caja(mundo)[0]), 210 / Math.max(...caja(mundo))) });
   }
 
+  // js/dibujo/incognitas.js
+  var CAR2 = 8.13;
+  var ALTO = 16;
+  var AL_LADO = [0.5, 0.2, 0.8, 0, 1];
+  var LADOS = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.7, -0.7], [-0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]];
+  var hueco = (c, { a: a2, b }) => {
+    let d = 1e9;
+    for (let i = 0; i <= 12; i++) {
+      const x2 = a2[0] + (b[0] - a2[0]) * i / 12, y = a2[1] + (b[1] - a2[1]) * i / 12;
+      d = Math.min(d, Math.hypot(Math.max(0, c[0] - x2, x2 - c[2]), Math.max(0, c[1] - y, y - c[3])));
+    }
+    return d;
+  };
+  var LARGO = 38;
+  var LEJOS = 65;
+  var clases = (f, v) => f.clase === "carga" ? ["fp", "tp"] : v != null ? [f.clase === "union" ? "fk un" : "fk", f.clase === "union" ? "tu" : "tk"] : f.clase === "union" ? ["fu", "tu"] : ["fr", "tr"];
+  function incognitas(g, S, sitio, valor, ajenas = [], rumbo = () => null) {
+    const h2 = new Lienzo(), ini = [g.lineas.length, g.cajas.length];
+    h2.lineas = g.lineas.map((l) => ajenas.includes(l) ? [l[0], l[1], l[2] * 0.12] : l);
+    h2.cajas = [...g.cajas];
+    const F = [];
+    let n = 0;
+    const coste = (a2, b) => h2._coste([Math.min(a2[0], b[0]) - 3, Math.min(a2[1], b[1]) - 3, Math.max(a2[0], b[0]) + 3, Math.max(a2[1], b[1]) + 3]);
+    for (const f of S.fuerzas) {
+      if (!f.inc || f.reparto) continue;
+      const v = valor(f.inc);
+      if (v === 0) continue;
+      const q = sitio(f), [cf, ct] = clases(f, v), con2 = (u2 = "kN") => v == null ? f.nombre : `${f.nombre} = ${fmt(v)} ${u2}`;
+      if (!q) continue;
+      n++;
+      if (f.momento) {
+        h2.rotulo(con2("kN·m"), giro(h2, q, f.momento, cf, 27, "fuerzas"), { cls: ct, dir: [0.4, -1], prio: 3 });
+        continue;
+      }
+      const u = rumbo(f) || [f.u[0], -f.u[1]], w = [-u[1], u[0]], tira2 = !!f.axil || S.tipo === "cable" || f.clase === "reaccion" && /^(H_c|V_)/.test(f.inc);
+      const cortada = f.axil && S.tipo === "corte" && S.corte.includes(f.biela);
+      let m = null;
+      for (const s2 of f.axil ? [1] : [-1, 1]) for (const lado of cortada ? [0] : [0, 13, -13, 21, -21]) for (let e = 5; e <= LEJOS; e += 5) {
+        const p = (t) => [q[0] + u[0] * t * s2 + w[0] * lado, q[1] + u[1] * t * s2 + w[1] * lado], [a2, b] = s2 < 0 ? [p(e + LARGO), p(e)] : [p(e), p(e + LARGO)];
+        const c = (Math.abs(u[0] * u[1]) > 0.02 ? [0, 1, 2, 3].reduce((z, i) => z + coste([a2[0] + (b[0] - a2[0]) * i / 4, a2[1] + (b[1] - a2[1]) * i / 4], [a2[0] + (b[0] - a2[0]) * (i + 1) / 4, a2[1] + (b[1] - a2[1]) * (i + 1) / 4]), 0) : coste(a2, b)) * 2 + (e - 5) * 0.9 + Math.abs(lado) * 1.6 + (f.axil && !cortada ? Math.max(0, e - 30) * 4 : 0) + (lado && !f.axil ? Math.max(0, e - 15) * 3 : 0) + (s2 > 0 === tira2 ? 0 : f.clase === "union" && !tira2 ? 9 : 45);
+        if (!m || c < m.c) m = { c, a: a2, b, lado, lejos: s2 < 0 ? a2 : b };
+      }
+      h2.flecha("fuerzas", m.a, m.b, `${cf} de-${f.inc}`, 10);
+      F.push({ a: m.a, b: m.b, fin: m.lejos, inc: f.inc, cls: ct, txts: v == null ? [f.nombre] : [con2(), f.nombre] });
+    }
+    if (!n) return null;
+    h2.coloca();
+    rotula(h2, F);
+    const obst = [...h2.lineas.slice(ini[0]).map(([a2, b]) => [a2, b, 2.5]), ...h2.cajas.slice(ini[1]).flatMap((c) => [c[1], c[3]].map((y) => [[c[0], y], [c[2], y], 1.3]))];
+    return { obst, ext: h2.ext, svg: `<g class="fz" data-de="${esc(S.id)}" aria-hidden="true">${h2.capas.fuerzas.join("")}${h2.capas.textos.join("")}</g>` };
+  }
+  function rotula(h2, F) {
+    const sitio = (o) => {
+      let m = null;
+      o.txts.forEach((txt, corto) => {
+        const w = largo(txt) * CAR2, otras = F.filter((z) => z !== o);
+        for (const i of AL_LADO) for (const l of LADOS) for (const s2 of [6, 11, 17]) {
+          const p = [o.a[0] + (o.b[0] - o.a[0]) * i, o.a[1] + (o.b[1] - o.a[1]) * i], x2 = p[0] + l[0] * (s2 + w / 2), y = p[1] + l[1] * (s2 + ALTO / 2), c = [x2 - w / 2, y - ALTO / 2, x2 + w / 2, y + ALTO / 2];
+          const d = hueco(c, o), cerca2 = Math.min(1e9, ...otras.map((z) => hueco(c, z))), k = (s2 - 6) * 0.8 + Math.hypot(p[0] - o.fin[0], p[1] - o.fin[1]) * 0.08 + corto * 45 + (cerca2 < d + 3 ? 70 : 0) + (d > 18 ? 40 : 0);
+          if (m && k >= m.k) continue;
+          const t = k + h2._coste(c);
+          if (!m || t < m.k) m = { k: t, c, x: x2, y, txt };
+        }
+      });
+      return m;
+    };
+    const pon = (o) => {
+      o.r = sitio(o);
+      h2.cajas.push(o.r.c);
+    };
+    F.forEach(pon);
+    for (let v = 0; v < 2; v++) for (const o of F) {
+      h2.cajas.splice(h2.cajas.indexOf(o.r.c), 1);
+      pon(o);
+    }
+    for (const o of F) {
+      h2.toca(o.r.c.slice(0, 2), o.r.c.slice(2));
+      h2.pon("textos", `<text x="${r1(o.r.x)}" y="${r1(o.r.y + 4.7)}" text-anchor="middle" class="${o.cls} de-${o.inc}">${tspan(o.r.txt)}</text>`);
+    }
+  }
+
   // js/textos/es.js
   var grupos = { prototipo: "Bielas y tirantes", cables: "Cables y poleas", celosias: "Celosías con pórticos y ménsulas", carritos: "Carritos", rotulas: "Rótulas, bielas y deslizadera" };
   var lista = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} ${/^[iI]/.test(l.at(-1)) ? "e" : "y"} ${l.at(-1)}`;
@@ -2647,13 +2733,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const verbo = b.empezado ? b.rango === 1 ? "queda " : "quedan " : b.rango < b.inc.length ? "solo " : "";
     return `${verbo}${corto ? plural(b.rango, "útil", "útiles") : plural(b.rango, "ecuación útil", "ecuaciones útiles")}`;
   }
-  var clases = (sol) => ["subestructura", ...sol.lista.some((S) => S.tipo === "nudo") ? ["nudo"] : [], ...sol.lista.some((S) => S.tipo.startsWith("corte")) ? ["corte"] : []];
+  var clases2 = (sol) => ["subestructura", ...sol.lista.some((S) => S.tipo === "nudo") ? ["nudo"] : [], ...sol.lista.some((S) => S.tipo.startsWith("corte")) ? ["corte"] : []];
   var opciones = (sol) => {
-    const l = clases(sol);
+    const l = clases2(sol);
     return l.length > 1 ? `${l.slice(0, -1).join(", ")} o ${l.at(-1)}` : l[0];
   };
+  var alSenalar = "Pasa el ratón por una caja para ver sus fuerzas.";
   var comoElegir = (sol) => {
-    const l = ["la estructura completa", ...clases(sol).map((c) => (c === "subestructura" ? "una " : "un ") + c)];
+    const l = ["la estructura completa", ...clases2(sol).map((c) => (c === "subestructura" ? "una " : "un ") + c)];
     return `Pulsa en el dibujo ${l.slice(0, -1).join(", ")} o ${l.at(-1)}. Busca una opción con tantas ecuaciones útiles como incógnitas, o con una ecuación en la que solo quede una. Una ecuación es útil si todavía da información nueva.`;
   };
   function porque(p, S, desconocidas) {
@@ -2760,7 +2847,11 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     if (cc.length) F.push({ titulo: `Corte del cable en ${cc[0].corte.punto}`, cable: cc, grupos: cc.map((S) => ({ S, d: [0, 0] })) });
     return F;
   }
-  function despiece(m, sol, fig2, { ancho = 700, altoMax = 300, datos: datos2, elegida = null, breve = false }) {
+  function despiece(m, sol, fig2, o) {
+    const d = dibuja(m, sol, fig2, o);
+    return o.valor && d.ancho > o.ancho * 1.4 ? { ...dibuja(m, sol, fig2, { ...o, valor: null }), estrecho: true } : d;
+  }
+  function dibuja(m, sol, fig2, { ancho = 700, altoMax = 300, datos: datos2, elegida = null, breve = false, valor = null }) {
     const pos = posiciones(m, null), casa = (k) => fig2.grupos.find((g) => g.S.tipo !== "nudo" && g.S.puntos.includes(k)), mov = (g) => {
       const f = (k) => suma(pos(k), g.d);
       f.croquis = pos.croquis;
@@ -2775,8 +2866,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     }
     const etiqueta = (S) => {
       const { nombre, b } = datos2(S), l = b.inc.length ? breve ? [plural2(b.inc.length, "incógnita", "incógnitas"), utiles(b, true)] : [`${plural2(b.inc.length, "incógnita", "incógnitas")}, ${utiles(b)}`] : ["todo conocido"];
-      const inc = breve || !b.inc.length ? "" : b.inc.join(", ");
-      return { nombre, l, inc, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map((t) => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(60, 28 + l.length * 17 + (inc ? 18 : 0)) };
+      const inc = breve || !b.inc.length ? "" : b.inc.join(", "), nexo = new Set(valor && S.tipo !== "completa" ? S.fuerzas.filter((f) => f.clase === "union").map((f) => f.inc) : []);
+      return { nombre, l, inc, nexo, lee: leeOpcion(nombre, b), w: Math.max(nombre.length * 7.7, ...l.map((t) => t.length * 7.1), largo(inc) * 7.6) + 20, h: Math.max(60, 28 + l.length * 17 + (inc ? 18 : 0)) };
     };
     return ajustar(ancho, caja(mundo), (k) => {
       const g = new Lienzo(), T = mapa(k), ops = [];
@@ -2784,7 +2875,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const e = etiqueta(S);
         return `<g class="op${S.id === elegida ? " sel" : ""}${cls}" data-parte="${esc(S.id)}" role="button" tabindex="0"${S.id === elegida ? ' aria-current="true"' : ""} aria-label="${esc(e.lee.replace(/_/g, " "))}">${dentro2}</g>`;
       };
-      const cartel = (e, x2, y) => `<rect class="car" x="${r1(x2)}" y="${r1(y)}" width="${r1(e.w)}" height="${e.h}" rx="8"/>${[[e.nombre, "cn"], ...e.l.map((t) => [t, "cl"]), ...e.inc ? [[e.inc, "ci"]] : []].map(([t, c], i) => `<text class="${c}" x="${r1(x2 + 10)}" y="${r1(y + 19 + i * 17 + (i ? 1 : 0))}">${sub(t)}</text>`).join("")}`;
+      const cartel = (e, x2, y) => `<rect class="car" x="${r1(x2)}" y="${r1(y)}" width="${r1(e.w)}" height="${e.h}" rx="8"/>${[[e.nombre, "cn"], ...e.l.map((t) => [t, "cl"]), ...e.inc ? [[e.inc, "ci"]] : []].map(([t, c], i) => `<text class="${c}" x="${r1(x2 + 10)}" y="${r1(y + 19 + i * 17 + (i ? 1 : 0))}">${c === "ci" ? t.split(", ").map((i2) => e.nexo.has(i2) ? `<tspan class="nx">${sub(i2)}</tspan>` : sub(i2)).join(", ") : sub(t)}</text>`).join("")}`;
       for (const z of enlaces) {
         const [a2, b] = z.puntos.map((q) => T(suelto(q, z))), L = Math.hypot(b[0] - a2[0], b[1] - a2[1]), u = [(b[0] - a2[0]) / L, (b[1] - a2[1]) / L], [s3, t] = z.puntos.map((q) => casa(q) ? 11 : 0), A = [a2[0] + u[0] * s3, a2[1] + u[1] * s3], B = [b[0] - u[0] * t, b[1] - u[1] * t];
         g.linea("barras", A, B, z.clase === "tirante" ? "ti" : "bi", 2);
@@ -2793,7 +2884,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         z.puntos.forEach((q, i) => {
           if (!casa(q) && m.apoyo(q)) {
             apoyo(g, m.apoyo(q), i ? b : a2);
-            g.rotulo(q, i ? b : a2, { cls: "tn", dir: [-1, -0.4], sep: 7, prio: 2, tam: 14.5 });
+            if (!fig2.grupos.some((o) => o.S.puntos[0] === q)) g.rotulo(q, i ? b : a2, { cls: "tn", dir: [-1, -0.4], sep: 7, prio: 2, tam: 14.5 });
           }
         });
       }
@@ -2810,6 +2901,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const c = fig2.corte.map((b) => m.pieza(b).puntos.map(pos)).map(([a2, b]) => T([(a2[0] + b[0]) / 2, (a2[1] + b[1]) / 2])).sort((a2, b) => a2[1] - b[1]), x2 = c.reduce((s3, p) => s3 + p[0], 0) / c.length;
         g.linea("fondo", [x2, c[0][1] - 24], [x2, c.at(-1)[1] + 24], "corte", 2);
       }
+      const comunes = fig2.corte || fig2.cable ? g.lineas.slice() : [];
       for (const o of fig2.grupos) {
         const { S } = o, p0 = mov(o), w = fig2.sep ? (S.corte.lado === "izq" ? -0.5 : 0.5) * fig2.sep / k : 0, p = Object.assign((q) => suma(p0(q), [w, 0]), { croquis: p0.croquis }), s3 = new Lienzo(), segs = [];
         if (S.tipo === "nudo") {
@@ -2858,10 +2950,29 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         g.toca(s3.ext.slice(0, 2), s3.ext.slice(2));
         const cuerpo = Object.values(s3.capas).flat().join("");
         if (o.fondo) g.pon("barras", cuerpo);
-        else ops.push({ S, cuerpo, cerca: o.cerca, medio: c[0] });
+        else ops.push({ S, cuerpo, cerca: o.cerca, medio: c[0], lineas: s3.lineas, sitio: (f) => T(f.punto ? p(f.punto) : suma(f.p, [o.d[0] + w, o.d[1]])) });
       }
       g.coloca();
-      const letras = g.capas.textos.splice(0), ext = [...g.ext];
+      const letras = g.capas.textos.splice(0), completa = fig2.marco && sol.por("completa");
+      const enCasa = (f) => f.punto ? T(casa(f.punto) || !m.sueltas.some((z) => z.puntos.includes(f.punto)) ? suma(pos(f.punto), casa(f.punto)?.d || [0, 0]) : suelto(f.punto, m.sueltas.find((z) => z.puntos.includes(f.punto)))) : T(f.p);
+      const rumbo = (S) => (f) => {
+        const z = f.axil && enlaces.find((e) => e.id === f.biela);
+        if (!z) return null;
+        const [a2, b] = z.puntos.map((q) => T(suelto(q, z))), s3 = S.puntos.includes(z.puntos[0]) ? 1 : -1, L = Math.hypot(b[0] - a2[0], b[1] - a2[1]);
+        return [(b[0] - a2[0]) / L * s3, (b[1] - a2[1]) / L * s3];
+      };
+      const sueltas = g.lineas.slice(), fuerzas = (o, cajas) => {
+        const z = incognitas({ lineas: sueltas, cajas }, o.S, o.sitio, valor, o.S === completa || o.S.tipo === "nudo" ? [] : ops.filter((q) => q !== o && q.S.tipo !== "nudo").flatMap((q) => q.lineas).concat(comunes), rumbo(o.S));
+        if (z) z.o = o;
+        o.obst = z?.obst;
+        return z;
+      };
+      const fz = valor ? [...completa ? [{ S: completa, sitio: enCasa }] : [], ...ops].map((o) => fuerzas(o, g.cajas)).filter(Boolean) : [];
+      for (const z of fz) {
+        g.lineas.push(...z.obst);
+        g.toca(z.ext.slice(0, 2), z.ext.slice(2));
+      }
+      const ext = [...g.ext];
       const reparte = (orden, paso2 = 1) => {
         const ini = [g.lineas.length, g.cajas.length, [...g.ext]], puestos = [], sitios = [];
         let peor = 0, total = 0;
@@ -2870,15 +2981,19 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
           let mj = null;
           const otras = ops.filter((q) => q !== o).flatMap((q) => q.cerca);
           for (let y = R2[1]; y <= R2[3] - e.h + 1; y += 7 * paso2) for (let x2 = R2[0]; x2 <= R2[2] - e.w + 1; x2 += 9 * paso2) {
-            const c = [x2, y, x2 + e.w, y + e.h], f = (d2) => d2.reduce((a2, [p2, q]) => {
-              const z = cerca(c, p2, q);
-              return z.d < a2.d ? z : a2;
-            }, { d: 1e9 }), n = f(o.cerca), fuera = Math.max(0, g.ext[0] - x2) + Math.max(0, x2 + e.w - g.ext[2]) + 0.4 * (Math.max(0, g.ext[1] - y) + Math.max(0, y + e.h - g.ext[3])), cruza = [...Array(9)].some((_, i) => {
+            const c = [x2, y, x2 + e.w, y + e.h], f = (d2) => {
+              let a2 = { d: 1e9 };
+              for (const [p2, q] of d2) if (minimo(c, p2, q) < a2.d) {
+                const z = cerca(c, p2, q);
+                if (z.d < a2.d) a2 = z;
+              }
+              return a2;
+            }, n = f(o.cerca), fuera = Math.max(0, g.ext[0] - x2) + Math.max(0, x2 + e.w - g.ext[2]) + 0.4 * (Math.max(0, g.ext[1] - y) + Math.max(0, y + e.h - g.ext[3])), cruza = [...Array(9)].some((_, i) => {
               const z = [n.w[0] + (n.p[0] - n.w[0]) * i / 9, n.w[1] + (n.p[1] - n.w[1]) * i / 9];
               return puestos.some((q) => z[0] > q[0] - 3 && z[0] < q[2] + 3 && z[1] > q[1] - 3 && z[1] < q[3] + 3);
             }), base = (cruza ? 150 : 0) + Math.max(0, n.d - 10) * 1.6 + fuera * (ancho >= 560 ? 0.12 : 0.45) + Math.abs(x2 + e.w / 2 - o.medio) * 0.12 + Math.max(0, n.d + 14 - f(otras).d) * 2;
             if (mj && base >= mj.s) continue;
-            const s3 = base + g._coste(c, 3) * 3;
+            const s3 = base + g._coste(c, 3) * 3 + (o.obst || []).reduce((z, [p2, q]) => z + (minimo(c, p2, q) < 4 && cerca(c, p2, q).d < 4 ? 90 : 0), 0);
             if (!mj || s3 < mj.s) mj = { s: s3, c, n };
           }
           g.caja(...mj.c);
@@ -2909,13 +3024,19 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         g.caja(...mj.c);
         g.pon("textos", zona(o.S, `${o.cuerpo}${d > 3 ? `<line class="une" x1="${r1(w[0])}" y1="${r1(w[1])}" x2="${r1(p[0])}" y2="${r1(p[1])}"/>` : ""}${cartel(e, mj.c[0], mj.c[1])}`));
       }
+      for (const { o, mj } of mejor.sitios) {
+        const i = fz.findIndex((z) => z.o === o);
+        if (i < 0 || !o.obst.some(([p, q]) => cerca(mj.c, p, q).d < 4)) continue;
+        fz[i] = fuerzas(o, [...g.cajas.filter((c) => !ops.some((q) => q !== o && mejor.sitios.find((s3) => s3.o === q).mj.c.join() === c.join())), mj.c]);
+        g.toca(fz[i].ext.slice(0, 2), fz[i].ext.slice(2));
+      }
       if (fig2.marco) {
         const S = sol.por("completa"), e = etiqueta(S), [x2, y, X2, Y2] = [g.ext[0] - 14, g.ext[1] - 12, Math.max(g.ext[2] + 14, g.ext[0] - 14 + e.w), g.ext[3] + 14];
         g.caja(x2, y - e.h, X2, Y2);
         const r = (c) => `<rect class="${c}" x="${r1(x2)}" y="${r1(y)}" width="${r1(X2 - x2)}" height="${r1(Y2 - y)}" rx="10"/>`;
         g.capas.textos.unshift(zona(S, `${r("halo")}${r("mar")}${r("toca")}${cartel(e, x2, y - e.h)}`, " todo"));
       }
-      g.pon("textos", `<g class="mudo">${letras.join("")}</g>`);
+      g.pon("textos", `<g class="mudo">${letras.join("")}</g>${fz.map((z) => z.svg).join("")}`);
       const s2 = g.svg(fig2.titulo || "La estructura, dividida en lo que se puede aislar", "desp");
       return { ...s2, svg: s2.svg.replace('role="img"', 'role="group"') };
     }, { altoMax, margen: 60, minimo: 12 });
@@ -2925,6 +3046,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const x2 = ps.map((p) => p[0]), y = ps.map((p) => p[1]);
     return [(Math.min(...x2) + Math.max(...x2)) / 2, (Math.min(...y) + Math.max(...y)) / 2];
   };
+  var minimo = (c, a2, b) => Math.hypot(Math.max(0, Math.min(a2[0], b[0]) - c[2], c[0] - Math.max(a2[0], b[0])), Math.max(0, Math.min(a2[1], b[1]) - c[3], c[1] - Math.max(a2[1], b[1])));
   function cerca(c, a2, b) {
     let m = { d: 1e9 };
     for (let i = 0; i <= 12; i++) {
@@ -3480,7 +3602,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       return typeof n === "function" ? n(a2) : n;
     };
     const deClase = (id) => M.ej.camino.some((c) => limpio(c) === limpio(id));
-    const hueco = () => ($("#mesa").clientWidth || 700) - 36, ancho = () => Math.max(300, Math.min(560, hueco() >= 664 ? hueco() * 0.52 : hueco())), anchoT = () => Math.max(300, Math.min(880, hueco()));
+    const hueco2 = () => ($("#mesa").clientWidth || 700) - 36, ancho = () => Math.max(300, Math.min(560, hueco2() >= 664 ? hueco2() * 0.52 : hueco2())), anchoT = () => Math.max(300, Math.min(880, hueco2()));
     const fig2 = (o, sitio = ancho() * 0.94) => figura(o, sitio);
     function izquierda(e) {
       const forma = M.forma, w2 = Math.max(300, Math.min(640, $("#dibujo").clientWidth || 640)), cab = forma && M.m.cables[0], comp = M.sol.por("completa");
@@ -3588,12 +3710,15 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         h2 = antes ? "Antes de empezar" : "Ecuaciones terminadas";
         c = `<p>${antes ? "Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo." : `Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es ${html(nombreExtra(n))}.`}</p>`;
       } else if (!S) {
-        const T = est.parte && M.sol.por(est.parte), w2 = anchoT(), F = figuras(M.m, M.sol), dos = $("#der").clientWidth >= 700, D = (f2, o) => fig2(despiece(M.m, M.sol, f2, { datos: (q) => ({ nombre: q.tipo === "corte" || q.tipo === "corte-cable" ? `Lado ${/der$/.test(q.id) ? "derecho" : "izquierdo"}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, ...o }));
+        const T = est.parte && M.sol.por(est.parte), w2 = anchoT(), F = figuras(M.m, M.sol), dos = $("#der").clientWidth >= 700, senala2 = w2 >= 560 && matchMedia("(hover:hover)").matches, dib = (f2, o) => despiece(M.m, M.sol, f2, { datos: (q) => ({ nombre: q.tipo === "corte" || q.tipo === "corte-cable" ? `Lado ${/der$/.test(q.id) ? "derecho" : "izquierdo"}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, valor: senala2 ? val2(e) : null, ...o });
         h2 = "¿Qué aíslas?";
-        c = `${marcha(0)}<p>${comoElegir(M.sol)}</p>${T ? `<p class="otra">Ahora tienes ${html(parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ""}${D(F[0], { ancho: Math.min(w2, 860), breve: w2 < 560, altoMax: 260 })}
+        c = `${marcha(0)}<p>${comoElegir(M.sol)}${senala2 ? " " + alSenalar : ""}</p>${T ? `<p class="otra">Ahora tienes ${html(parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ""}${fig2(dib(F[0], { ancho: Math.min(w2, 860), breve: w2 < 560, altoMax: 290 }))}
         ${F.length > 1 ? `<div class="cortes">${F.slice(1).map((f2) => {
-          const muchos = f2.grupos.filter((q) => q.S.tipo === "nudo").length > 2, a3 = dos && !muchos ? (w2 - 20) / 2 : w2;
-          return `<section${muchos ? ' class="entera"' : ""}><h3>${html(f2.titulo)}</h3>${D(f2, { ancho: a3, altoMax: muchos ? 230 : 150, breve: a3 < 380 })}</section>`;
+          const muchos = f2.grupos.filter((q) => q.S.tipo === "nudo").length > 2, a3 = dos && !muchos && !(senala2 && !f2.cable) ? (w2 - 20) / 2 : w2, o = { altoMax: muchos || senala2 && !f2.cable ? 230 : 150 };
+          let d = dib(f2, { ...o, ancho: a3, breve: a3 < 380 });
+          const sola = muchos || a3 === w2 || d.estrecho && a3 < w2;
+          if (d.estrecho && a3 < w2) d = dib(f2, { ...o, ancho: w2 });
+          return `<section${sola ? ' class="entera"' : ""}><h3>${html(f2.titulo)}</h3>${fig2(d)}</section>`;
         }).join("")}</div>` : ""}`;
       } else {
         const alElegir = est.pasos.slice(0, Math.max(est.desde, Math.min(est.vuelta, est.pasos.length)));
@@ -3746,6 +3871,17 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       }
       $("#voz").textContent = nuevo ? $("#mesa h2")?.textContent || "" : "";
     }
+    const senala = (ev) => {
+      const op2 = ev.target.closest?.(".desp .op"), d = op2?.closest(".desp");
+      if (op2?.classList.contains("ve")) return;
+      document.querySelectorAll(".desp .ve,.desp.aisla").forEach((z) => z.classList.remove("ve", "aisla"));
+      if (!op2) return;
+      op2.classList.add("ve");
+      d.querySelector(`.fz[data-de="${CSS.escape(op2.dataset.parte)}"]`)?.classList.add("ve");
+      if (!op2.classList.contains("todo")) d.classList.add("aisla");
+    };
+    for (const t2 of ["pointerover", "focusin"]) raiz.addEventListener(t2, senala);
+    raiz.addEventListener("pointerleave", senala);
     raiz.addEventListener("click", (ev) => {
       const s2 = ev.target.closest("summary");
       if (s2) {

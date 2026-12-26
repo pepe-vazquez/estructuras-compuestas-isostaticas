@@ -24,6 +24,7 @@ export function utiles(b, corto = false) {
 /** Lo que se puede elegir en el ejercicio. Los nudos y los cortes no son subestructuras (docs/criterios.md). */
 const clases = sol => ['subestructura', ...(sol.lista.some(S => S.tipo === 'nudo') ? ['nudo'] : []), ...(sol.lista.some(S => S.tipo.startsWith('corte')) ? ['corte'] : [])];
 export const opciones = sol => { const l = clases(sol); return l.length > 1 ? `${l.slice(0, -1).join(', ')} o ${l.at(-1)}` : l[0]; };
+export const alSenalar = 'Pasa el ratón por una caja para ver sus fuerzas.';
 export const comoElegir = sol => { const l = ['la estructura completa', ...clases(sol).map(c => (c === 'subestructura' ? 'una ' : 'un ') + c)]; return `Pulsa en el dibujo ${l.slice(0, -1).join(', ')} o ${l.at(-1)}. Busca una opción con tantas ecuaciones útiles como incógnitas, o con una ecuación en la que solo quede una. Una ecuación es útil si todavía da información nueva.`; };
 
 const quien = i => ({ reaccion: 'la reacción', union: 'la fuerza de unión', cable: 'la fuerza', axil: 'el esfuerzo' })[i];

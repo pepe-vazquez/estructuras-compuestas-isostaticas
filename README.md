@@ -12,6 +12,7 @@ Aplicación docente para resolver a mano, paso a paso, estructuras isostáticas 
 python3 pruebas/referencias.py     # valores de referencia, calculados aparte (necesita numpy)
 node pruebas/calculo.mjs           # valores, ecuaciones escritas, cotas, leyes, caminos y contraste
 node pruebas/navegador.cjs [ids]   # la entrega en un navegador (necesita playwright)
+node pruebas/senalar.cjs           # las fuerzas que salen al señalar cada opción
 node pruebas/contraste.cjs         # qué hace la ventana si los dos cálculos no coinciden
 ```
 

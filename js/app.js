@@ -149,9 +149,10 @@ export function iniciar(raiz, { motor = null } = {}) {
     else if (!n && !S && !est.eligiendo) { h = ''; c = ''; }
     else if (!S && !est.eligiendo && esExtra(n)) { const antes = n.startsWith('@bajo'); h = antes ? 'Antes de empezar' : 'Ecuaciones terminadas'; c = `<p>${antes ? 'Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo.' : `Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es ${html(nombreExtra(n))}.`}</p>`; }
     else if (!S) {
-      const T = est.parte && M.sol.por(est.parte), w = anchoT(), F = figuras(M.m, M.sol), dos = $('#der').clientWidth >= 700, D = (f, o) => fig(despiece(M.m, M.sol, f, { datos: q => ({ nombre: q.tipo === 'corte' || q.tipo === 'corte-cable' ? `Lado ${/der$/.test(q.id) ? 'derecho' : 'izquierdo'}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, ...o }));
-      h = '¿Qué aíslas?'; c = `${marcha(0)}<p>${tx.comoElegir(M.sol)}</p>${T ? `<p class="otra">Ahora tienes ${html(tx.parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ''}${D(F[0], { ancho: Math.min(w, 860), breve: w < 560, altoMax: 260 })}
-        ${F.length > 1 ? `<div class="cortes">${F.slice(1).map(f => { const muchos = f.grupos.filter(q => q.S.tipo === 'nudo').length > 2, a = dos && !muchos ? (w - 20) / 2 : w; return `<section${muchos ? ' class="entera"' : ''}><h3>${html(f.titulo)}</h3>${D(f, { ancho: a, altoMax: muchos ? 230 : 150, breve: a < 380 })}</section>`; }).join('')}</div>` : ''}`;
+      const T = est.parte && M.sol.por(est.parte), w = anchoT(), F = figuras(M.m, M.sol), dos = $('#der').clientWidth >= 700, senala = w >= 560 && matchMedia('(hover:hover)').matches, dib = (f, o) => despiece(M.m, M.sol, f, { datos: q => ({ nombre: q.tipo === 'corte' || q.tipo === 'corte-cable' ? `Lado ${/der$/.test(q.id) ? 'derecho' : 'izquierdo'}` : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, valor: senala ? val(e) : null, ...o });
+      h = '¿Qué aíslas?'; c = `${marcha(0)}<p>${tx.comoElegir(M.sol)}${senala ? ' ' + tx.alSenalar : ''}</p>${T ? `<p class="otra">Ahora tienes ${html(tx.parte(T))}. <button type="button" class="lnk" id="vuelve">Seguir con esa elección</button></p>` : ''}${fig(dib(F[0], { ancho: Math.min(w, 860), breve: w < 560, altoMax: 290 }))}
+        ${F.length > 1 ? `<div class="cortes">${F.slice(1).map(f => { const muchos = f.grupos.filter(q => q.S.tipo === 'nudo').length > 2, a = dos && !muchos && !(senala && !f.cable) ? (w - 20) / 2 : w, o = { altoMax: muchos || (senala && !f.cable) ? 230 : 150 }; let d = dib(f, { ...o, ancho: a, breve: a < 380 }); const sola = muchos || a === w || (d.estrecho && a < w); if (d.estrecho && a < w) d = dib(f, { ...o, ancho: w }); // si a media anchura no caben las fuerzas, va a todo el ancho
+          return `<section${sola ? ' class="entera"' : ''}><h3>${html(f.titulo)}</h3>${fig(d)}</section>`; }).join('')}</div>` : ''}`;
     } else {
       // la elección se juzga con lo que se sabía al hacerla; si se ha vuelto a la misma subestructura, con lo que se sabía al volver
       const alElegir = est.pasos.slice(0, Math.max(est.desde, Math.min(est.vuelta, est.pasos.length)));
@@ -217,6 +218,12 @@ export function iniciar(raiz, { motor = null } = {}) {
     $('#voz').textContent = nuevo ? $('#mesa h2')?.textContent || '' : '';
   }
 
+  // al señalar una opción, con el ratón o con el teclado, aparecen sus fuerzas y se atenúa lo demás
+  const senala = ev => { const op = ev.target.closest?.('.desp .op'), d = op?.closest('.desp'); if (op?.classList.contains('ve')) return;
+    document.querySelectorAll('.desp .ve,.desp.aisla').forEach(z => z.classList.remove('ve', 'aisla')); if (!op) return;
+    op.classList.add('ve'); d.querySelector(`.fz[data-de="${CSS.escape(op.dataset.parte)}"]`)?.classList.add('ve'); if (!op.classList.contains('todo')) d.classList.add('aisla'); };
+  for (const t of ['pointerover', 'focusin']) raiz.addEventListener(t, senala);
+  raiz.addEventListener('pointerleave', senala);
   raiz.addEventListener('click', ev => {
     const s = ev.target.closest('summary'); if (s) { ev.preventDefault(); const k = s.parentElement.dataset.k; M.abiertos.has(k) ? M.abiertos.delete(k) : M.abiertos.add(k); pinta({ ancla: `[data-k="${CSS.escape(k)}"]` }); return; }
     const op = ev.target.closest('.op'); if (op) { elige(op.dataset.parte); return; }

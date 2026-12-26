@@ -1,5 +1,13 @@
 # Cambios
 
+## Versión 1.2: fuerzas al señalar (26-12-2026)
+- En el dibujo donde se elige, al pasar el ratón por una opción, o al llegar a ella con el teclado, aparecen sus fuerzas con su nombre y se atenúa lo demás (criterio común 8.12). También en la estructura completa, los nudos y los cortes.
+- Las reacciones van en rosa y las fuerzas de unión y los axiles en naranja discontinuo, también en la lista de la caja. Lo ya calculado lleva su valor.
+- En el móvil no cambia: al tocar una caja se abre su esquema.
+- Los nudos y los cortes de las celosías se dibujan a todo el ancho, para que quepan sus fuerzas.
+- 1984: las letras D y F ya no salen dos veces. En 2020 la barra DE se dibuja vertical también al separar las piezas.
+- Pruebas nuevas en `pruebas/senalar.cjs`.
+
 ## Versión 1.1: rigor (26-12-2026)
 - El dibujo donde se elige dice cuántas ecuaciones útiles quedan: «3 incógnitas, quedan 2 ecuaciones útiles». Antes ponía siempre 3, aunque ya se hubieran usado (1985) o no fueran independientes (cables). El mensaje de cada elección sale del mismo recuento.
 - Al volver a la misma subestructura, el mensaje se actualiza y dice qué ecuaciones ya se han usado.

@@ -7,7 +7,7 @@ export default {
   cargas: [{ tipo: 'puntual', nombre: 'P_1', punto: 'B', F: [4, 0] }, { tipo: 'puntual', nombre: 'P_2', punto: 'F', F: [0, -10] }, { tipo: 'repartida', nombre: 'q', pieza: 'der', desde: 'I', hasta: 'J', q: 2, medida: 'barra' }],
   partes: [{ id: 'celosia', pieza: 'EF', nombre: 'celosía', art: 'la' }, { id: 'izq', pieza: 'izq', nombre: 'ménsula ABCD', art: 'la' }, { id: 'der', pieza: 'der', nombre: 'ménsula KJIH', art: 'la' }],
   nudos: ['G', 'E'],
-  separa: { celosia: [0, 1.2], izq: [-1, 0], der: [1, 0] },
+  separa: { celosia: [0, 1.2], izq: [0, 0], der: [1, 0] },
   cotas: { abajo: [0, 3, 5.5, 8, 12], izquierda: [0, 2.5, 5, 7, 8.5] },
   preguntas: [
     { id: 'a', texto: 'Reacciones de vínculo en A y K.', pide: ['N_DE', 'Hx', 'Hy', 'Ax', 'Ay', 'M_A', 'Kx', 'Ky', 'M_K'], final: true },

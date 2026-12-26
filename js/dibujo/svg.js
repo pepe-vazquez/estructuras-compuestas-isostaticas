@@ -8,7 +8,7 @@ const SUB = /([A-ZΣ][A-Z]?|q)_([A-Za-z0-9]+)|(?<![A-Za-z])([A-Z])([xy])(?![A-Za
 /** «N_DE» y «Ay» llevan subíndice; el resto se deja igual. */
 const junto = s => s.replace(/ · /g, '\u00a0·\u00a0').replace(/(sen|cos|tan) (?=\d)/g, '$1\u00a0').replace(/(\d) (kN|m)(?![a-zñ])/g, '$1\u00a0$2').replace(/ \/ (?=[\d(])/g, '\u00a0/\u00a0').replace(/ ([+−]) /g, ' $1\u00a0').replace(/ = (?=[−\d,]+$)/, '\u00a0=\u00a0').replace(/\([^()]{1,30}\)/g, t => t.replace(/ /g, '\u00a0'));
 export const html = s => esc(junto(String(s))).replace(SUB, (_, a, b, c, d) => `${a || c}<sub>${b || d}</sub>`);
-const tspan = s => esc(s).replace(SUB, (_, a, b, c, d) => `${a || c}<tspan class="sb" dy="4">${b || d}</tspan><tspan dy="-4">\u200b</tspan>`);
+export const tspan = s => esc(s).replace(SUB, (_, a, b, c, d) => `${a || c}<tspan class="sb" dy="4">${b || d}</tspan><tspan dy="-4">\u200b</tspan>`);
 /** Longitud en caracteres de ancho fijo (el subíndice va al 75 %). */
 export const largo = s => { let n = 0; const t = String(s).replace(SUB, (_, a, b, c, d) => { n += (a || c).length + 0.75 * (b || d).length; return ''; }); return n + t.length; };
 /** Lectura para lectores de pantalla. */
@@ -31,7 +31,8 @@ export class Lienzo {
   _coste(c, aire = 0) {
     let s = 0; const a = 2;
     for (const q of this.cajas) { const w = Math.min(c[2], q[2]) - Math.max(c[0], q[0]) + 3 * a, h = Math.min(c[3], q[3]) - Math.max(c[1], q[1]) + a; if (w > 0 && h > 0) s += 40 + w * h; }
-    for (const [p, q, k] of this.lineas) { const l = dentro(p, q, [c[0] - 4 - aire, c[1] - 1 - aire, c[2] + 4 + aire, c[3] + 1 + aire]); if (l > 0) s += k * (10 + l); }
+    const x0 = c[0] - 4 - aire, y0 = c[1] - 1 - aire, x1 = c[2] + 4 + aire, y1 = c[3] + 1 + aire;
+    for (const [p, q, k] of this.lineas) { if ((p[0] < x0 && q[0] < x0) || (p[0] > x1 && q[0] > x1) || (p[1] < y0 && q[1] < y0) || (p[1] > y1 && q[1] > y1)) continue; const l = dentro(p, q, [c[0] - 4 - aire, c[1] - 1 - aire, c[2] + 4 + aire, c[3] + 1 + aire]); if (l > 0) s += k * (10 + l); }
     return s;
   }
   coloca() {

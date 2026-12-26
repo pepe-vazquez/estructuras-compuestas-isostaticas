@@ -98,3 +98,6 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 .cortes .entera{grid-column:1/-1}
 /* dibujos que no caben al lado del texto: debajo, a todo el ancho */
 .dos.dos:has(.larga){grid-template-columns:minmax(0,1fr)}.dos:has(.larga) .lam{position:static;display:flex;flex-wrap:wrap;gap:14px}
+
+/* fuerzas de cada opción, al señalarla */
+.fz{visibility:hidden;pointer-events:none}.fz.ve{visibility:visible}.desp .op{transition:opacity .12s}.esq .op .ci .nx{fill:var(--un)}.desp.aisla .op:not(.ve):not(.todo){opacity:.3}
