@@ -5465,12 +5465,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   function coloca(caja2) {
     const dos = getComputedStyle(caja2).gridTemplateColumns.split(" ").length > 1, fin = [0, 0];
     for (const e of caja2.children) {
-      if (e === caja2.lastElementChild) {
-        e.style.gridArea = dos ? `${Math.max(...fin) + 1} / 1 / auto / -1` : "";
-        continue;
-      }
-      const c = fin[0] <= fin[1] ? 0 : 1, alto = Math.ceil(e.getBoundingClientRect().height) + 34;
-      e.style.gridArea = dos ? `${fin[c] + 1} / ${c + 1} / span ${alto}` : "";
+      const ultimo = e === caja2.lastElementChild, c = fin[0] <= fin[1] ? 0 : 1, alto = Math.ceil(e.getBoundingClientRect().height) + (ultimo ? 0 : 34), fila = (ultimo ? Math.max(...fin) : fin[c]) + 1;
+      e.style.gridArea = dos ? `${fila} / ${ultimo ? "1" : c + 1} / span ${alto} / ${ultimo ? "-1" : "auto"}` : "";
       fin[c] += alto;
     }
   }

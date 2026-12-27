@@ -73,7 +73,10 @@ const apartados = () => [
 /** Cada apartado va en la columna que antes queda libre, así que ninguno empieza más arriba que el anterior. El último cierra a todo el ancho. */
 function coloca(caja) {
   const dos = getComputedStyle(caja).gridTemplateColumns.split(' ').length > 1, fin = [0, 0];
-  for (const e of caja.children) { if (e === caja.lastElementChild) { e.style.gridArea = dos ? `${Math.max(...fin) + 1} / 1 / auto / -1` : ''; continue; } const c = fin[0] <= fin[1] ? 0 : 1, alto = Math.ceil(e.getBoundingClientRect().height) + 34; e.style.gridArea = dos ? `${fin[c] + 1} / ${c + 1} / span ${alto}` : ''; fin[c] += alto; }
+  for (const e of caja.children) {
+    const ultimo = e === caja.lastElementChild, c = fin[0] <= fin[1] ? 0 : 1, alto = Math.ceil(e.getBoundingClientRect().height) + (ultimo ? 0 : 34), fila = (ultimo ? Math.max(...fin) : fin[c]) + 1;
+    e.style.gridArea = dos ? `${fila} / ${ultimo ? '1' : c + 1} / span ${alto} / ${ultimo ? '-1' : 'auto'}` : ''; fin[c] += alto; // las filas miden 1 px: cada apartado ocupa tantas como su alto
+  }
 }
 
 export function iniciarTeoria(caja) {

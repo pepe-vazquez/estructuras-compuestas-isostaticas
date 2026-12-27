@@ -1,5 +1,9 @@
 # Cambios
 
+## Corrección de la 1.4: el pie se superponía a la teoría (27-12-2026)
+- En pantalla ancha, el apartado 8 no reservaba su alto y el pie quedaba encima. Ahora lo reserva.
+- Prueba nueva: el pie nunca puede empezar antes de que acabe la teoría, en los tres idiomas y a seis anchos.
+
 ## Versión 1.4: la teoría en una página (27-12-2026)
 - Sección nueva entre el ejercicio y el pie, con ocho apartados y nueve figuras, en los tres idiomas. El texto lo aprobó Pepe.
 - En pantalla ancha va en dos columnas sin huecos, en el orden en que aparecen los apartados al bajar. En el móvil, uno detrás de otro.
