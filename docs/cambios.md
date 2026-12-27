@@ -1,5 +1,12 @@
 # Cambios
 
+## Versión 1.4: la teoría en una página (27-12-2026)
+- Sección nueva entre el ejercicio y el pie, con ocho apartados y nueve figuras, en los tres idiomas. El texto lo aprobó Pepe.
+- En pantalla ancha va en dos columnas sin huecos, en el orden en que aparecen los apartados al bajar. En el móvil, uno detrás de otro.
+- Las figuras son esquemas genéricos, con los símbolos, los colores y el monigote de los ejercicios.
+- Se dice «cable», no «tirante flexible», y se añade el criterio de tomar momentos donde hay más incógnitas (5.14), con su prueba en `pruebas/calculo.mjs`.
+- Prueba nueva en `pruebas/navegador.cjs`. La que comprueba que el enunciado sigue a la vista mide ahora el ejercicio, no la página entera, que es más larga. El cálculo y el recorrido no cambian.
+
 ## Preguntas en las decisiones e imperativos en los botones (27-12-2026)
 - La tira de cada paso pregunta: «¿Qué conviene aislar?», «¿Qué ecuación conviene plantear?» y «¿Cómo se resuelve?». El título de la primera etapa dice lo que se puede pulsar.
 - Los botones de acción van en imperativo en los tres idiomas. «Modo oscuro» y la vuelta al portal no cambian, porque son comunes a todas las aplicaciones.

@@ -115,6 +115,21 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 
 /* fuerzas de cada opción, al señalarla */
 .fz{visibility:hidden;pointer-events:none}.fz.ve{visibility:visible}.desp .op{transition:opacity .12s}.esq .op .ci .nx{fill:var(--un)}.desp.aisla .op:not(.ve):not(.todo){opacity:.3}
+
+/* --- la teoría en una página --- */
+.th{border-top:1px solid var(--line);margin-top:8px}.th h2{margin-bottom:20px}.thb{margin-bottom:34px;container-type:inline-size}.thb>:last-child{margin-bottom:0}.thb h3{font-size:18px}.thb p{color:var(--mut);max-width:none}.thb b{color:var(--ink)}
+@media(min-width:1000px){.thg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1px;align-items:start;gap:0 56px}.thb{margin:0}.thb:nth-child(n+3){border-top:1px solid var(--line);padding-top:24px}
+.thb:last-child{display:grid;grid-template-columns:subgrid}.thb:last-child>*{grid-column:1}.thb:last-child>.thf{grid-column:2;grid-row:1/span 6;margin:0}}
+.thb .f{font:500 16px/1.8 'IBM Plex Mono',ui-monospace,monospace;background:var(--panel);border-radius:8px;padding:10px 14px;margin:8px 0 12px}.thb .f sub{font-size:.72em}.vec{position:relative}.vec::before{content:"→"/"";position:absolute;inset:-.95em 0 auto;text-align:center;font-size:.72em;line-height:1}
+.tht{width:100%;margin:8px 0 12px}.tht td,.tht th{font:15px/1.35 Archivo,system-ui,sans-serif;white-space:normal;padding-right:10px}.tht tbody th{font-weight:700}.tht thead th{font-weight:500}
+@media(max-width:560px){.tht thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tht tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tht tbody th,.tht td{display:block;border:0;padding:2px 0}.tht td::before{content:attr(data-col) ": ";color:var(--mut)}}
+.thf{margin:14px 0 12px}.thf figcaption{font-size:14.5px;line-height:1.45;color:var(--mut);margin-top:8px;max-width:460px}.thb:last-child{container-type:normal}@container(min-width:600px){.thf{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 18px;align-items:center}.thf figcaption{margin:0}}
+.th-fig{display:block;width:100%;max-width:460px;height:auto}
+.th-fig .ba,.th-fig .bi,.th-fig .ti,.th-fig .cb,.th-fig .ref,.th-fig .corte{fill:none;stroke-linejoin:round}.th-fig .cb.des{stroke-width:4}.th-fig .apagada{opacity:.5}
+.th-fig text{font:500 15px Archivo,system-ui,sans-serif}.th-fig .tn{font-weight:700;font-size:15px}.th-fig .tm{fill:var(--mut)}.th-fig :is(.tp,.tu,.tr,.tx){font-family:'IBM Plex Mono',ui-monospace,monospace}
+.th-fig .ref{stroke-width:1.1;stroke-dasharray:3 4}.th-fig .ang{stroke:var(--ink)}.th-fig .corte{stroke-width:2;stroke-dasharray:8 5}.parcial{fill:var(--panel);stroke:var(--ink);stroke-width:2;stroke-dasharray:.1 5}.sep{stroke:var(--line)}
+.mv{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}.rt{fill:none;stroke:var(--mut);stroke-width:1.6}.pol{fill:var(--apf);stroke:var(--aps);stroke-width:1.6}.fu .giro{stroke:var(--un);stroke-dasharray:6 4}
+.ftra line,.fcom line{stroke-width:2.6}.ftra line{stroke:var(--N)}.ftra path{fill:var(--N)}.fcom line{stroke:var(--co)}.fcom path{fill:var(--co)}.fres line{stroke:var(--ink);stroke-width:3.2}.fres path,.fle path{fill:var(--ink)}.fle line{stroke:var(--ink);stroke-width:1.4}.eje line{stroke:var(--mut);stroke-width:1.4}.eje path{fill:var(--mut)}
 </style>
 <script>
 /* Disponibilidad común de las aplicaciones.
@@ -224,7 +239,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 </div>
 </div></div>
 <header class="band hd"><div class="wrap">
-<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.3</span></h1>
+<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.4</span></h1>
 <p class="sub">Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.</p></div>
 <div class="lsw" id="lsw" role="group" aria-label="Idioma" data-no-t></div>
 </div></header>
@@ -258,7 +273,10 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   <div id="flota" data-no-t class="fig resu" hidden></div>
   <p id="voz" data-no-t class="voz" role="status"></p>
 </div></main>
-<!-- Entre el ejercicio y el pie: sitio para el apartado de teoría, <section class="band"><div class="wrap">…</div></section> -->
+<section class="band th" id="teoria" aria-labelledby="teoria-t"><div class="wrap">
+<h2 id="teoria-t">La teoría en una página.</h2>
+<div class="thg" id="teoria-c" data-no-t></div>
+</div></section>
 <footer class="band ft"><div class="wrap">
 <p class="autoria" data-t>Aplicación realizada por Pepe Vázquez-Rodríguez, con Claude como principal desarrollador y ChatGPT como supervisor del trabajo, como herramienta de aprendizaje para el estudiantado de la materia Fundamentos Físicos para la Arquitectura 1 de la Escuela Técnica Superior de Arquitectura de A Coruña. Forma parte de un conjunto de <a href="https://pepe-vazquez.github.io/apps/" target="_blank" rel="noopener" title="Catálogo de aplicaciones de Física 1">aplicaciones de estructuras</a>.<br>Los resultados que aparecen en pantalla deben ser revisados con cuidado por el usuario de acuerdo con la documentación compartida por el profesor en el campus virtual y en el equipo de Teams de la materia.<br><span class="mut">Unidades: kN, m y kN·m. Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Se muestran dos decimales, pero se calcula con todos.</span></p>
 <div class="fab"><a href="https://fabacademy.org/2025/labs/aindustriosa/students/pepe-vazquez/" target="_blank" rel="noopener" title="Fab Academy: Pepe Vázquez-Rodríguez"><img class="lgi" src="data:image/png;base64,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" alt="Logotipo de Pepe Vázquez-Rodríguez en Fab Academy" width="52" height="52"></a><span class="fabt"><span class="pv">Pepe Vázquez-Rodríguez © 2026</span><span class="lic">Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.</span></span><button type="button" class="thm" id="thm" data-no-t aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Modo oscuro</span></button></div>
@@ -1563,7 +1581,94 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Deshaz": "Desfai",
     "Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.": "Licenza MIT. Os logotipos institucionais pertencen aos seus respectivos titulares e non están incluídos nesta licenza.",
     "Mira": "Mira",
-    "Oculta": "Oculta"
+    "Oculta": "Oculta",
+    // la teoría en una página
+    "Una celosía se apoya en dos pórticos. A la izquierda se une al pórtico con una articulación A y a la derecha con un carrito B sobre su barra inclinada. Cada pórtico tiene un apoyo fijo y otro móvil.": "Una celosía apóiase en dous pórticos. Á esquerda únese ao pórtico cunha articulación A e á dereita cun carriño B sobre a súa barra inclinada. Cada pórtico ten un apoio fixo e outro móbil.",
+    "Celosía": "Celosía",
+    "Pórtico izquierdo": "Pórtico esquerdo",
+    "Pórtico derecho": "Pórtico dereito",
+    "Articulación": "Articulación",
+    "Carrito": "Carriño",
+    "Arriba, un contorno discontinuo rodea la celosía y corta sus dos uniones. Abajo, la celosía aislada conserva sus barras y sus cargas, y recibe dos componentes de fuerza en la articulación A y una fuerza perpendicular a la barra inclinada en el carrito B.": "Arriba, un contorno descontinuo rodea a celosía e corta as súas dúas unións. Abaixo, a celosía illada conserva as súas barras e as súas cargas, e recibe dúas compoñentes de forza na articulación A e unha forza perpendicular á barra inclinada no carriño B.",
+    "Contorno": "Contorno",
+    "Celosía aislada": "Celosía illada",
+    "Cuatro vínculos sobre la misma guía inclinada. La articulación permite el giro y transmite dos componentes de fuerza. El carrito permite deslizar y girar y transmite la normal a la guía. La deslizadera rígida permite deslizar y transmite la normal y un momento. La unión rígida no permite ningún movimiento y transmite dos componentes y un momento.": "Catro vínculos sobre a mesma guía inclinada. A articulación permite o xiro e transmite dúas compoñentes de forza. O carriño permite esvarar e xirar e transmite a normal á guía. A deslizadeira ríxida permite esvarar e transmite a normal e un momento. A unión ríxida non permite ningún movemento e transmite dúas compoñentes e un momento.",
+    "Movimiento permitido": "Movemento permitido",
+    "Acción transmitida": "Acción transmitida",
+    "Deslizadera rígida": "Deslizadeira ríxida",
+    "Unión rígida": "Unión ríxida",
+    "Ninguno": "Ningún",
+    "Arriba, dos subestructuras unidas por una articulación. Abajo, separadas: en cada extremo aparecen una componente horizontal y otra vertical, iguales y de sentido contrario a las del otro extremo.": "Arriba, dúas subestruturas unidas por unha articulación. Abaixo, separadas: en cada extremo aparecen unha compoñente horizontal e outra vertical, iguais e de sentido contrario ás do outro extremo.",
+    "Una biela a tracción recibe fuerzas hacia fuera en sus extremos. A compresión las recibe hacia dentro. Un cable tenso solo admite las fuerzas hacia fuera.": "Unha biela a tracción recibe forzas cara a fóra nos seus extremos. A compresión recíbeas cara a dentro. Un cable tenso só admite as forzas cara a fóra.",
+    "Biela a tracción (+)": "Biela a tracción (+)",
+    "Biela a compresión (−)": "Biela a compresión (−)",
+    "Cable tenso (+)": "Cable tenso (+)",
+    "Es su único estado posible: tracción": "É o seu único estado posible: tracción",
+    "A la izquierda, un cable pasa por una polea y cada ramal tira de ella según su tangente, con fuerzas T1 y T2. A la derecha, las dos fuerzas desde un origen común forman el ángulo beta y su resultante R es la diagonal.": "Á esquerda, un cable pasa por unha polea e cada ramal tira dela segundo a súa tanxente, con forzas T1 e T2. Á dereita, as dúas forzas desde unha orixe común forman o ángulo beta e a súa resultante R é a diagonal.",
+    "Cable con dos cargas verticales y los apoyos A y B a la misma altura. Se destaca el lado izquierdo, cortado en C. La flecha f va desde la horizontal de los apoyos hasta C y es el brazo de la componente H respecto de ese punto.": "Cable con dúas cargas verticais e os apoios A e B á mesma altura. Destácase o lado esquerdo, cortado en C. A frecha f vai desde a horizontal dos apoios ata C e é o brazo da compoñente H respecto dese punto.",
+    "Lado izquierdo": "Lado esquerdo",
+    "Dos subestructuras unidas por la articulación G, con apoyos articulados en A y B. Abajo, la subestructura AG aislada: las dos componentes de enlace pasan por G y no generan momento respecto de ese punto.": "Dúas subestruturas unidas pola articulación G, con apoios articulados en A e B. Abaixo, a subestrutura AG illada: as dúas compoñentes de enlace pasan por G e non xeran momento respecto dese punto.",
+    "Las dos pasan por G:": "As dúas pasan por G:",
+    "su brazo es nulo": "o seu brazo é nulo",
+    "El mismo conjunto con dos contornos. El del conjunto rodea las dos subestructuras y no corta la articulación G. El parcial rodea solo la subestructura AG y la corta en G.": "O mesmo conxunto con dous contornos. O do conxunto rodea as dúas subestruturas e non corta a articulación G. O parcial rodea só a subestrutura AG e córtaa en G.",
+    "Conjunto: la unión G queda dentro": "Conxunto: a unión G queda dentro",
+    "Subestructura AG:": "Subestrutura AG:",
+    "el contorno corta en G": "o contorno corta en G",
+    "1. Estructuras compuestas": "1. Estruturas compostas",
+    "Una estructura compuesta reúne varias subestructuras que se transmiten acciones a través de sus vínculos. Pueden ser del mismo tipo o de tipos distintos, como una celosía sustentada por dos pórticos.": "Unha estrutura composta reúne varias subestruturas que se transmiten accións a través dos seus vínculos. Poden ser do mesmo tipo ou de tipos distintos, como unha celosía sustentada por dous pórticos.",
+    "Tres subestructuras: una celosía y los dos pórticos que la sustentan. La articulación A y el carrito B son sus uniones.": "Tres subestruturas: unha celosía e os dous pórticos que a sustentan. A articulación A e o carriño B son as súas unións.",
+    "Para estudiar cómo se apoya la celosía basta considerar las cargas que recibe y las acciones que le transmiten los pórticos. Los axiles de sus barras son interiores a la celosía y no aparecen en el equilibrio de esta como conjunto.": "Para estudar como se apoia a celosía abonda con considerar as cargas que recibe e as accións que lle transmiten os pórticos. Os axiais das súas barras son interiores á celosía e non aparecen no equilibrio desta como conxunto.",
+    "2. Separación en subestructuras": "2. Separación en subestruturas",
+    "Una estructura compuesta puede descomponerse en subestructuras para estudiar el equilibrio de cada una. Una subestructura puede incluir varias barras y nudos.": "Unha estrutura composta pode descompoñerse en subestruturas para estudar o equilibrio de cada unha. Unha subestrutura pode incluír varias barras e nós.",
+    "**El contorno de la subestructura aislada determina qué acciones deben representarse.** Se conservan las cargas aplicadas a esa subestructura y se sustituye cada vínculo que la une al resto por las acciones que transmite. Los vínculos que quedan íntegramente dentro del contorno se mantienen.": "**O contorno da subestrutura illada determina que accións deben representarse.** Consérvanse as cargas aplicadas a esa subestrutura e substitúese cada vínculo que a une ao resto polas accións que transmite. Os vínculos que quedan integramente dentro do contorno mantéñense.",
+    "El contorno corta las dos uniones de la celosía. En su lugar aparecen las acciones de los pórticos: dos componentes en A y una fuerza R<sub>B</sub> perpendicular a la barra inclinada. Las barras interiores se mantienen.": "O contorno corta as dúas unións da celosía. No seu lugar aparecen as accións dos pórticos: dúas compoñentes en A e unha forza R<sub>B</sub> perpendicular á barra inclinada. As barras interiores mantéñense.",
+    "3. Vínculos y transmisión de acciones": "3. Vínculos e transmisión de accións",
+    "En el plano, las acciones que puede transmitir un vínculo ideal dependen de los movimientos relativos que impide.": "No plano, as accións que pode transmitir un vínculo ideal dependen dos movementos relativos que impide.",
+    "Vínculo": "Vínculo",
+    "Movimiento relativo permitido": "Movemento relativo permitido",
+    "Acciones que puede transmitir": "Accións que pode transmitir",
+    "Giro": "Xiro",
+    "Dos componentes de fuerza, sin momento": "Dúas compoñentes de forza, sen momento",
+    "Carrito sin rozamiento": "Carriño sen rozamento",
+    "Desplazamiento a lo largo de la guía y giro": "Desprazamento ao longo da guía e xiro",
+    "Una fuerza normal a la guía": "Unha forza normal á guía",
+    "Deslizadera rígida sin rozamiento": "Deslizadeira ríxida sen rozamento",
+    "Desplazamiento a lo largo de la guía": "Desprazamento ao longo da guía",
+    "Una fuerza normal a la guía y un momento": "Unha forza normal á guía e un momento",
+    "Dos componentes de fuerza y un momento": "Dúas compoñentes de forza e un momento",
+    "El carrito y la deslizadera rígida permiten el mismo desplazamiento. La deslizadera rígida impide además el giro relativo y por ello puede transmitir un momento.": "O carriño e a deslizadeira ríxida permiten o mesmo desprazamento. A deslizadeira ríxida impide ademais o xiro relativo e por iso pode transmitir un momento.",
+    "El empotramiento es una unión rígida con el terreno. Impide ambos desplazamientos y el giro.": "O encastre é unha unión ríxida co terreo. Impide ambos os desprazamentos e o xiro.",
+    "Trazo fino con puntas abiertas: movimiento que el vínculo permite. Flecha naranja discontinua: acción que recibe la barra. F<sub>n</sub> es normal a la guía y F<sub>t</sub> sigue su dirección.": "Trazo fino con puntas abertas: movemento que o vínculo permite. Frecha laranxa descontinua: acción que recibe a barra. F<sub>n</sub> é normal á guía e F<sub>t</sub> segue a súa dirección.",
+    "4. Acción y reacción": "4. Acción e reacción",
+    "La fuerza que una subestructura ejerce sobre otra es igual y opuesta a la que recibe de ella. Si el vínculo transmite un momento, los momentos de enlace también son opuestos.": "A forza que unha subestrutura exerce sobre outra é igual e oposta á que recibe dela. Se o vínculo transmite un momento, os momentos de enlace tamén son opostos.",
+    "Al reunir ambas subestructuras, las acciones mutuas se cancelan. Una carga exterior aplicada en la unión permanece y se contabiliza una sola vez.": "Ao reunir ambas as subestruturas, as accións mutuas cancélanse. Unha carga exterior aplicada na unión permanece e contabilízase unha soa vez.",
+    "Si en una articulación concurren varias barras o subestructuras, todas las fuerzas que actúan sobre el nudo se equilibran conjuntamente. No tienen por qué compensarse dos a dos.": "Se nunha articulación concorren varias barras ou subestruturas, todas as forzas que actúan sobre o nó equilíbranse conxuntamente. Non teñen por que compensarse dúas a dúas.",
+    "Al separar en la articulación G, cada extremo recibe las mismas componentes con sentidos opuestos, dibujadas con los mismos ejes.": "Ao separar na articulación G, cada extremo recibe as mesmas compoñentes con sentidos opostos, debuxadas cos mesmos eixes.",
+    "5. Bielas y tirantes": "5. Bielas e tirantes",
+    "Una barra recta biarticulada, sin otras acciones, transmite una fuerza según la recta que une sus articulaciones. Su dirección es conocida y solo queda por determinar el valor del axil.": "Unha barra recta biarticulada, sen outras accións, transmite unha forza segundo a recta que une as súas articulacións. A súa dirección é coñecida e só queda por determinar o valor do axial.",
+    "Una biela puede trabajar a tracción o a compresión, y se llama tirante cuando trabaja a tracción. Un cable solo puede trabajar a tracción. Cuando una barra recibe una carga transversal intermedia, deja de ser una biela biarticulada y ya no se puede deducir la dirección de sus reacciones a partir de su eje.": "Unha biela pode traballar a tracción ou a compresión, e chámase tirante cando traballa a tracción. Un cable só pode traballar a tracción. Cando unha barra recibe unha carga transversal intermedia, deixa de ser unha biela biarticulada e xa non se pode deducir a dirección das súas reaccións a partir do seu eixe.",
+    "Fuerzas que recibe la barra en sus extremos: hacia fuera a tracción y hacia dentro a compresión.": "Forzas que recibe a barra nos seus extremos: cara a fóra a tracción e cara a dentro a compresión.",
+    "6. Cables y poleas": "6. Cables e poleas",
+    "Un mismo cable ideal que pasa por una polea ideal mantiene el valor de la tracción en ambos ramales. Cada ramal tira de la polea en su propia dirección.": "Un mesmo cable ideal que pasa por unha polea ideal mantén o valor da tracción en ambos os ramais. Cada ramal tira da polea na súa propia dirección.",
+    "**La carga que la polea transmite a su soporte es la suma vectorial de ambas tracciones**, si se desprecia el peso de la polea.": "**A carga que a polea transmite ao seu soporte é a suma vectorial de ambas as traccións**, se se despreza o peso da polea.",
+    "El ángulo β es el comprendido entre las dos fuerzas que el cable ejerce sobre la polea. La resultante sigue la bisectriz cuando es distinta de cero. La unión de dos cables independientes en un nudo no implica que sus tracciones sean iguales.": "O ángulo β é o comprendido entre as dúas forzas que o cable exerce sobre a polea. A resultante segue a bisectriz cando é distinta de cero. A unión de dous cables independentes nun nó non implica que as súas traccións sexan iguais.",
+    "A la izquierda, las fuerzas del cable sobre la polea, tangentes a ella. A la derecha, su suma: R sustituye a las dos y no se añade como otra carga.": "Á esquerda, as forzas do cable sobre a polea, tanxentes a ela. Á dereita, a súa suma: R substitúe as dúas e non se engade como outra carga.",
+    "En un cable sometido exclusivamente a cargas verticales, el equilibrio horizontal permite expresar las cuatro componentes de reacción de los extremos mediante tres incógnitas. Son la componente horizontal de la tracción, constante en todo el cable, y las dos reacciones verticales.": "Nun cable sometido exclusivamente a cargas verticais, o equilibrio horizontal permite expresar as catro compoñentes de reacción dos extremos mediante tres incógnitas. Son a compoñente horizontal da tracción, constante en todo o cable, e as dúas reaccións verticais.",
+    "El equilibrio vertical y el de momentos del cable completo proporcionan otras dos ecuaciones independientes. Hace falta un dato adicional.": "O equilibrio vertical e o de momentos do cable completo proporcionan outras dúas ecuacións independentes. Fai falta un dato adicional.",
+    "**Si se conoce la flecha en un punto interior de posición horizontal conocida, se obtiene la ecuación que falta aislando un lado del cable y tomando momentos respecto de ese punto.** La tracción en el corte no genera momento porque su brazo es nulo.": "**Se se coñece a frecha nun punto interior de posición horizontal coñecida, obtense a ecuación que falta illando un lado do cable e tomando momentos respecto dese punto.** A tracción no corte non xera momento porque o seu brazo é nulo.",
+    "La flecha f, medida desde la horizontal de los apoyos, es el brazo de H respecto de C. La tracción T del corte pasa por C.": "A frecha f, medida desde a horizontal dos apoios, é o brazo de H respecto de C. A tracción T do corte pasa por C.",
+    "7. Equilibrio del conjunto y de las subestructuras": "7. Equilibrio do conxunto e das subestruturas",
+    "Una estructura plana puede ser isostática aunque tenga más de tres componentes de reacción exterior desconocidas. El equilibrio de una subestructura permite establecer relaciones que el equilibrio global por sí solo no proporciona.": "Unha estrutura plana pode ser isostática aínda que teña máis de tres compoñentes de reacción exterior descoñecidas. O equilibrio dunha subestrutura permite establecer relacións que o equilibrio global por si só non proporciona.",
+    "En una articulación interior, las fuerzas de enlace pasan por el centro de la articulación. Al tomar momentos respecto de ese punto para una de las subestructuras, ambas componentes desaparecen de la ecuación.": "Nunha articulación interior, as forzas de enlace pasan polo centro da articulación. Ao tomar momentos respecto dese punto para unha das subestruturas, ambas as compoñentes desaparecen da ecuación.",
+    "Las ecuaciones del conjunto se obtienen combinando las de las subestructuras. No deben contarse dos veces como ecuaciones independientes.": "As ecuacións do conxunto obtéñense combinando as das subestruturas. Non deben contarse dúas veces como ecuacións independentes.",
+    "Los puntos A, G y B no están alineados. Al tomar momentos en G para la subestructura AG, H<sub>G</sub> y V<sub>G</sub> no aparecen en la ecuación.": "Os puntos A, G e B non están aliñados. Ao tomar momentos en G para a subestrutura AG, H<sub>G</sub> e V<sub>G</sub> non aparecen na ecuación.",
+    "8. Elección de la subestructura que se aísla": "8. Elección da subestrutura que se illa",
+    "**No siempre interesa separar todas las subestructuras.** Al agrupar varias, sus acciones mutuas desaparecen del equilibrio del grupo. Al separarlas, se pueden aprovechar las condiciones que impone cada vínculo.": "**Non sempre interesa separar todas as subestruturas.** Ao agrupar varias, as súas accións mutuas desaparecen do equilibrio do grupo. Ao separalas, pódense aproveitar as condicións que impón cada vínculo.",
+    "La elección depende de la incógnita que se busca. **Busca primero una ecuación con una sola incógnita. Si no es posible, busca dos ecuaciones independientes con las mismas dos incógnitas.** A veces será necesario resolver simultáneamente un sistema mayor.": "A elección depende da incógnita que se busca. **Busca primeiro unha ecuación cunha soa incógnita. Se non é posible, busca dúas ecuacións independentes coas mesmas dúas incógnitas.** Ás veces será necesario resolver simultaneamente un sistema maior.",
+    "Puede bastar una sola ecuación de una subestructura para determinar una fuerza que después interviene en el equilibrio de otra. No es imprescindible conocer de antemano todas las reacciones exteriores.": "Pode abondar unha soa ecuación dunha subestrutura para determinar unha forza que despois intervén no equilibrio doutra. Non é imprescindible coñecer de antemán todas as reaccións exteriores.",
+    "Línea discontinua: contorno del conjunto. Punteado con fondo: contorno parcial. Solo el parcial deja a la vista las fuerzas de unión en G.": "Liña descontinua: contorno do conxunto. Punteado con fondo: contorno parcial. Só o parcial deixa á vista as forzas de unión en G.",
+    "La teoría en una página.": "A teoría nunha páxina.",
+    "**Toma momentos en el punto donde haya más incógnitas.** Las fuerzas que pasan por él no generan momento y desaparecen de la ecuación.": "**Toma momentos no punto onde haxa máis incógnitas.** As forzas que pasan por ese punto non xeran momento e desaparecen da ecuación."
   };
 
   // js/idiomas/en.js
@@ -2129,7 +2234,94 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Deshaz": "Undo",
     "Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.": "MIT licence. The institutional logos belong to their respective owners and are not covered by this licence.",
     "Mira": "Show",
-    "Oculta": "Hide"
+    "Oculta": "Hide",
+    // la teoría en una página
+    "Una celosía se apoya en dos pórticos. A la izquierda se une al pórtico con una articulación A y a la derecha con un carrito B sobre su barra inclinada. Cada pórtico tiene un apoyo fijo y otro móvil.": "A truss rests on two frames. On the left it is joined to the frame by a hinge A and on the right by a carriage B on its inclined member. Each frame has one pinned support and one roller support.",
+    "Celosía": "Truss",
+    "Pórtico izquierdo": "Left frame",
+    "Pórtico derecho": "Right frame",
+    "Articulación": "Hinge",
+    "Carrito": "Carriage",
+    "Arriba, un contorno discontinuo rodea la celosía y corta sus dos uniones. Abajo, la celosía aislada conserva sus barras y sus cargas, y recibe dos componentes de fuerza en la articulación A y una fuerza perpendicular a la barra inclinada en el carrito B.": "Above, a dashed outline surrounds the truss and cuts its two connections. Below, the isolated truss keeps its members and its loads, and receives two force components at hinge A and one force perpendicular to the inclined member at carriage B.",
+    "Contorno": "Outline",
+    "Celosía aislada": "Isolated truss",
+    "Cuatro vínculos sobre la misma guía inclinada. La articulación permite el giro y transmite dos componentes de fuerza. El carrito permite deslizar y girar y transmite la normal a la guía. La deslizadera rígida permite deslizar y transmite la normal y un momento. La unión rígida no permite ningún movimiento y transmite dos componentes y un momento.": "Four connections on the same inclined guide. The hinge allows rotation and transmits two force components. The carriage allows sliding and rotation and transmits the force normal to the guide. The rigidly connected slider allows sliding and transmits the normal force and a moment. The rigid connection allows no movement and transmits two components and a moment.",
+    "Movimiento permitido": "Movement allowed",
+    "Acción transmitida": "Action transmitted",
+    "Deslizadera rígida": "Rigidly connected slider",
+    "Unión rígida": "Rigid connection",
+    "Ninguno": "None",
+    "Arriba, dos subestructuras unidas por una articulación. Abajo, separadas: en cada extremo aparecen una componente horizontal y otra vertical, iguales y de sentido contrario a las del otro extremo.": "Above, two substructures joined by a hinge. Below, separated: at each end there is one horizontal and one vertical component, equal and opposite to those at the other end.",
+    "Una biela a tracción recibe fuerzas hacia fuera en sus extremos. A compresión las recibe hacia dentro. Un cable tenso solo admite las fuerzas hacia fuera.": "A link in tension receives outward forces at its ends. In compression it receives them inwards. A taut cable only admits the outward forces.",
+    "Biela a tracción (+)": "Link in tension (+)",
+    "Biela a compresión (−)": "Link in compression (−)",
+    "Cable tenso (+)": "Taut cable (+)",
+    "Es su único estado posible: tracción": "Its only possible state: tension",
+    "A la izquierda, un cable pasa por una polea y cada ramal tira de ella según su tangente, con fuerzas T1 y T2. A la derecha, las dos fuerzas desde un origen común forman el ángulo beta y su resultante R es la diagonal.": "On the left, a cable passes over a pulley and each branch pulls on it along its tangent, with forces T1 and T2. On the right, the two forces from a common origin form the angle beta and their resultant R is the diagonal.",
+    "Cable con dos cargas verticales y los apoyos A y B a la misma altura. Se destaca el lado izquierdo, cortado en C. La flecha f va desde la horizontal de los apoyos hasta C y es el brazo de la componente H respecto de ese punto.": "Cable with two vertical loads and supports A and B at the same level. The left side, cut at C, is highlighted. The sag f goes from the horizontal through the supports to C and is the lever arm of component H about that point.",
+    "Lado izquierdo": "Left side",
+    "Dos subestructuras unidas por la articulación G, con apoyos articulados en A y B. Abajo, la subestructura AG aislada: las dos componentes de enlace pasan por G y no generan momento respecto de ese punto.": "Two substructures joined by hinge G, with pinned supports at A and B. Below, substructure AG isolated: the two connection components pass through G and produce no moment about that point.",
+    "Las dos pasan por G:": "Both pass through G:",
+    "su brazo es nulo": "their lever arm is zero",
+    "El mismo conjunto con dos contornos. El del conjunto rodea las dos subestructuras y no corta la articulación G. El parcial rodea solo la subestructura AG y la corta en G.": "The same whole with two outlines. The one of the whole surrounds both substructures and does not cut hinge G. The partial one surrounds only substructure AG and cuts it at G.",
+    "Conjunto: la unión G queda dentro": "Whole: connection G stays inside",
+    "Subestructura AG:": "Substructure AG:",
+    "el contorno corta en G": "the outline cuts at G",
+    "1. Estructuras compuestas": "1. Compound structures",
+    "Una estructura compuesta reúne varias subestructuras que se transmiten acciones a través de sus vínculos. Pueden ser del mismo tipo o de tipos distintos, como una celosía sustentada por dos pórticos.": "A compound structure brings together several substructures that transmit actions to one another through their connections. They may be of the same type or of different types, such as a truss supported by two frames.",
+    "Tres subestructuras: una celosía y los dos pórticos que la sustentan. La articulación A y el carrito B son sus uniones.": "Three substructures: a truss and the two frames that support it. Hinge A and carriage B are its connections.",
+    "Para estudiar cómo se apoya la celosía basta considerar las cargas que recibe y las acciones que le transmiten los pórticos. Los axiles de sus barras son interiores a la celosía y no aparecen en el equilibrio de esta como conjunto.": "To study how the truss is supported, it is enough to consider the loads it receives and the actions the frames transmit to it. The axial forces in its members are internal to the truss and do not appear in its equilibrium as a whole.",
+    "2. Separación en subestructuras": "2. Separation into substructures",
+    "Una estructura compuesta puede descomponerse en subestructuras para estudiar el equilibrio de cada una. Una subestructura puede incluir varias barras y nudos.": "A compound structure can be broken down into substructures to study the equilibrium of each one. A substructure may include several members and joints.",
+    "**El contorno de la subestructura aislada determina qué acciones deben representarse.** Se conservan las cargas aplicadas a esa subestructura y se sustituye cada vínculo que la une al resto por las acciones que transmite. Los vínculos que quedan íntegramente dentro del contorno se mantienen.": "**The outline of the isolated substructure determines which actions must be shown.** The loads applied to that substructure are kept, and each connection joining it to the rest is replaced by the actions it transmits. Connections that lie entirely inside the outline are kept.",
+    "El contorno corta las dos uniones de la celosía. En su lugar aparecen las acciones de los pórticos: dos componentes en A y una fuerza R<sub>B</sub> perpendicular a la barra inclinada. Las barras interiores se mantienen.": "The outline cuts the two connections of the truss. In their place are the actions of the frames: two components at A and one force R<sub>B</sub> perpendicular to the inclined member. The internal members are kept.",
+    "3. Vínculos y transmisión de acciones": "3. Connections and transmission of actions",
+    "En el plano, las acciones que puede transmitir un vínculo ideal dependen de los movimientos relativos que impide.": "In the plane, the actions that an ideal connection can transmit depend on the relative movements it prevents.",
+    "Vínculo": "Connection",
+    "Movimiento relativo permitido": "Relative movement allowed",
+    "Acciones que puede transmitir": "Actions it can transmit",
+    "Giro": "Rotation",
+    "Dos componentes de fuerza, sin momento": "Two force components, no moment",
+    "Carrito sin rozamiento": "Frictionless carriage",
+    "Desplazamiento a lo largo de la guía y giro": "Translation along the guide and rotation",
+    "Una fuerza normal a la guía": "One force normal to the guide",
+    "Deslizadera rígida sin rozamiento": "Frictionless rigidly connected slider",
+    "Desplazamiento a lo largo de la guía": "Translation along the guide",
+    "Una fuerza normal a la guía y un momento": "One force normal to the guide and a moment",
+    "Dos componentes de fuerza y un momento": "Two force components and a moment",
+    "El carrito y la deslizadera rígida permiten el mismo desplazamiento. La deslizadera rígida impide además el giro relativo y por ello puede transmitir un momento.": "The carriage and the rigidly connected slider allow the same translation. The rigidly connected slider also prevents relative rotation and can therefore transmit a moment.",
+    "El empotramiento es una unión rígida con el terreno. Impide ambos desplazamientos y el giro.": "A fixed support is a rigid connection to the ground. It prevents both translations and the rotation.",
+    "Trazo fino con puntas abiertas: movimiento que el vínculo permite. Flecha naranja discontinua: acción que recibe la barra. F<sub>n</sub> es normal a la guía y F<sub>t</sub> sigue su dirección.": "Thin line with open arrowheads: movement the connection allows. Dashed orange arrow: action received by the member. F<sub>n</sub> is normal to the guide and F<sub>t</sub> follows its direction.",
+    "4. Acción y reacción": "4. Action and reaction",
+    "La fuerza que una subestructura ejerce sobre otra es igual y opuesta a la que recibe de ella. Si el vínculo transmite un momento, los momentos de enlace también son opuestos.": "The force that one substructure exerts on another is equal and opposite to the one it receives from it. If the connection transmits a moment, the connection moments are also opposite.",
+    "Al reunir ambas subestructuras, las acciones mutuas se cancelan. Una carga exterior aplicada en la unión permanece y se contabiliza una sola vez.": "When both substructures are put back together, the mutual actions cancel out. An external load applied at the connection remains and is counted only once.",
+    "Si en una articulación concurren varias barras o subestructuras, todas las fuerzas que actúan sobre el nudo se equilibran conjuntamente. No tienen por qué compensarse dos a dos.": "If several members or substructures meet at a hinge, all the forces acting on the joint balance together. They do not have to cancel out in pairs.",
+    "Al separar en la articulación G, cada extremo recibe las mismas componentes con sentidos opuestos, dibujadas con los mismos ejes.": "When separating at hinge G, each end receives the same components in opposite directions, drawn with the same axes.",
+    "5. Bielas y tirantes": "5. Links and ties",
+    "Una barra recta biarticulada, sin otras acciones, transmite una fuerza según la recta que une sus articulaciones. Su dirección es conocida y solo queda por determinar el valor del axil.": "A straight two-hinged member with no other actions transmits a force along the line joining its hinges. Its direction is known and only the value of the axial force remains to be found.",
+    "Una biela puede trabajar a tracción o a compresión, y se llama tirante cuando trabaja a tracción. Un cable solo puede trabajar a tracción. Cuando una barra recibe una carga transversal intermedia, deja de ser una biela biarticulada y ya no se puede deducir la dirección de sus reacciones a partir de su eje.": "A link can work in tension or in compression, and it is called a tie when it works in tension. A cable can only work in tension. When a member receives a transverse load between its ends, it is no longer a two-hinged link and the direction of its reactions can no longer be deduced from its axis.",
+    "Fuerzas que recibe la barra en sus extremos: hacia fuera a tracción y hacia dentro a compresión.": "Forces received by the member at its ends: outwards in tension and inwards in compression.",
+    "6. Cables y poleas": "6. Cables and pulleys",
+    "Un mismo cable ideal que pasa por una polea ideal mantiene el valor de la tracción en ambos ramales. Cada ramal tira de la polea en su propia dirección.": "A single ideal cable passing over an ideal pulley keeps the same tension in both branches. Each branch pulls on the pulley in its own direction.",
+    "**La carga que la polea transmite a su soporte es la suma vectorial de ambas tracciones**, si se desprecia el peso de la polea.": "**The load that the pulley transmits to its support is the vector sum of both tensions**, if the weight of the pulley is neglected.",
+    "El ángulo β es el comprendido entre las dos fuerzas que el cable ejerce sobre la polea. La resultante sigue la bisectriz cuando es distinta de cero. La unión de dos cables independientes en un nudo no implica que sus tracciones sean iguales.": "The angle β is the one between the two forces that the cable exerts on the pulley. The resultant follows the bisector when it is not zero. Joining two independent cables at a joint does not imply that their tensions are equal.",
+    "A la izquierda, las fuerzas del cable sobre la polea, tangentes a ella. A la derecha, su suma: R sustituye a las dos y no se añade como otra carga.": "On the left, the forces of the cable on the pulley, tangent to it. On the right, their sum: R replaces both and is not added as another load.",
+    "En un cable sometido exclusivamente a cargas verticales, el equilibrio horizontal permite expresar las cuatro componentes de reacción de los extremos mediante tres incógnitas. Son la componente horizontal de la tracción, constante en todo el cable, y las dos reacciones verticales.": "In a cable subjected only to vertical loads, horizontal equilibrium makes it possible to express the four reaction components at the ends with three unknowns. They are the horizontal component of the tension, constant throughout the cable, and the two vertical reactions.",
+    "El equilibrio vertical y el de momentos del cable completo proporcionan otras dos ecuaciones independientes. Hace falta un dato adicional.": "Vertical and moment equilibrium of the whole cable provide two more independent equations. One additional piece of data is needed.",
+    "**Si se conoce la flecha en un punto interior de posición horizontal conocida, se obtiene la ecuación que falta aislando un lado del cable y tomando momentos respecto de ese punto.** La tracción en el corte no genera momento porque su brazo es nulo.": "**If the sag is known at an interior point whose horizontal position is known, the missing equation is obtained by isolating one side of the cable and taking moments about that point.** The tension at the cut produces no moment because its lever arm is zero.",
+    "La flecha f, medida desde la horizontal de los apoyos, es el brazo de H respecto de C. La tracción T del corte pasa por C.": "The sag f, measured from the horizontal through the supports, is the lever arm of H about C. The tension T at the cut passes through C.",
+    "7. Equilibrio del conjunto y de las subestructuras": "7. Equilibrium of the whole and of the substructures",
+    "Una estructura plana puede ser isostática aunque tenga más de tres componentes de reacción exterior desconocidas. El equilibrio de una subestructura permite establecer relaciones que el equilibrio global por sí solo no proporciona.": "A plane structure can be statically determinate even if it has more than three unknown external reaction components. The equilibrium of a substructure makes it possible to establish relations that global equilibrium alone does not provide.",
+    "En una articulación interior, las fuerzas de enlace pasan por el centro de la articulación. Al tomar momentos respecto de ese punto para una de las subestructuras, ambas componentes desaparecen de la ecuación.": "At an internal hinge, the connection forces pass through the centre of the hinge. When moments are taken about that point for one of the substructures, both components disappear from the equation.",
+    "Las ecuaciones del conjunto se obtienen combinando las de las subestructuras. No deben contarse dos veces como ecuaciones independientes.": "The equations of the whole are obtained by combining those of the substructures. They must not be counted twice as independent equations.",
+    "Los puntos A, G y B no están alineados. Al tomar momentos en G para la subestructura AG, H<sub>G</sub> y V<sub>G</sub> no aparecen en la ecuación.": "Points A, G and B are not collinear. When moments are taken at G for substructure AG, H<sub>G</sub> and V<sub>G</sub> do not appear in the equation.",
+    "8. Elección de la subestructura que se aísla": "8. Choosing the substructure to isolate",
+    "**No siempre interesa separar todas las subestructuras.** Al agrupar varias, sus acciones mutuas desaparecen del equilibrio del grupo. Al separarlas, se pueden aprovechar las condiciones que impone cada vínculo.": "**It is not always worth separating all the substructures.** When several are grouped, their mutual actions disappear from the equilibrium of the group. When they are separated, the conditions imposed by each connection can be used.",
+    "La elección depende de la incógnita que se busca. **Busca primero una ecuación con una sola incógnita. Si no es posible, busca dos ecuaciones independientes con las mismas dos incógnitas.** A veces será necesario resolver simultáneamente un sistema mayor.": "The choice depends on the unknown being sought. **First look for an equation with a single unknown. If that is not possible, look for two independent equations with the same two unknowns.** Sometimes a larger system will have to be solved simultaneously.",
+    "Puede bastar una sola ecuación de una subestructura para determinar una fuerza que después interviene en el equilibrio de otra. No es imprescindible conocer de antemano todas las reacciones exteriores.": "A single equation of one substructure may be enough to find a force that then takes part in the equilibrium of another. It is not essential to know all the external reactions beforehand.",
+    "Línea discontinua: contorno del conjunto. Punteado con fondo: contorno parcial. Solo el parcial deja a la vista las fuerzas de unión en G.": "Dashed line: outline of the whole. Dotted line with shading: partial outline. Only the partial one reveals the connection forces at G.",
+    "La teoría en una página.": "The theory on one page.",
+    "**Toma momentos en el punto donde haya más incógnitas.** Las fuerzas que pasan por él no generan momento y desaparecen de la ecuación.": "**Take moments about the point where there are most unknowns.** The forces passing through it produce no moment and disappear from the equation."
   };
 
   // js/i18n.js
@@ -2270,15 +2462,15 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   // js/modelo/estructura.js
   var clave = (a2, b) => [a2, b].sort().join("|");
   function preparar(ej) {
-    const P = ej.puntos, err = (m) => {
+    const P2 = ej.puntos, err = (m) => {
       throw new Error(`${ej.id}: ${m}`);
     };
-    const bajos = /* @__PURE__ */ new Map(), pos = (k) => bajos.has(k) ? bajos.get(k) : P[k] ? [P[k][0], P[k][1] ?? P[k][2]] : err(`no existe el punto ${k}`);
+    const bajos = /* @__PURE__ */ new Map(), pos = (k) => bajos.has(k) ? bajos.get(k) : P2[k] ? [P2[k][0], P2[k][1] ?? P2[k][2]] : err(`no existe el punto ${k}`);
     const piezas2 = ej.piezas.map((z) => ({ clase: "barra", ...z, id: z.id || z.puntos.join("") }));
     if (new Set(piezas2.map((z) => z.id)).size !== piezas2.length) err("hay dos piezas con el mismo nombre");
     for (const z of piezas2) if (z.bajo) {
       z.conocido = z.bajo;
-      bajos.set(z.bajo, vertice(pos(z.puntos[0]), pos(z.puntos.at(-1)), P[z.bajo][1]));
+      bajos.set(z.bajo, vertice(pos(z.puntos[0]), pos(z.puntos.at(-1)), P2[z.bajo][1]));
     }
     piezas2.forEach((z) => z.puntos.forEach(pos));
     const cargada = (z) => ej.cargas.some((c) => c.tipo !== "puntual" && c.pieza === z.id);
@@ -2289,8 +2481,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const a2 = z.puntos[i - 1], b = z.puntos[i], d = resta(pos(b), pos(a2));
       tramos.push({ id: a2 + b, a: a2, b, pieza: z.id, L: norma(d), t: unidad(d) });
     }
-    const bielas = piezas2.filter((z) => z.clase !== "cable" && z.puntos.length === 2 && !cargada(z) && !soldada(z) && !empotrada(z));
-    const rigidas = piezas2.filter((z) => z.clase === "barra" && !bielas.includes(z));
+    const bielas2 = piezas2.filter((z) => z.clase !== "cable" && z.puntos.length === 2 && !cargada(z) && !soldada(z) && !empotrada(z));
+    const rigidas = piezas2.filter((z) => z.clase === "barra" && !bielas2.includes(z));
     const cables = piezas2.filter((z) => z.clase === "cable");
     const cuerpos = [];
     for (const z of rigidas) {
@@ -2300,9 +2492,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       c.forEach((q) => cuerpos.splice(cuerpos.indexOf(q), 1));
       cuerpos.push(nuevo);
     }
-    const libres = new Set(bielas.filter((z) => z.clase === "barra" && !(ej.sueltas || []).includes(z.id)));
+    const libres = new Set(bielas2.filter((z) => z.clase === "barra" && !(ej.sueltas || []).includes(z.id)));
     const hay2 = new Map([...libres].map((z) => [clave(...z.puntos), z]));
-    const barra = (a2, b) => {
+    const barra2 = (a2, b) => {
       const z = hay2.get(clave(a2, b));
       return z && libres.has(z) ? z : null;
     };
@@ -2310,24 +2502,24 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const celosias = [], nudosB = [...new Set([...libres].flatMap((z) => z.puntos))];
     for (const z of [...libres]) {
       if (!libres.has(z)) continue;
-      const [a2, b] = z.puntos, c = nudosB.find((k) => k !== a2 && k !== b && barra(a2, k) && barra(b, k) && !alineados(k, a2, b));
+      const [a2, b] = z.puntos, c = nudosB.find((k) => k !== a2 && k !== b && barra2(a2, k) && barra2(b, k) && !alineados(k, a2, b));
       if (!c) continue;
-      const N = /* @__PURE__ */ new Set([a2, b, c]);
+      const N2 = /* @__PURE__ */ new Set([a2, b, c]);
       for (let sigue = true; sigue; ) {
         sigue = false;
-        for (const k of nudosB) if (!N.has(k)) {
-          const v = [...N].filter((n) => barra(k, n));
+        for (const k of nudosB) if (!N2.has(k)) {
+          const v = [...N2].filter((n) => barra2(k, n));
           if (v.some((p, i) => v.slice(i + 1).some((q) => !alineados(k, p, q)))) {
-            N.add(k);
+            N2.add(k);
             sigue = true;
           }
         }
       }
-      const suyas = [...libres].filter((x2) => x2.puntos.every((k) => N.has(k)));
+      const suyas = [...libres].filter((x2) => x2.puntos.every((k) => N2.has(k)));
       suyas.forEach((x2) => libres.delete(x2));
       celosias.push({ tipo: "celosia", piezas: suyas.map((x2) => x2.id) });
     }
-    const sueltas = bielas.filter((z) => !celosias.some((c) => c.piezas.includes(z.id)));
+    const sueltas = bielas2.filter((z) => !celosias.some((c) => c.piezas.includes(z.id)));
     const partes = [...cuerpos, ...celosias];
     for (const p of partes) {
       p.puntos = [...new Set(p.piezas.flatMap((id) => piezas2.find((z) => z.id === id).puntos))];
@@ -2347,7 +2539,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       pos,
       piezas: piezas2,
       tramos,
-      bielas,
+      bielas: bielas2,
       sueltas,
       cuerpos,
       celosias,
@@ -2360,7 +2552,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       apoyo: (k) => ej.apoyos.find((a2) => a2.punto === k),
       tramo: (id) => tramos.find((t2) => t2.id === id),
       // el cable se dibuja a trazos mientras quede algún punto suyo sin altura conocida
-      formaLibre: cables.some((c) => !c.bajo && c.puntos.some((k) => P[k][1] == null))
+      formaLibre: cables.some((c) => !c.bajo && c.puntos.some((k) => P2[k][1] == null))
     };
   }
 
@@ -2459,7 +2651,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const e = eje2(u);
       return e ? { ...reaccion(k, e), ...extra } : { inc: nueva("R_" + k, { tipo: "reaccion", punto: k, eje: "r", u, ...extra.biela ? { biela: extra.biela } : {}, ...extra.segun ? { segun: extra.segun } : {} }), nombre: "R_" + k, punto: k, p: m.pos(k), u, clase: "reaccion", ...extra };
     };
-    const momento = (k) => ({ inc: nueva("M_" + k, { tipo: "momento", punto: k }), nombre: "M_" + k, punto: k, p: m.pos(k), u: [0, 0], momento: 1, clase: "reaccion" });
+    const momento2 = (k) => ({ inc: nueva("M_" + k, { tipo: "momento", punto: k }), nombre: "M_" + k, punto: k, p: m.pos(k), u: [0, 0], momento: 1, clase: "reaccion" });
     const deAngulo = (g2) => {
       const r = g2 * Math.PI / 180;
       return [limpia(Math.cos(r)), limpia(Math.sin(r))];
@@ -2471,8 +2663,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const reacciones = (k) => {
       const a2 = m.apoyo(k);
       if (!a2) return [];
-      if (a2.tipo === "empotramiento") return [reaccion(k, "x"), reaccion(k, "y"), momento(k)];
-      if (a2.tipo === "guia") return [dirigida(k, deAngulo(a2.dir), { segun: a2.segun }), momento(k)];
+      if (a2.tipo === "empotramiento") return [reaccion(k, "x"), reaccion(k, "y"), momento2(k)];
+      if (a2.tipo === "guia") return [dirigida(k, deAngulo(a2.dir), { segun: a2.segun }), momento2(k)];
       if (a2.tipo === "movil") return [dirigida(k, deAngulo(a2.dir ?? 90))];
       if (a2.comoBiela) {
         const z = m.sueltas.find((q) => q.puntos.includes(k)), s2 = alSuelo(z, k);
@@ -3004,7 +3196,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const s2 = o ? 1 : -1, t2 = tr.t, n = [-t2[1], t2[0]], O = m.pos(o ? tr.a : tr.b), d = [t2[0] * s2, t2[1] * s2];
       const x2 = o ? "x" : "x′", al = Math.atan2(Math.abs(t2[1]), Math.abs(t2[0]));
       const cs = esCero(t2[0]) ? null : esCero(t2[1]) ? "" : ` · cos ${fmtAng(al)}`, sn = esCero(t2[1]) ? null : esCero(t2[0]) ? "" : ` · ${t("sen")} ${fmtAng(al)}`;
-      const N = [], V = [], M = [], dib = [];
+      const N2 = [], V = [], M = [], dib = [];
       const pelado = (q) => /^\([^()]*\)$/.test(q) ? q.slice(1, -1) : q, inclinada = cs && sn;
       const mete = (L2, k, letra, num) => {
         if (k.some(Boolean)) {
@@ -3024,12 +3216,12 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const comp = (c) => oblicua ? ` · ${c ? t("sen") : "cos"} ${fi}` : "", D = { p, e, u, letra, brazo: "", par: "", per: "" };
         if (partida) for (const c of [0, 1]) {
           const a2 = c ? sn : cs, b = c ? cs : sn, w = comp(c);
-          if (a2 != null) mete(N, [limpia(-s2 * F[c] * t2[c])], letra + w + a2, num + w + a2);
+          if (a2 != null) mete(N2, [limpia(-s2 * F[c] * t2[c])], letra + w + a2, num + w + a2);
           if (b != null) mete(V, [limpia(-s2 * F[c] * n[c])], letra + w + b, num + w + b);
         }
         else {
           const cN = !ft ? null : !fn ? "" : e ? sn : cs, cV = !fn ? null : !ft ? "" : e ? cs : sn;
-          if (cN != null) mete(N, [-s2 * v * ft], letra + cN, num + cN);
+          if (cN != null) mete(N2, [-s2 * v * ft], letra + cN, num + cN);
           if (cV != null) mete(V, [-s2 * v * fn], letra + cV, num + cV);
           if (cN != null && cV != null) Object.assign(D, { par: letra + cN, per: letra + cV });
         }
@@ -3053,12 +3245,12 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       for (const f of l.fuerzas) {
         const v = f.inc ? valor(f.inc) : f.valor;
         if (v === 0) continue;
-        const neg = f.inc && v < 0, i0 = [N.length, V.length, M.length], nom = f.inc || f.simb, num = f.inc ? fmtPar(v) : f.num;
+        const neg = f.inc && v < 0, i0 = [N2.length, V.length, M.length], nom = f.inc || f.simb, num = f.inc ? fmtPar(v) : f.num;
         if (f.momento) {
           mete(M, [-s2 * f.momento * v], nom, num);
           dib.push({ p: f.p, momento: true, letra: nom, brazo: "", par: "", per: "" });
         } else fuerza(f.p, f.u.map((c) => c * v), nom, num);
-        if (neg) [N, V, M].forEach((L2, j) => L2.slice(i0[j]).forEach((q) => {
+        if (neg) [N2, V, M].forEach((L2, j) => L2.slice(i0[j]).forEach((q) => {
           q.signo *= -1;
         }));
       }
@@ -3067,7 +3259,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const pr = propia.carga.medida === "proyeccion" && cs, q = propia.carga.q * (pr ? Math.abs(t2[0]) : 1), w = pr ? cs : "", nq = propia.carga.nombre, vq = fmt(propia.carga.q), u = propia.u;
         const ft = limpia(u[0] * t2[0] + u[1] * t2[1]), fn = limpia(u[0] * n[0] + u[1] * n[1]), ver = esCero(u[0]), cN = !ft ? null : !fn ? "" : ver ? sn : cs, cV = !fn ? null : !ft ? "" : ver ? cs : sn;
         if (ft && fn && u[0] && u[1]) throw new Error("carga oblicua sin prever en " + id);
-        if (cN != null) mete(N, [0, -s2 * q * ft], `${nq} · ${x2}${w}${cN}`, `${vq} · ${x2}${w}${cN}`);
+        if (cN != null) mete(N2, [0, -s2 * q * ft], `${nq} · ${x2}${w}${cN}`, `${vq} · ${x2}${w}${cN}`);
         if (cV != null) {
           mete(V, [0, -s2 * q * fn], `${nq} · ${x2}${w}${cV}`, `${vq} · ${x2}${w}${cV}`);
           mete(M, [0, 0, q * fn / 2], `${nq} · ${x2}${w} · ${x2}${cV} / 2`, `${vq} · ${x2}${w} · ${x2}${cV} / 2`);
@@ -3076,16 +3268,16 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         dib.push({ propia: true, e: ver ? 1 : 0, eje: recto ? "t" : null, u, letra: `${nq} · ${x2}${w}`, brazo: cV != null ? `${x2}${cV} / 2` : "", par: ft && fn ? `${nq} · ${x2}${w}${cN}` : "", per: ft && fn ? `${nq} · ${x2}${w}${cV}` : "" });
       }
       const junta = (L2) => [0, 1, 2].map((i) => limpia(L2.reduce((q, k) => q + (k.k[i] || 0), 0)));
-      const texto = (L2, c) => une2(L2.map((q) => [q.signo, q[c]]));
+      const texto2 = (L2, c) => une2(L2.map((q) => [q.signo, q[c]]));
       const poli = (k) => {
         const v = ["", ` · ${x2}`, ` · ${x2}²`].map((u, i) => [Math.sign(k[i]), k[i] ? i && fmt(Math.abs(k[i])) === "1" ? u.slice(3) : fmt(Math.abs(k[i])) + u : null]).filter((q) => q[1]);
         return une2(v);
       };
       const ev = (k, v) => limpia(k[0] + k[1] * v + k[2] * v * v, 1e3);
       const E = {};
-      for (const [q, L2] of [["N", N], ["V", V], ["Mf", M]]) {
+      for (const [q, L2] of [["N", N2], ["V", V], ["Mf", M]]) {
         const k = junta(L2);
-        E[q] = { letras: texto(L2, "letra"), numeros: texto(L2, "num"), simple: poli(k), k, en: (v) => ev(k, v) };
+        E[q] = { letras: texto2(L2, "letra"), numeros: texto2(L2, "num"), simple: poli(k), k, en: (v) => ev(k, v) };
       }
       const xs = [0, tr.L];
       let ext = null;
@@ -3360,9 +3552,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const rueda2 = (cy) => `<circle class="apf" cx="${r1(x2 - 6)}" cy="${r1(cy)}" r="4.4"/><circle class="apf" cx="${r1(x2 + 6)}" cy="${r1(cy)}" r="4.4"/>`, tri = `<path class="apf" d="M${r1(x2)} ${r1(y)}L${r1(x2 - 12)} ${r1(y + 21)}H${r1(x2 + 12)}Z"/>`;
     const cuerpo = { movil: tri + rueda2(y + 26), fijo: tri, empotramiento: "", guia: `<path class="apm" d="M${r1(x2 - 13)} ${r1(y + 4)}h26"/>${rueda2(y + 11)}` }[a2.tipo];
     g2.pon("barras", `<g class="ap"${rot}>${cuerpo}<path class="${a2.tipo === "empotramiento" ? "apm" : "aps"}" d="M${r1(x2 - 18)} ${r1(y + base)}h36"/><path class="aph" d="${hat}"/></g>`);
-    const t2 = -gi * Math.PI / 180, gira = (u, v) => [x2 + u * Math.cos(t2) - v * Math.sin(t2), y + u * Math.sin(t2) + v * Math.cos(t2)], rect = gi % 90 === 0;
+    const t2 = -gi * Math.PI / 180, gira2 = (u, v) => [x2 + u * Math.cos(t2) - v * Math.sin(t2), y + u * Math.sin(t2) + v * Math.cos(t2)], rect = gi % 90 === 0;
     for (const [a0, b0, u] of rect ? [[2, base + 8, 19]] : [[2, base / 2, 9], [base / 2, base + 8, 14]]) {
-      const c = [[-u, a0], [u, a0], [-u, b0], [u, b0]].map((p) => gira(...p));
+      const c = [[-u, a0], [u, a0], [-u, b0], [u, b0]].map((p) => gira2(...p));
       g2.caja(Math.min(...c.map((p) => p[0])), Math.min(...c.map((p) => p[1])), Math.max(...c.map((p) => p[0])), Math.max(...c.map((p) => p[1])));
     }
   }
@@ -3400,7 +3592,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     g2.lineas.push([[q[0] - 6, q[1]], [q[0] + 6, q[1]], 4], [[q[0], q[1] - 6], [q[0], q[1] + 6], 4]);
   };
   var ordinario = (g2, q, cls = "nd") => g2.pon("nudos", `<circle class="${cls}" cx="${r1(q[0])}" cy="${r1(q[1])}" r="2.6"/>`);
-  function repartida(g2, m, c, T, { solo = null, rot = true, tramoMax = null, alza = 26, pos = m.pos, debajo = false, entero = false } = {}) {
+  function repartida(g2, m, c, T, { solo = null, rot = true, tramoMax = null, alza = 26, pos = m.pos, debajo = false, entero: entero2 = false } = {}) {
     const H = 26, S = 5, d = c.dir ? unidad(c.dir) : [0, -1], u = [-d[0], d[1]], en2 = (p, v) => [p[0] + u[0] * v, p[1] + u[1] * v];
     let Z = trozos(m, c);
     const Z0 = Z;
@@ -3420,25 +3612,25 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     for (const [a2, b] of enLinea2) alLado(g2, a2, b, d, solo ? pts : Z0.flatMap((z) => [T(pos(z.a, c.pieza)), T(pos(z.b, c.pieza))]));
     if (!bases.length) {
       const [a2, b] = enLinea2[0];
-      if (rot) g2.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m`, [0.5, 0.25, 0.75].map((f) => [a2[0] + (b[0] - a2[0]) * f, a2[1] + (b[1] - a2[1]) * f]), { cls: "tq", dir: [1, 0], sep: 18, prio: 3, corto: entero ? null : c.nombre });
+      if (rot) g2.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m`, [0.5, 0.25, 0.75].map((f) => [a2[0] + (b[0] - a2[0]) * f, a2[1] + (b[1] - a2[1]) * f]), { cls: "tq", dir: [1, 0], sep: 18, prio: 3, corto: entero2 ? null : c.nombre });
       return;
     }
-    const P = (p) => `${r1(p[0])} ${r1(p[1])}`, sesgo = Math.abs(u[0]) > 1e-9;
+    const P2 = (p) => `${r1(p[0])} ${r1(p[1])}`, sesgo = Math.abs(u[0]) > 1e-9;
     for (const [a2, b] of bases) {
       const A = en2(a2, H), B = en2(b, H), ancho = Math.abs((b[0] - a2[0]) * u[1] - (b[1] - a2[1]) * u[0]);
-      g2.pon("fuerzas", `<path class="qf" d="M${P(a2)}L${P(b)}L${P(B)}L${P(A)}Z"/><path class="qs" d="M${P(A)}L${P(B)}"/>`);
+      g2.pon("fuerzas", `<path class="qf" d="M${P2(a2)}L${P2(b)}L${P2(B)}L${P2(A)}Z"/><path class="qs" d="M${P2(A)}L${P2(B)}"/>`);
       if (c.medida === "proyeccion") g2.pon("fuerzas", `<path class="qs" d="M${r1(a2[0])} ${r1(a2[1])}H${r1(b[0])}"/>`);
       const n = Math.max(1, Math.round(ancho / 24)), t2 = [-u[1], u[0]];
       for (let i = 0; i <= n; i++) {
         const p = [a2[0] + (b[0] - a2[0]) * i / n, a2[1] + (b[1] - a2[1]) * i / n], q = en2(p, 6), f = en2(p, H), k = en2(p, 5);
-        g2.pon("fuerzas", `<g class="qa"><line x1="${r1(f[0])}" y1="${r1(f[1])}" x2="${r1(k[0])}" y2="${r1(k[1])}"/><path d="M${P(p)}L${P([q[0] + t2[0] * 2.6, q[1] + t2[1] * 2.6])}L${P([q[0] - t2[0] * 2.6, q[1] - t2[1] * 2.6])}Z"/></g>`);
+        g2.pon("fuerzas", `<g class="qa"><line x1="${r1(f[0])}" y1="${r1(f[1])}" x2="${r1(k[0])}" y2="${r1(k[1])}"/><path d="M${P2(p)}L${P2([q[0] + t2[0] * 2.6, q[1] + t2[1] * 2.6])}L${P2([q[0] - t2[0] * 2.6, q[1] - t2[1] * 2.6])}Z"/></g>`);
       }
       for (const f of [0, 0.35, 0.7, 1]) g2.lineas.push([en2(a2, H * f), en2(b, H * f), 1.2]);
       g2.toca(A, B, a2, b);
     }
     if (rot) {
       const l = bases.slice().sort((p, q) => Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) - Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]))[0], f = (k, h2 = H) => en2([l[0][0] * (1 - k) + l[1][0] * k, l[0][1] * (1 - k) + l[1][1] * k], h2);
-      g2.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m${c.medida === "proyeccion" ? ` (${t("en proyección")})` : ""}`, debajo ? [f(0.25, 0), f(0.75, 0), f(0.5, 0)] : [f(0.5), f(0.2), f(0.8), f(0, H / 2), f(1, H / 2)], { cls: "tq", dir: debajo ? [0, 1] : sesgo ? u : [0, -1], prio: 3, sep: 4, corto: entero ? null : c.nombre });
+      g2.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m${c.medida === "proyeccion" ? ` (${t("en proyección")})` : ""}`, debajo ? [f(0.25, 0), f(0.75, 0), f(0.5, 0)] : [f(0.5), f(0.2), f(0.8), f(0, H / 2), f(1, H / 2)], { cls: "tq", dir: debajo ? [0, 1] : sesgo ? u : [0, -1], prio: 3, sep: 4, corto: entero2 ? null : c.nombre });
     }
   }
   var ladoLibre = (x2, pts) => x2 > pts.reduce((s2, p) => s2 + p[0], 0) / pts.length + 1 ? 1 : -1;
@@ -3455,10 +3647,10 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   function cota(g2, a2, b, eje2, nivel, txt, cls = "ct") {
     const h2 = eje2 === "h", A = h2 ? [a2[0], nivel] : [nivel, a2[1]], B = h2 ? [b[0], nivel] : [nivel, b[1]];
     g2.linea("cotas", A, B, cls, 2);
-    for (const [p, P] of [[a2, A], [b, B]]) {
-      const d = h2 ? Math.sign(P[1] - p[1]) : Math.sign(P[0] - p[0]);
-      if (d) g2.linea("cotas", p, h2 ? [P[0], P[1] + 4 * d] : [P[0] + 4 * d, P[1]], "ref", 0);
-      g2.pon("cotas", `<circle class="ctp" cx="${r1(P[0])}" cy="${r1(P[1])}" r="2.3"/>`);
+    for (const [p, P2] of [[a2, A], [b, B]]) {
+      const d = h2 ? Math.sign(P2[1] - p[1]) : Math.sign(P2[0] - p[0]);
+      if (d) g2.linea("cotas", p, h2 ? [P2[0], P2[1] + 4 * d] : [P2[0] + 4 * d, P2[1]], "ref", 0);
+      g2.pon("cotas", `<circle class="ctp" cx="${r1(P2[0])}" cy="${r1(P2[1])}" r="2.3"/>`);
     }
     g2.rotulo(txt, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], { cls: "tc", dir: h2 ? [0, -1] : [1, 0], sep: 3, prio: 1, tam: 12.5 });
   }
@@ -3490,7 +3682,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 
   // js/dibujo/resultados.js
   var clase = (v) => v === 0 ? "nul" : v > 0 ? "tra" : "com";
-  function axiles(m, sol, valores, cable = null) {
+  function axiles(m, sol, valores, cable2 = null) {
     const r = [];
     for (const [i, v] of valores) {
       const d = sol.inc.get(i);
@@ -3502,7 +3694,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         r.push({ pieza: z.id, a: z.puntos[0], b: z.puntos[1], v: v === 0 ? 0 : -v * s2, rot: false });
       }
     }
-    for (const f of cable || []) r.push({ a: f.a, b: f.b, v: f.T, rot: true });
+    for (const f of cable2 || []) r.push({ a: f.a, b: f.b, v: f.T, rot: true });
     return r;
   }
   function pintaAxiles(g2, l, T, pos) {
@@ -3598,7 +3790,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         g2.rotulo(t("polea"), c, { cls: "tc", dir: [1, 0], sep: R + 4, prio: 3, tam: 12.5 });
       } else {
         if (p.sigue) {
-          const a2 = p.angulo * Math.PI / 180, P = pos(p.punto), e = T([P[0] + p.baja / Math.tan(a2), P[1] - p.baja]), d = [Math.cos(a2), Math.sin(a2)];
+          const a2 = p.angulo * Math.PI / 180, P2 = pos(p.punto), e = T([P2[0] + p.baja / Math.tan(a2), P2[1] - p.baja]), d = [Math.cos(a2), Math.sin(a2)];
           g2.linea("barras", q, e, "cb", 3);
           apoyo(g2, { tipo: "fijo", punto: p.sigue }, e);
           eje(g2, e);
@@ -3630,14 +3822,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         if (k === "izquierda") return [-1, 0];
         const w = T(pos(k)), d = [w[0] - q[0], w[1] - q[1]], L2 = Math.hypot(...d);
         return [d[0] / L2, d[1] / L2];
-      }, U = u(de2), V = u(a2), ang2 = Math.acos(U[0] * V[0] + U[1] * V[1]);
+      }, U2 = u(de2), V = u(a2), ang2 = Math.acos(U2[0] * V[0] + U2[1] * V[1]);
       if (["abajo", "izquierda"].includes(a2)) g2.linea("cotas", q, [q[0] + V[0] * 46, q[1] + V[1] * 46], "ref", 1);
       if (Math.abs(ang2 - Math.PI / 2) < 1e-6) {
-        const e = (i, j) => `${r1(q[0] + (U[0] * i + V[0] * j) * 13)} ${r1(q[1] + (U[1] * i + V[1] * j) * 13)}`;
+        const e = (i, j) => `${r1(q[0] + (U2[0] * i + V[0] * j) * 13)} ${r1(q[1] + (U2[1] * i + V[1] * j) * 13)}`;
         g2.pon("cotas", `<path class="ang" d="M${e(1, 0)}L${e(1, 1)}L${e(0, 1)}"/>`);
         continue;
       }
-      arco(g2, q, U, V, 28 + C.angulos.filter((z) => z.en === en2).findIndex((z) => z.de === de2 && z.a === a2) % 2 * 12, `${fmt(ang2 * 180 / Math.PI)}°`);
+      arco(g2, q, U2, V, 28 + C.angulos.filter((z) => z.en === en2).findIndex((z) => z.de === de2 && z.a === a2) % 2 * 12, `${fmt(ang2 * 180 / Math.PI)}°`);
     }
     for (const [a2, b] of C.nivel || []) g2.linea("cotas", T(pos(a2)), T(pos(b)), "accion", 0.5);
   }
@@ -3734,7 +3926,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     f.croquis = m.formaLibre && !forma;
     return f;
   };
-  function estructura(m, { ancho = 700, forma = null, mini = false, res = null, marco = null } = {}) {
+  function estructura(m, { ancho = 700, forma = null, mini = false, res = null, marco: marco2 = null } = {}) {
     const pos0 = posiciones(m, forma), ks = Object.keys(m.ej.puntos);
     const pinta = (k) => {
       const g2 = new Lienzo(), T = mapa(k), pos = Object.assign(posiciones(m, forma, mini ? 0 : k), { mini });
@@ -3767,24 +3959,24 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       cotasPropias(g2, m, m.ej.cotas || {}, T, pos);
       nudos(g2, m, ks, T, pos);
       g2.coloca();
-      if (marco) g2.toca(marco.antes.slice(0, 2), marco.antes.slice(2));
+      if (marco2) g2.toca(marco2.antes.slice(0, 2), marco2.antes.slice(2));
       const antes = [...g2.ext];
-      const C = m.ej.cotas || {}, [x0, y0, x1, y1] = g2.ext, P = T;
+      const C = m.ej.cotas || {}, [x0, y0, x1, y1] = g2.ext, P2 = T;
       const Y2 = (v) => {
         const p = ks.find((q) => Math.abs(m.pos(q)[1] - v) < 1e-6 && Math.abs(pos(q)[1] - m.pos(q)[1]) > 1e-6);
         return p && !ks.some((q) => q !== p && !forma && Math.abs(m.pos(q)[1] - v) < 1e-6 && Math.abs(pos(q)[1] - m.pos(q)[1]) < 1e-6) ? pos(p)[1] : v;
       };
-      const cad = (vs, eje2, niv, desde) => vs.slice(1).forEach((v, i) => cota(g2, eje2 === "h" ? [P([vs[i], 0])[0], desde] : [desde, P([0, Y2(vs[i])])[1]], eje2 === "h" ? [P([v, 0])[0], desde] : [desde, P([0, Y2(v)])[1]], eje2, niv, fmtL(v - vs[i])));
+      const cad = (vs, eje2, niv, desde2) => vs.slice(1).forEach((v, i) => cota(g2, eje2 === "h" ? [P2([vs[i], 0])[0], desde2] : [desde2, P2([0, Y2(vs[i])])[1]], eje2 === "h" ? [P2([v, 0])[0], desde2] : [desde2, P2([0, Y2(v)])[1]], eje2, niv, fmtL(v - vs[i])));
       if (C.abajo) cad(C.abajo, "h", y1 + 26, y1 + 10);
       if (C.arriba) cad(C.arriba, "h", y0 - 16, y0 - 2);
       if (C.derecha) cad(C.derecha, "v", x1 + 26, x1 + 12);
       if (C.izquierda) cad(C.izquierda, "v", x0 - 22, x0 - 6);
       for (const c of C.sueltas || []) cotaSuelta(g2, c, T, pos);
       g2.coloca();
-      if (marco) g2.toca(marco.ext.slice(0, 2), marco.ext.slice(2));
+      if (marco2) g2.toca(marco2.ext.slice(0, 2), marco2.ext.slice(2));
       return Object.assign(g2.svg(`${m.ej.titulo}. ${m.ej.enunciado}`), { k, antes, ext: [...g2.ext] });
     };
-    return marco ? pinta(marco.k) : ajustar(ancho, caja(ks.map((q) => pos0(q))), pinta, { altoMax: mini ? 60 : 420, margen: mini ? 40 : 150, minimo: mini ? 2 : 20 });
+    return marco2 ? pinta(marco2.k) : ajustar(ancho, caja(ks.map((q) => pos0(q))), pinta, { altoMax: mini ? 60 : 420, margen: mini ? 40 : 150, minimo: mini ? 2 : 20 });
   }
   function solidoLibre(m, S, { ec = null, valor = () => null, ancho = 620, forma = null, real = false, brazos = true, cotaX = "", alt = "" } = {}) {
     const pos0 = posiciones(m, forma), O = ec?.tipo === "M" ? ec.centro : null;
@@ -3882,7 +4074,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
           };
           const cf = c(fuera), ch = c(hacia) - (f.clase === "carga" ? 60 : f.clase === "reaccion" ? /^(H_c|V_)/.test(f.inc) ? 0 : nudo ? 6 : k < 24 ? 60 : 22 : 0);
           [a2, b] = cf < ch ? fuera : hacia;
-          const barra = (k2) => !nudo && S.piezas.some((i) => {
+          const barra2 = (k2) => !nudo && S.piezas.some((i) => {
             const z = m.pieza(i).puntos, j = z.indexOf(f.punto);
             return j >= 0 && [z[j - 1], z[j + 1]].some((o2) => {
               if (!o2 || !S.puntos.includes(o2)) return false;
@@ -3891,11 +4083,11 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
             });
           });
           const fuerza = (k2) => F.some((h2) => h2 !== o && h2.a && h2.f.punto === f.punto && !h2.f.momento && [h2.a, h2.b].some((p) => ((p[0] - q[0]) * u[0] + (p[1] - q[1]) * u[1]) * k2 > 20 && Math.abs((p[0] - q[0]) * u[1] - (p[1] - q[1]) * u[0]) < 2));
-          if (barra(1) && barra(-1)) {
+          if (barra2(1) && barra2(-1)) {
             const n = [-u[1] * 13, u[0] * 13];
             [a2, b] = [fuera, hacia].flatMap((s2) => [1, -1].map((k2) => s2.map((p) => [p[0] + n[0] * k2, p[1] + n[1] * k2]))).map((s2) => [c(s2), s2]).sort((p, q2) => p[0] - q2[0])[0][1];
-          } else if ((barra(1) || fuerza(1)) && (barra(-1) || fuerza(-1))) {
-            const D = L2 + 14, mas = [[fuera, 1], [hacia, -1]].filter(([, k2]) => !barra(k2)).map(([s2, k2]) => s2.map((p) => [p[0] + u[0] * D * k2, p[1] + u[1] * D * k2])).map((s2) => [c(s2), s2]).sort((p, q2) => p[0] - q2[0])[0];
+          } else if ((barra2(1) || fuerza(1)) && (barra2(-1) || fuerza(-1))) {
+            const D = L2 + 14, mas = [[fuera, 1], [hacia, -1]].filter(([, k2]) => !barra2(k2)).map(([s2, k2]) => s2.map((p) => [p[0] + u[0] * D * k2, p[1] + u[1] * D * k2])).map((s2) => [c(s2), s2]).sort((p, q2) => p[0] - q2[0])[0];
             [a2, b] = mas[1];
           } else if (fuerza(1) || fuerza(-1)) [a2, b] = fuerza(1) ? hacia : fuera;
         }
@@ -4522,8 +4714,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     };
   }
   function tension(m, id, valor) {
-    const d = datos(m, id, valor), mm = m.ej.diametro * 1e3, A = Math.PI * mm * mm / 4, s2 = d.T * 1e3 / A, N = Math.round(d.T * 1e3);
-    return { ...d, area: A, s: s2, lineas: { a: `A = π · ${fmt(mm)}² / 4 = ${fmt(A)} mm²`, s: `σ = ${N} / ${fmt(A)} = ${fmt(s2)} MPa`, igual: `${tira(d).u} = ${tira(d).t} = ${fmt(d.T)}`, n: N } };
+    const d = datos(m, id, valor), mm = m.ej.diametro * 1e3, A = Math.PI * mm * mm / 4, s2 = d.T * 1e3 / A, N2 = Math.round(d.T * 1e3);
+    return { ...d, area: A, s: s2, lineas: { a: `A = π · ${fmt(mm)}² / 4 = ${fmt(A)} mm²`, s: `σ = ${N2} / ${fmt(A)} = ${fmt(s2)} MPa`, igual: `${tira(d).u} = ${tira(d).t} = ${fmt(d.T)}`, n: N2 } };
   }
   function descenso(m, id, valor, T) {
     const d = datos(m, id, valor), { z, C, D } = d, A = z.puntos[0], pD = m.pos(D), pC = m.pos(C), al = Math.atan2(pD[1] - pC[1], pD[0] - pC[0]), H = T * Math.cos(al), V = T * Math.sin(al), a2 = fmtAng(al);
@@ -4551,7 +4743,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const z = Math.hypot(...w2) || 1;
       g2.rotulo(txt, z < 12 ? [suma2(f, [w2[0] / z, w2[1] / z], 14), suma2(f, [w2[0] / z, w2[1] / z], 26)] : [f, media(a2, f, 0.7)], { cls: "ty", dir: [w2[0] - otra[0], w2[1] - otra[1]], sep: 5, prio: 3.5, tam: 12.5, tira: 9 });
     }
-    const w = ejes ? p : n, L2 = Math.hypot(...v), R2 = ejes ? 24 : 19, A = [v[0] / L2, v[1] / L2], N = Math.hypot(...w), B = [w[0] / N, w[1] / N], sg = A[0] * B[1] - A[1] * B[0] > 0 ? 1 : 0;
+    const w = ejes ? p : n, L2 = Math.hypot(...v), R2 = ejes ? 24 : 19, A = [v[0] / L2, v[1] / L2], N2 = Math.hypot(...w), B = [w[0] / N2, w[1] / N2], sg = A[0] * B[1] - A[1] * B[0] > 0 ? 1 : 0;
     g2.pon("cotas", `<path class="ang" d="M${suma2(a2, A, R2).map(r1).join(" ")}A${R2} ${R2} 0 0 ${sg} ${suma2(a2, B, R2).map(r1).join(" ")}"/>`);
   }
   function esquemaLey(m, l, { valor, ancho = 520 } = {}) {
@@ -4564,7 +4756,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         g2.linea("barras", T(m.pos(t3.a)), T(m.pos(t3.b)), "ba", 3);
       }
       g2.linea("barras", a2, c, biela ? "bi" : "ba", 3);
-      const t2 = [tr.t[0] * s2, -tr.t[1] * s2], n = [-tr.t[1] * s2, -tr.t[0] * s2], P = (d, e) => [c[0] + t2[0] * d + n[0] * e, c[1] + t2[1] * d + n[1] * e];
+      const t2 = [tr.t[0] * s2, -tr.t[1] * s2], n = [-tr.t[1] * s2, -tr.t[0] * s2], P2 = (d, e) => [c[0] + t2[0] * d + n[0] * e, c[1] + t2[1] * d + n[1] * e];
       const pr = l.propia?.carga.medida === "proyeccion", alza = 62, puntos = [...ks.map((q) => T(pos(q))), c];
       for (const q of m.ej.cargas) if (q.tipo === "repartida") {
         repartida(g2, m, q, T, { solo: [...l.lado.tramos], rot: !l.propia, alza });
@@ -4574,20 +4766,20 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         } });
       }
       g2.linea("fondo", suma2(c, n, -20), suma2(c, n, 20), "corte", 1);
-      g2.flecha("fuerzas", P(6, 0), P(46, 0), "eN");
-      g2.rotulo("N", P(46, 0), { cls: "teN", dir: t2, sep: 4, prio: 2 });
-      if (s2 > 0) g2.flecha("fuerzas", P(9, -44), P(9, -5), "eV");
-      else g2.flecha("fuerzas", P(9, 5), P(9, 44), "eV");
-      g2.rotulo("V", P(9, -44 * s2), { cls: "teV", dir: [-n[0] * s2, -n[1] * s2], sep: 4, prio: 2 });
+      g2.flecha("fuerzas", P2(6, 0), P2(46, 0), "eN");
+      g2.rotulo("N", P2(46, 0), { cls: "teN", dir: t2, sep: 4, prio: 2 });
+      if (s2 > 0) g2.flecha("fuerzas", P2(9, -44), P2(9, -5), "eV");
+      else g2.flecha("fuerzas", P2(9, 5), P2(9, 44), "eV");
+      g2.rotulo("V", P2(9, -44 * s2), { cls: "teV", dir: [-n[0] * s2, -n[1] * s2], sep: 4, prio: 2 });
       {
         const u = [n[0] * s2, n[1] * s2];
         monigoteSeccion(g2, c, u, l.propia && !pr ? 34 * Math.max(0.3, -u[1]) + 3 : 3);
       }
-      const p0 = P(17, -27), p1 = P(17, 27), R2 = 32, [i, j] = l.origen ? [p0, p1] : [p1, p0];
+      const p0 = P2(17, -27), p1 = P2(17, 27), R2 = 32, [i, j] = l.origen ? [p0, p1] : [p1, p0];
       g2.pon("fuerzas", `<g class="eM"><path class="arco" d="M${r1(i[0])} ${r1(i[1])}A${R2} ${R2} 0 0 ${l.origen ? 0 : 1} ${r1(j[0])} ${r1(j[1])}"/></g>`);
-      g2.flecha("fuerzas", j, l.origen ? P(10, 32) : P(10, -32), "eMp", 8);
-      g2.rotulo("Mf", P(30, l.origen ? 20 : -20), { cls: "teM", dir: t2, sep: 5, prio: 2 });
-      g2.lineas.push([p0, P(32, 0), 3], [P(32, 0), p1, 3]);
+      g2.flecha("fuerzas", j, l.origen ? P2(10, 32) : P2(10, -32), "eMp", 8);
+      g2.rotulo("Mf", P2(30, l.origen ? 20 : -20), { cls: "teM", dir: t2, sep: 5, prio: 2 });
+      g2.lineas.push([p0, P2(32, 0), 3], [P2(32, 0), p1, 3]);
       const proy = (o, v, d) => d.ejes ? proyecta(g2, o, v, [1, 0], d.par, d.per, true) : proyecta(g2, o, v, t2, corto(d.par), corto(d.per));
       const brazos = [], F = [...l.lado.fuerzas].filter((f) => !(f.inc && valor(f.inc) === 0)), arriba = Math.min(...puntos.map((q) => q[1]));
       l.dib.forEach((d, h2) => {
@@ -4675,7 +4867,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 
   // js/dibujo/diagramas.js
   function diagrama(m, leyes, mag, { ancho = 620 } = {}) {
-    const ks = [...new Set(leyes.flatMap((l) => [l.tramo.a, l.tramo.b]))], P = ks.map(m.pos), xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+    const ks = [...new Set(leyes.flatMap((l) => [l.tramo.a, l.tramo.b]))], P2 = ks.map(m.pos), xs = P2.map((p) => p[0]), ys = P2.map((p) => p[1]);
     const mundo = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)], cls = { N: "dN", V: "dV", Mf: "dM" }[mag], uni = mag === "Mf" ? "kN·m" : "kN";
     const mx = Math.max(...leyes.flatMap((l) => Array.from({ length: 21 }, (_, i) => Math.abs(l.enS(l.tramo.L * i / 20)[mag]))));
     return ajustar(ancho, mundo, (k) => {
@@ -4910,6 +5102,390 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     pinta();
   }
 
+  // js/dibujo/teoria.js
+  var P = (p) => `${r1(p[0])} ${r1(p[1])}`;
+  var dibuja2 = (g2, d, cls, capa = "barras") => g2.pon(capa, `<path class="${cls}" d="${d}"/>`);
+  var barra = (g2, ps, cls = "ba") => dibuja2(g2, `M${ps.map(P).join("L")}`, cls);
+  var texto = (g2, x2, y, s2, cls = "tn", en2 = "middle") => g2.pon("textos", `<text x="${r1(x2)}" y="${r1(y)}" text-anchor="${en2}" class="${cls}">${tspan(s2)}</text>`);
+  var flecha = (g2, a2, b, cls) => g2.flecha("fuerzas", a2, b, cls, 10);
+  var polar = (c, R2, a2) => [c[0] + R2 * Math.cos(a2 * Math.PI / 180), c[1] - R2 * Math.sin(a2 * Math.PI / 180)];
+  var arco2 = (c, R2, a2, b) => `M${P(polar(c, R2, a2))}A${R2} ${R2} 0 0 ${b > a2 ? 0 : 1} ${P(polar(c, R2, b))}`;
+  var atenua = (g2, f) => {
+    const n = Object.fromEntries(Object.entries(g2.capas).map(([k, l]) => [k, l.length]));
+    f();
+    for (const [k, l] of Object.entries(g2.capas)) if (l.length > n[k]) l.push(`<g class="apagada">${l.splice(n[k]).join("")}</g>`);
+  };
+  var marco = (alto, aria, f) => {
+    const g2 = new Lienzo();
+    f(g2);
+    return `<svg class="esq th-fig" viewBox="0 0 400 ${alto}" role="img" aria-label="${esc(aria).replace(/"/g, "&quot;")}">${Object.entries(g2.capas).map(([k, l]) => l.length ? `<g class="c-${k}">${l.join("")}</g>` : "").join("")}</svg>`;
+  };
+  function celosia(g2, x2, d, yi, ys) {
+    const i = (k) => [x2 + k * d, yi], s2 = (k) => [x2 + k * d, ys];
+    for (const b2 of [[i(0), i(1)], [i(1), i(2)], [i(2), i(3)], [i(3), i(4)], [s2(1), s2(2)], [s2(2), s2(3)], [i(0), s2(1)], [i(4), s2(3)], [i(1), s2(1)], [i(2), s2(2)], [i(3), s2(3)], [s2(1), i(2)], [s2(3), i(2)]]) barra(g2, b2, "bi");
+    for (const p of [i(0), i(1), i(2), i(3), i(4), s2(1), s2(2), s2(3)]) articulacion(g2, p);
+    const [a2, b] = [s2(1), s2(3)];
+    flecha(g2, [a2[0], ys - 46], [a2[0], ys - 7], "fp");
+    texto(g2, a2[0] - 9, ys - 32, "P_1", "tp", "end");
+    flecha(g2, [b[0] + 24, ys - 42], [b[0] + 3.5, ys - 6], "fp");
+    texto(g2, b[0] + 31, ys - 30, "P_2", "tp", "start");
+  }
+  var INC = Math.atan2(52, 116);
+  var U = [Math.cos(INC), -Math.sin(INC)];
+  var N = [-Math.sin(INC), -Math.cos(INC)];
+  var desde = (p, a2, b) => [p[0] + U[0] * a2 + N[0] * b, p[1] + U[1] * a2 + N[1] * b];
+  function porticos(g2) {
+    const y = 147;
+    barra(g2, [[22, 228], [22, y], [110, y], [110, 218]]);
+    barra(g2, [[110, y], [110, 134]]);
+    barra(g2, [[262, 218], [262, 161], [378, 109], [378, 228]]);
+    for (const [x2, yb, tipo] of [[22, 228, "fijo"], [110, 218, "movil"], [262, 218, "movil"], [378, 228, "fijo"]]) {
+      apoyo(g2, { tipo }, [x2, yb]);
+      articulacion(g2, [x2, yb]);
+    }
+  }
+  var enlaceB = (g2) => {
+    const B = [290, 130];
+    dibuja2(g2, `M${P(desde(B, -18, -13.6))}L${P(desde(B, 18, -13.6))}`, "aps");
+    carrito(g2, B, N);
+  };
+  var lineas = (g2, x2, y, s2) => {
+    const i = s2.indexOf(" ");
+    texto(g2, x2, y, s2.slice(0, i));
+    texto(g2, x2, y + 18, s2.slice(i + 1));
+  };
+  var conjunto = () => marco(262, t("Una celosía se apoya en dos pórticos. A la izquierda se une al pórtico con una articulación A y a la derecha con un carrito B sobre su barra inclinada. Cada pórtico tiene un apoyo fijo y otro móvil."), (g2) => {
+    porticos(g2);
+    celosia(g2, 110, 45, 130, 80);
+    enlaceB(g2);
+    texto(g2, 200, 62, t("Celosía"));
+    lineas(g2, 66, 178, t("Pórtico izquierdo"));
+    lineas(g2, 320, 182, t("Pórtico derecho"));
+    texto(g2, 97, 108, t("Articulación"), "tl", "end");
+    texto(g2, 97, 129, "A", "tn", "end");
+    texto(g2, 300, 99, t("Carrito"), "tl", "start");
+    texto(g2, 300, 119, "B", "tn", "start");
+  });
+  var contorno = () => marco(446, t("Arriba, un contorno discontinuo rodea la celosía y corta sus dos uniones. Abajo, la celosía aislada conserva sus barras y sus cargas, y recibe dos componentes de fuerza en la articulación A y una fuerza perpendicular a la barra inclinada en el carrito B."), (g2) => {
+    atenua(g2, () => porticos(g2));
+    celosia(g2, 110, 45, 130, 80);
+    enlaceB(g2);
+    dibuja2(g2, "M104 66H294Q310 66 310 82V124Q310 131 304 134L300 136Q297 137.5 292 137.5H104Q88 137.5 88 122V82Q88 66 104 66Z", "corte");
+    texto(g2, 79, 104, t("Contorno"), "tl", "end");
+    texto(g2, 79, 130, "A", "tn", "end");
+    texto(g2, 317, 112, "B", "tn", "start");
+    celosia(g2, 80, 60, 380, 316);
+    flecha(g2, [30, 380], [72, 380], "fu");
+    texto(g2, 46, 370, "H_A", "tu");
+    flecha(g2, [80, 432], [80, 388], "fu");
+    texto(g2, 90, 425, "V_A", "tu", "start");
+    const B = [320, 380], q = (a2, b) => P(desde(B, a2, b));
+    flecha(g2, desde(B, 0, -56), desde(B, 0, -8), "fu");
+    texto(g2, 350, 432, "R_B", "tu", "start");
+    dibuja2(g2, `M${q(-26, -30)}L${q(26, -30)}`, "ref", "cotas");
+    dibuja2(g2, `M${q(7, -30)}L${q(7, -23)}L${q(0, -23)}`, "ang", "cotas");
+    texto(g2, 80, 364, "A");
+    texto(g2, 330, 368, "B", "tn", "start");
+    texto(g2, 200, 420, t("Celosía aislada"));
+  });
+  var punta = (b, a2) => {
+    const l = Math.hypot(b[0] - a2[0], b[1] - a2[1]), u = [(b[0] - a2[0]) / l, (b[1] - a2[1]) / l], q = (s2) => [b[0] - u[0] * 7 - u[1] * 5 * s2, b[1] - u[1] * 7 + u[0] * 5 * s2];
+    return `M${P(q(1))}L${P(b)}L${P(q(-1))}`;
+  };
+  var desliza = (g2, a2, b) => dibuja2(g2, `M${P(a2)}L${P(b)}${punta(b, a2)}${punta(a2, b)}`, "mv", "cotas");
+  var gira = (g2, c, R2, a2, b) => dibuja2(g2, `${arco2(c, R2, a2, b)}${punta(polar(c, R2, b), polar(c, R2, b - 12))}${punta(polar(c, R2, a2), polar(c, R2, a2 + 12))}`, "mv", "cotas");
+  function momento(g2, c, R2, a2, b) {
+    const s2 = Math.sign(b - a2), k = polar(c, R2, b - s2 * 24), f = polar(c, R2, b), l = Math.hypot(f[0] - k[0], f[1] - k[1]), u = [(f[0] - k[0]) / l, (f[1] - k[1]) / l], m = [f[0] - u[0] * 10, f[1] - u[1] * 10];
+    g2.pon("fuerzas", `<g class="fu"><path class="giro" d="${arco2(c, R2, a2, b - s2 * 20)}"/><path d="M${P(f)}L${P([m[0] - u[1] * 4.3, m[1] + u[0] * 4.3])}L${P([m[0] + u[1] * 4.3, m[1] - u[0] * 4.3])}Z"/></g>`);
+  }
+  var vinculos = () => marco(554, t("Cuatro vínculos sobre la misma guía inclinada. La articulación permite el giro y transmite dos componentes de fuerza. El carrito permite deslizar y girar y transmite la normal a la guía. La deslizadera rígida permite deslizar y transmite la normal y un momento. La unión rígida no permite ningún movimiento y transmite dos componentes y un momento."), (g2) => {
+    const al = 25 * Math.PI / 180, u = [Math.cos(al), -Math.sin(al)], n = [-Math.sin(al), -Math.cos(al)], en2 = (c, a2, b) => [c[0] + u[0] * a2 + n[0] * b, c[1] + u[1] * a2 + n[1] * b];
+    texto(g2, 160, 16, t("Movimiento permitido"), "tm");
+    texto(g2, 322, 16, t("Acción transmitida"), "tm");
+    [[t("Articulación"), 20, 1, 0, 1, 0], [t("Carrito"), 13.6, 1, 1, 0, 0], [t("Deslizadera rígida"), 17, 0, 1, 0, 1], [t("Unión rígida"), 0, 0, 0, 1, 1]].forEach(([nombre, alza, giro2, corre, tang, mom], i) => {
+      const y = 34 + i * 130, c = [166, y + 78], d = [318, y + 74], e = en2(c, 0, alza), q = (...l) => l.map(([a2, b]) => P(en2(c, a2, b))).join("L");
+      dibuja2(g2, `M4 ${i ? y - 2 : 28}H396`, "sep", "fondo");
+      dibuja2(g2, `M${q([-50, 0], [50, 0], [50, -12], [-50, -12])}Z`, "apf");
+      texto(g2, 6, y + 17, nombre, "tn", "start");
+      barra(g2, [e, en2(c, 0, 55)]);
+      if (giro2 && !corre) dibuja2(g2, `M${q([0, 20], [-12, 0], [12, 0])}Z`, "apf");
+      if (giro2 && corre) carrito(g2, e, n);
+      else if (giro2) articulacion(g2, e);
+      if (corre && !giro2) {
+        barra(g2, [en2(c, -22, 13), en2(c, 22, 13)]);
+        for (const a2 of [-14, 14]) {
+          const w = en2(c, a2, 5);
+          g2.pon("barras", `<circle class="apf" cx="${r1(w[0])}" cy="${r1(w[1])}" r="4.6"/>`);
+        }
+      }
+      if (giro2) gira(g2, e, 27, 30, 100);
+      if (corre) desliza(g2, en2(c, -48, -24), en2(c, 48, -24));
+      if (!giro2 && !corre) texto(g2, 172, y + 38, t("Ninguno"), "tm", "start");
+      barra(g2, [d, en2(d, 0, 52)]);
+      if (giro2) articulacion(g2, d);
+      flecha(g2, en2(d, 0, -44), en2(d, 0, -7), "fu");
+      const f = en2(d, 13, -31);
+      texto(g2, f[0], f[1] + 5, "F_n", "tu", "start");
+      if (tang) {
+        flecha(g2, en2(d, 8, 0), en2(d, 50, 0), "fu");
+        texto(g2, ...en2(d, 55, -4), "F_t", "tu", "start");
+      }
+      if (mom) {
+        momento(g2, d, 25, 140, 237);
+        texto(g2, d[0] - 33, d[1] + 6, "M", "tu", "end");
+      }
+    });
+  });
+  var accion = () => marco(238, t("Arriba, dos subestructuras unidas por una articulación. Abajo, separadas: en cada extremo aparecen una componente horizontal y otra vertical, iguales y de sentido contrario a las del otro extremo."), (g2) => {
+    const par = (p, q) => {
+      const a2 = [p[0] - 118, p[1] + 34], b = [q[0] + 118, q[1] + 34];
+      barra(g2, [a2, p]);
+      barra(g2, [q, b]);
+      for (const [x2, y] of [a2, b]) dibuja2(g2, `M${x2} ${y - 13}q6 6.5 0 13t0 13`, "rt", "cotas");
+      articulacion(g2, p);
+      if (q !== p) articulacion(g2, q);
+    };
+    const G2 = [200, 34];
+    par(G2, G2);
+    texto(g2, 200, 20, "G");
+    texto(g2, 112, 42, "1");
+    texto(g2, 288, 42, "2");
+    par([148, 158], [252, 158]);
+    texto(g2, 62, 166, "1");
+    texto(g2, 338, 166, "2");
+    flecha(g2, [194, 158], [156, 158], "fu");
+    flecha(g2, [206, 158], [244, 158], "fu");
+    texto(g2, 178, 146, "H_G", "tu");
+    texto(g2, 224, 146, "H_G", "tu");
+    flecha(g2, [148, 150], [148, 108], "fu");
+    texto(g2, 139, 122, "V_G", "tu", "end");
+    flecha(g2, [252, 166], [252, 210], "fu");
+    texto(g2, 261, 208, "V_G", "tu", "start");
+    g2.flecha("fuerzas", [180, 230], [214, 230], "eje", 7);
+    g2.flecha("fuerzas", [180, 230], [180, 196], "eje", 7);
+    texto(g2, 222, 234, "x", "tm");
+    texto(g2, 170, 204, "y", "tm");
+  });
+  var bielas = () => marco(250, t("Una biela a tracción recibe fuerzas hacia fuera en sus extremos. A compresión las recibe hacia dentro. Un cable tenso solo admite las fuerzas hacia fuera."), (g2) => {
+    [[44, t("Biela a tracción (+)"), "tra", 1], [124, t("Biela a compresión (−)"), "com", 0], [204, t("Cable tenso (+)"), "tra", 1]].forEach(([y, nombre, cls, fuera], i) => {
+      if (i) dibuja2(g2, `M4 ${y - 54}H396`, "sep", "fondo");
+      texto(g2, 8, y - 24, nombre, "tn", "start");
+      barra(g2, [[110, y], [290, y]], i === 2 ? "ti" : "ba");
+      for (const [x2, s2] of [[110, -1], [290, 1]]) {
+        (i === 2 ? ordinario : articulacion)(g2, [x2, y]);
+        const a2 = [x2 + s2 * 8, y], b = [x2 + s2 * 52, y];
+        flecha(g2, ...fuera ? [a2, b] : [b, a2], `f${cls}`);
+        texto(g2, x2 + s2 * 64, y + 5, i === 2 ? "T" : "N", `tx ${cls}`);
+      }
+    });
+    texto(g2, 200, 240, t("Es su único estado posible: tracción"), "tl");
+  });
+  var polea2 = () => marco(214, t("A la izquierda, un cable pasa por una polea y cada ramal tira de ella según su tangente, con fuerzas T1 y T2. A la derecha, las dos fuerzas desde un origen común forman el ángulo beta y su resultante R es la diagonal."), (g2) => {
+    const c = [118, 102], R2 = 34, g1 = 215, g22 = 290, bis = 252.5, a2 = polar(c, R2, g1 - 90), b = polar(c, R2, g22 + 90), a1 = polar(a2, 88, g1), b1 = polar(b, 88, g22), s2 = polar(c, 74, bis - 180);
+    atenua(g2, () => {
+      barra(g2, [c, s2]);
+      g2.pon("barras", `<g transform="translate(${P(s2)}) rotate(17.5)"><path class="aps" d="M-18 0H18"/><path class="aph" d="${[0, 1, 2, 3, 4, 5].map((i) => `M${-15 + i * 6} 0l5 -7`).join("")}"/></g>`);
+    });
+    g2.pon("barras", `<circle class="pol" cx="${c[0]}" cy="${c[1]}" r="${R2}"/>`);
+    dibuja2(g2, arco2(c, R2, g1 - 90, g22 - 270), "cb");
+    articulacion(g2, c);
+    flecha(g2, a2, a1, "fu");
+    flecha(g2, b, b1, "fu");
+    texto(g2, a1[0] + 2, a1[1] + 22, "T_1", "tu");
+    texto(g2, b1[0] + 12, b1[1] + 2, "T_2", "tu", "start");
+    const o = [330, 42], p = polar(o, 92, g1), q = polar(o, 92, g22), r = [p[0] + q[0] - o[0], p[1] + q[1] - o[1]], k = polar(o, 40, 275);
+    dibuja2(g2, `M${P(p)}L${P(r)}L${P(q)}`, "ref", "cotas");
+    dibuja2(g2, arco2(o, 28, g1, g22), "ang", "cotas");
+    flecha(g2, o, r, "fres");
+    flecha(g2, o, p, "fu");
+    flecha(g2, o, q, "fu");
+    ordinario(g2, o);
+    texto(g2, p[0] - 5, p[1] + 2, "T_1", "tu", "end");
+    texto(g2, q[0] + 8, q[1] + 2, "T_2", "tu", "start");
+    texto(g2, r[0] - 8, r[1] + 10, "R", "tn", "end");
+    texto(g2, k[0] - 3, k[1] + 6, "β");
+  });
+  var cable = () => marco(222, t("Cable con dos cargas verticales y los apoyos A y B a la misma altura. Se destaca el lado izquierdo, cortado en C. La flecha f va desde la horizontal de los apoyos hasta C y es el brazo de la componente H respecto de ese punto."), (g2) => {
+    const A = [66, 62], p = [130, 146], q = [276, 156], B = [350, 62], C = [212, 151.6];
+    dibuja2(g2, "M66 62H350", "ref", "fondo");
+    atenua(g2, () => {
+      barra(g2, [C, q, B], "cb");
+      flecha(g2, [276, 164], [276, 200], "fp");
+      ordinario(g2, q);
+      apoyo(g2, { tipo: "fijo" }, B);
+      articulacion(g2, B);
+      texto(g2, 286, 198, "P_2", "tp", "start");
+    });
+    barra(g2, [A, p, C], "cb des");
+    ordinario(g2, p);
+    flecha(g2, [130, 154], [130, 192], "fp");
+    texto(g2, 120, 190, "P_1", "tp", "end");
+    flecha(g2, [58, 62], [18, 62], "fr");
+    texto(g2, 34, 52, "H", "tr");
+    flecha(g2, [66, 54], [66, 14], "fr");
+    texto(g2, 76, 26, "V_A", "tr", "start");
+    articulacion(g2, A);
+    texto(g2, 56, 84, "A", "tn", "end");
+    texto(g2, 350, 48, "B");
+    g2.flecha("cotas", [212, 64], [212, 145], "fle", 9);
+    texto(g2, 222, 108, "f", "tn", "start");
+    dibuja2(g2, `M${P(C)}L188 147`, "mpu", "cotas");
+    g2.pon("nudos", monigoteSVG([186, 150], -1));
+    flecha(g2, [217, 152], [256, 154.7], "fu");
+    texto(g2, 240, 143, "T", "tu");
+    ordinario(g2, C);
+    texto(g2, 212, 174, "C");
+    texto(g2, 172, 212, t("Lado izquierdo"), "tl");
+  });
+  var triarticulado = (x2, y) => ({ A: [60 + x2, 150 + y], E: [60 + x2, 50 + y], G: [200 + x2, 50 + y], D: [340 + x2, 50 + y], B: [340 + x2, 150 + y] });
+  var entero = (g2, k) => {
+    barra(g2, [k.A, k.E, k.G]);
+    barra(g2, [k.G, k.D, k.B]);
+    for (const p of [k.A, k.B]) {
+      apoyo(g2, { tipo: "fijo" }, p);
+      articulacion(g2, p);
+    }
+    articulacion(g2, k.G);
+  };
+  var articulado = () => marco(462, t("Dos subestructuras unidas por la articulación G, con apoyos articulados en A y B. Abajo, la subestructura AG aislada: las dos componentes de enlace pasan por G y no generan momento respecto de ese punto."), (g2) => {
+    const k = triarticulado(0, 10), i = triarticulado(10, 260);
+    entero(g2, k);
+    flecha(g2, [130, 10], [130, 54], "fp");
+    texto(g2, 140, 26, "P", "tp", "start");
+    texto(g2, 200, 44, "G");
+    texto(g2, 38, 164, "A", "tn", "end");
+    texto(g2, 362, 164, "B", "tn", "start");
+    barra(g2, [i.A, i.E, i.G]);
+    flecha(g2, [140, 262], [140, 304], "fp");
+    texto(g2, 130, 278, "P", "tp", "end");
+    flecha(g2, [262, 310], [218, 310], "fu");
+    texto(g2, 268, 315, "H_G", "tu", "start");
+    flecha(g2, [210, 362], [210, 318], "fu");
+    texto(g2, 220, 360, "V_G", "tu", "start");
+    g2.pon("nudos", monigoteSVG([210, 305], -1));
+    articulacion(g2, i.G);
+    texto(g2, 226, 298, "G", "tn", "start");
+    flecha(g2, [22, 410], [62, 410], "fr");
+    texto(g2, 34, 400, "H_A", "tr");
+    flecha(g2, [70, 456], [70, 418], "fr");
+    texto(g2, 80, 450, "V_A", "tr", "start");
+    articulacion(g2, i.A);
+    texto(g2, 84, 408, "A", "tn", "start");
+    texto(g2, 222, 392, t("Las dos pasan por G:"), "tl", "start");
+    texto(g2, 222, 411, t("su brazo es nulo"), "tl", "start");
+  });
+  var contornos = () => marco(246, t("El mismo conjunto con dos contornos. El del conjunto rodea las dos subestructuras y no corta la articulación G. El parcial rodea solo la subestructura AG y la corta en G."), (g2) => {
+    dibuja2(g2, "M46 64H188Q200 64 200 76V94Q200 106 188 106H94Q82 106 82 118V178Q82 190 70 190H46Q34 190 34 178V76Q34 64 46 64Z", "parcial", "fondo");
+    entero(g2, triarticulado(0, 36));
+    dibuja2(g2, "M28 42H372Q386 42 386 56V178Q386 192 372 192H28Q14 192 14 178V56Q14 42 28 42Z", "corte", "cotas");
+    texto(g2, 216, 78, "G", "tn", "start");
+    texto(g2, 200, 30, t("Conjunto: la unión G queda dentro"), "tl");
+    texto(g2, 94, 128, t("Subestructura AG:"), "tl", "start");
+    texto(g2, 94, 147, t("el contorno corta en G"), "tl", "start");
+    texto(g2, 60, 238, "A");
+    texto(g2, 340, 238, "B");
+  });
+  var croquis = { conjunto, contorno, vinculos, accion, bielas, polea: polea2, cable, articulado, contornos };
+
+  // js/vista/teoria.js
+  var vec = (s2) => `<span class="vec">${s2}</span>`;
+  var parrafo = (s2) => `<p>${s2.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
+  var formula = (...l) => `<div class="f">${l.join("<br>")}</div>`;
+  var figura2 = (id, pie) => `<figure class="thf">${croquis[id]()}<figcaption>${pie}</figcaption></figure>`;
+  var tabla = ([cab, ...filas]) => `<table class="tht"><thead><tr>${cab.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${filas.map(([v, ...r]) => `<tr><th scope="row">${v}</th>${r.map((c, i) => `<td data-col="${cab[i + 1]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  var apartados = () => [
+    [
+      t("1. Estructuras compuestas"),
+      parrafo(t("Una estructura compuesta reúne varias subestructuras que se transmiten acciones a través de sus vínculos. Pueden ser del mismo tipo o de tipos distintos, como una celosía sustentada por dos pórticos.")),
+      figura2("conjunto", t("Tres subestructuras: una celosía y los dos pórticos que la sustentan. La articulación A y el carrito B son sus uniones.")),
+      parrafo(t("Para estudiar cómo se apoya la celosía basta considerar las cargas que recibe y las acciones que le transmiten los pórticos. Los axiles de sus barras son interiores a la celosía y no aparecen en el equilibrio de esta como conjunto."))
+    ],
+    [
+      t("2. Separación en subestructuras"),
+      parrafo(t("Una estructura compuesta puede descomponerse en subestructuras para estudiar el equilibrio de cada una. Una subestructura puede incluir varias barras y nudos.")),
+      parrafo(t("**El contorno de la subestructura aislada determina qué acciones deben representarse.** Se conservan las cargas aplicadas a esa subestructura y se sustituye cada vínculo que la une al resto por las acciones que transmite. Los vínculos que quedan íntegramente dentro del contorno se mantienen.")),
+      figura2("contorno", t("El contorno corta las dos uniones de la celosía. En su lugar aparecen las acciones de los pórticos: dos componentes en A y una fuerza R<sub>B</sub> perpendicular a la barra inclinada. Las barras interiores se mantienen."))
+    ],
+    [
+      t("3. Vínculos y transmisión de acciones"),
+      parrafo(t("En el plano, las acciones que puede transmitir un vínculo ideal dependen de los movimientos relativos que impide.")),
+      tabla([
+        [t("Vínculo"), t("Movimiento relativo permitido"), t("Acciones que puede transmitir")],
+        [t("Articulación"), t("Giro"), t("Dos componentes de fuerza, sin momento")],
+        [t("Carrito sin rozamiento"), t("Desplazamiento a lo largo de la guía y giro"), t("Una fuerza normal a la guía")],
+        [t("Deslizadera rígida sin rozamiento"), t("Desplazamiento a lo largo de la guía"), t("Una fuerza normal a la guía y un momento")],
+        [t("Unión rígida"), t("Ninguno"), t("Dos componentes de fuerza y un momento")]
+      ]),
+      parrafo(t("El carrito y la deslizadera rígida permiten el mismo desplazamiento. La deslizadera rígida impide además el giro relativo y por ello puede transmitir un momento.")),
+      parrafo(t("El empotramiento es una unión rígida con el terreno. Impide ambos desplazamientos y el giro.")),
+      figura2("vinculos", t("Trazo fino con puntas abiertas: movimiento que el vínculo permite. Flecha naranja discontinua: acción que recibe la barra. F<sub>n</sub> es normal a la guía y F<sub>t</sub> sigue su dirección."))
+    ],
+    [
+      t("4. Acción y reacción"),
+      parrafo(t("La fuerza que una subestructura ejerce sobre otra es igual y opuesta a la que recibe de ella. Si el vínculo transmite un momento, los momentos de enlace también son opuestos.")),
+      formula(`${vec("F")}<sub>A→B</sub> = −${vec("F")}<sub>B→A</sub>`, "M<sub>A→B</sub> = −M<sub>B→A</sub>"),
+      parrafo(t("Al reunir ambas subestructuras, las acciones mutuas se cancelan. Una carga exterior aplicada en la unión permanece y se contabiliza una sola vez.")),
+      parrafo(t("Si en una articulación concurren varias barras o subestructuras, todas las fuerzas que actúan sobre el nudo se equilibran conjuntamente. No tienen por qué compensarse dos a dos.")),
+      figura2("accion", t("Al separar en la articulación G, cada extremo recibe las mismas componentes con sentidos opuestos, dibujadas con los mismos ejes."))
+    ],
+    [
+      t("5. Bielas y tirantes"),
+      parrafo(t("Una barra recta biarticulada, sin otras acciones, transmite una fuerza según la recta que une sus articulaciones. Su dirección es conocida y solo queda por determinar el valor del axil.")),
+      parrafo(t("Una biela puede trabajar a tracción o a compresión, y se llama tirante cuando trabaja a tracción. Un cable solo puede trabajar a tracción. Cuando una barra recibe una carga transversal intermedia, deja de ser una biela biarticulada y ya no se puede deducir la dirección de sus reacciones a partir de su eje.")),
+      figura2("bielas", t("Fuerzas que recibe la barra en sus extremos: hacia fuera a tracción y hacia dentro a compresión."))
+    ],
+    [
+      t("6. Cables y poleas"),
+      parrafo(t("Un mismo cable ideal que pasa por una polea ideal mantiene el valor de la tracción en ambos ramales. Cada ramal tira de la polea en su propia dirección.")),
+      parrafo(t("**La carga que la polea transmite a su soporte es la suma vectorial de ambas tracciones**, si se desprecia el peso de la polea.")),
+      formula(`${vec("R")} = ${vec("T")}<sub>1</sub> + ${vec("T")}<sub>2</sub>`, "R = 2T cos (β / 2)"),
+      parrafo(t("El ángulo β es el comprendido entre las dos fuerzas que el cable ejerce sobre la polea. La resultante sigue la bisectriz cuando es distinta de cero. La unión de dos cables independientes en un nudo no implica que sus tracciones sean iguales.")),
+      figura2("polea", t("A la izquierda, las fuerzas del cable sobre la polea, tangentes a ella. A la derecha, su suma: R sustituye a las dos y no se añade como otra carga.")),
+      parrafo(t("En un cable sometido exclusivamente a cargas verticales, el equilibrio horizontal permite expresar las cuatro componentes de reacción de los extremos mediante tres incógnitas. Son la componente horizontal de la tracción, constante en todo el cable, y las dos reacciones verticales.")),
+      parrafo(t("El equilibrio vertical y el de momentos del cable completo proporcionan otras dos ecuaciones independientes. Hace falta un dato adicional.")),
+      parrafo(t("**Si se conoce la flecha en un punto interior de posición horizontal conocida, se obtiene la ecuación que falta aislando un lado del cable y tomando momentos respecto de ese punto.** La tracción en el corte no genera momento porque su brazo es nulo.")),
+      figura2("cable", t("La flecha f, medida desde la horizontal de los apoyos, es el brazo de H respecto de C. La tracción T del corte pasa por C."))
+    ],
+    [
+      t("7. Equilibrio del conjunto y de las subestructuras"),
+      parrafo(t("Una estructura plana puede ser isostática aunque tenga más de tres componentes de reacción exterior desconocidas. El equilibrio de una subestructura permite establecer relaciones que el equilibrio global por sí solo no proporciona.")),
+      parrafo(t("En una articulación interior, las fuerzas de enlace pasan por el centro de la articulación. Al tomar momentos respecto de ese punto para una de las subestructuras, ambas componentes desaparecen de la ecuación.")),
+      parrafo(t("Las ecuaciones del conjunto se obtienen combinando las de las subestructuras. No deben contarse dos veces como ecuaciones independientes.")),
+      figura2("articulado", t("Los puntos A, G y B no están alineados. Al tomar momentos en G para la subestructura AG, H<sub>G</sub> y V<sub>G</sub> no aparecen en la ecuación."))
+    ],
+    [
+      t("8. Elección de la subestructura que se aísla"),
+      parrafo(t("**No siempre interesa separar todas las subestructuras.** Al agrupar varias, sus acciones mutuas desaparecen del equilibrio del grupo. Al separarlas, se pueden aprovechar las condiciones que impone cada vínculo.")),
+      parrafo(t("La elección depende de la incógnita que se busca. **Busca primero una ecuación con una sola incógnita. Si no es posible, busca dos ecuaciones independientes con las mismas dos incógnitas.** A veces será necesario resolver simultáneamente un sistema mayor.")),
+      parrafo(t("**Toma momentos en el punto donde haya más incógnitas.** Las fuerzas que pasan por él no generan momento y desaparecen de la ecuación.")),
+      parrafo(t("Puede bastar una sola ecuación de una subestructura para determinar una fuerza que después interviene en el equilibrio de otra. No es imprescindible conocer de antemano todas las reacciones exteriores.")),
+      figura2("contornos", t("Línea discontinua: contorno del conjunto. Punteado con fondo: contorno parcial. Solo el parcial deja a la vista las fuerzas de unión en G."))
+    ]
+  ];
+  function coloca(caja2) {
+    const dos = getComputedStyle(caja2).gridTemplateColumns.split(" ").length > 1, fin = [0, 0];
+    for (const e of caja2.children) {
+      if (e === caja2.lastElementChild) {
+        e.style.gridArea = dos ? `${Math.max(...fin) + 1} / 1 / auto / -1` : "";
+        continue;
+      }
+      const c = fin[0] <= fin[1] ? 0 : 1, alto = Math.ceil(e.getBoundingClientRect().height) + 34;
+      e.style.gridArea = dos ? `${fin[c] + 1} / ${c + 1} / span ${alto}` : "";
+      fin[c] += alto;
+    }
+  }
+  function iniciarTeoria(caja2) {
+    const mide = new ResizeObserver(() => coloca(caja2));
+    const pinta = () => {
+      mide.disconnect();
+      caja2.innerHTML = apartados().map(([titulo2, ...l]) => `<div class="thb"><h3>${titulo2}</h3>${l.join("")}</div>`).join("");
+      for (const e of caja2.children) mide.observe(e);
+      coloca(caja2);
+    };
+    alCambiar(pinta);
+    pinta();
+  }
+
   // js/app.js
   var memoria = { lee: (k) => {
     try {
@@ -5011,8 +5587,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       $("#tit").textContent = M.ej.titulo;
       $("#enu").textContent = M.ej.enunciado;
       const res = (vs) => ({ fuerzas: comp.fuerzas, valores: vs, axiles: axiles(M.m, M.sol, vs, cab && tramosCable(M.m, cab.id, (i) => vs.get(i)).filas) }), rs = res(e.valores);
-      const marco = estructura(M.m, { ancho: w2, forma, res: res(M.todos) });
-      const dib = estructura(M.m, { forma, res: rs, marco });
+      const marco2 = estructura(M.m, { ancho: w2, forma, res: res(M.todos) });
+      const dib = estructura(M.m, { forma, res: rs, marco: marco2 });
       $("#dibujo").innerHTML = dib.svg + ampliar(dib) + (M.m.formaLibre && !forma ? `<p class="pie">${t("El cable se dibuja a trazos porque su forma todavía no se conoce.")}</p>` : "");
       $("#res").innerHTML = !e.valores.size ? `<p class="pie">${t("Aquí irán apareciendo los resultados a medida que los obtengas.")}</p>` : `<h3>${t("Resultados")}</h3><ul>${[...e.valores].map(([i, x2]) => {
         const d = M.sol.inc.get(i);
@@ -5041,14 +5617,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       }
       return out;
     }
-    const texto = (r) => r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b, r.e0) : resuelta(M, r.b, r.e0), titulo2 = (r) => r.a ? t`${lista([sinCero(r.a.titulo), sinCero(r.b.titulo)])}, por sustitución` : r.sola ? t`${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.de && sustituidasEn(r.de, r.b).length ? t`${r.b.titulo}, con la sustitución` : r.b.titulo;
+    const texto2 = (r) => r.a ? sustitucion(M, r.a, r.b) : r.sola ? despejada(M, r.b) : r.de ? sustituida(M, r.de, r.b, r.e0) : resuelta(M, r.b, r.e0), titulo2 = (r) => r.a ? t`${lista([sinCero(r.a.titulo), sinCero(r.b.titulo)])}, por sustitución` : r.sola ? t`${sinCero(r.b.titulo)}: se despeja ${r.b.incognita}` : r.de && sustituidasEn(r.de, r.b).length ? t`${r.b.titulo}, con la sustitución` : r.b.titulo;
     const dibujo = (r, sitio = ancho() * (r.a ? 0.8 : 0.94)) => [r.a, r.b].filter(Boolean).map((p) => fig2(solidoLibre(M.m, p.e.solido, { ec: p.e, valor: val2(r.e0), ancho: ancho() }), sitio)).join("");
     function recogido(e) {
       const G2 = grupos2(est.pasos.slice(0, est.desde)), abiertos = G2.filter((g2, i) => M.abiertos.has("g" + i)).length;
       $("#hechos").innerHTML = G2.map((g2, i) => {
         const k = "g" + i, ab = M.abiertos.has(k), S = g2.s && M.sol.por(g2.s), antes = est.pasos.slice(0, g2.n), r = S && resueltas(g2.ids, antes);
         const da = S ? r.flatMap((q) => [q.sola ? q.b.despeje : `${q.b.incognita} = ${fmt(q.b.valor)}`, ...q.a || q.de ? q.b.arrastra.map((z) => `${z.inc} = ${fmt(z.valor)}`) : []]).join(" · ") : "";
-        const cuerpo = !ab ? "" : S ? `<p>${html(seAisla(S))} ${html(acciones(S, estado2(antes), M.sol))}</p>${r.map((q) => `<div class="dos paso"><div class="txt"><h4><span>${html(titulo2(q))}</span></h4>${texto(q)}</div><div>${dibujo(q)}</div></div>`).join("")}` : cuerpoExtra(g2.x, e);
+        const cuerpo = !ab ? "" : S ? `<p>${html(seAisla(S))} ${html(acciones(S, estado2(antes), M.sol))}</p>${r.map((q) => `<div class="dos paso"><div class="txt"><h4><span>${html(titulo2(q))}</span></h4>${texto2(q)}</div><div>${dibujo(q)}</div></div>`).join("")}` : cuerpoExtra(g2.x, e);
         return `<li><details class="hecho" data-k="${k}" ${ab ? "open" : ""}><summary><span class="n">${i + 1}</span><b>${html(S ? nombreParte(S) : mayus2(sinArticulo(nombreExtra(g2.x))))}</b><span class="da">${html(da)}</span></summary>${cuerpo}</details></li>`;
       }).join("");
       $("#lista").hidden = !G2.length;
@@ -5068,7 +5644,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const pide = [...new Set(activas().flatMap(pideDe))], l = M.R.completar([...pasos.filter((x2) => !esExtra(x2)), p.id + "~"], M.ej.camino, pide), f = estado2(l);
       return !f.rel.size && pide.every((i) => f.valores.has(i));
     };
-    function accion(e, v) {
+    function accion2(e, v) {
       const n = pendiente(), sig = n && (esExtra(n) ? { txt: t`Mira ${nombreExtra(n)}`, fn: () => muestraExtra(n) } : { txt: v.S ? t("Elige qué aislar") : t("Mira qué conviene aislar"), fn: () => v.S ? otraParte() : elige2(solidoDe(n)) });
       if (mesaExtra()) return !n ? null : esExtra(n) ? sig : { txt: t("Elige qué aislar"), fn: otraParte };
       if (!v.S) return sig && { ...sig, guia: n.startsWith("@bajo") ? t("Antes de cortar el cable hay que saber dónde está su punto más bajo.") : esExtra(n) ? t("Ya se conocen todas las fuerzas que hacen falta.") : t("Pulsa en el dibujo lo que quieras aislar. Si dudas, pulsa el botón.") };
@@ -5092,7 +5668,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       return v.hechas.length || esExtra(n) ? { ...sig, guia: t("Aquí ya no hace falta nada más.") } : { txt: t("Mira qué conviene aislar"), fn: () => elige2(solidoDe(n)), guia: caminoSigue(M.sol.por(solidoDe(n))) };
     }
     function mesa(e, n0) {
-      const x2 = mesaExtra(), v = mirada(e), a2 = accion(e, v), n = pendiente(), num = n0 + 1, S = v.S, falta = [...new Set(activas().flatMap(pideDe))].filter((i) => !e.valores.has(i)), luego = activas().flatMap(extras2).filter((q) => !est.pasos.includes(q));
+      const x2 = mesaExtra(), v = mirada(e), a2 = accion2(e, v), n = pendiente(), num = n0 + 1, S = v.S, falta = [...new Set(activas().flatMap(pideDe))].filter((i) => !e.valores.has(i)), luego = activas().flatMap(extras2).filter((q) => !est.pasos.includes(q));
       const marcha = (i) => `<ol class="tres" aria-label="${t("Tiempos del paso")}">${[t("¿Qué conviene aislar?"), t("¿Qué ecuación conviene plantear?"), t("¿Cómo se resuelve?")].map((s2, j) => `<li ${j === i ? 'aria-current="step"' : ""} class="${j < i ? "si" : ""}">${j || !i ? s2 : `<button type="button" id="paso1" title="${t("Vuelve al dibujo para elegir")}">${s2}</button>`}</li>`).join("")}</ol>`;
       let h2 = "", c = "";
       if (x2) {
@@ -5120,7 +5696,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         const alElegir = est.pasos.slice(0, Math.max(est.desde, Math.min(est.vuelta, est.pasos.length)));
         const antes = estado2(alElegir), cl = pendiente(alElegir), suya = !!cl && !esExtra(cl) && solidoDe(cl) === S.id, otra = cl && !esExtra(cl) && !suya ? M.sol.por(solidoDe(cl)) : null, previos = alElegir, sola = suya && !cl.endsWith("~") ? null : M.R.posibles(S).map((q) => M.R.plantear(q.id, antes)).find((p) => sirveSola(p, antes, previos)), J = juzgaParte(S, M.R.balance(S, antes), suya, otra, sola, antes.rel);
         const ver = (j) => `<p class="ver ${j.bien ? "si" : "ojo"}">${html(j.texto)}</p>`, b = M.R.balance(S, e), filas = [];
-        for (const r of v.hechas) if (r.ids.some((i) => est.vistas.includes(limpio(i)))) filas.push([est.vistas.indexOf(limpio(r.ids.at(-1))), r.b.id, titulo2(r), texto(r)]);
+        for (const r of v.hechas) if (r.ids.some((i) => est.vistas.includes(limpio(i)))) filas.push([est.vistas.indexOf(limpio(r.ids.at(-1))), r.b.id, titulo2(r), texto2(r)]);
         for (const p of v.planes) filas.push([est.vistas.indexOf(p.id), p.id, p.titulo, `${planteada(p)}${v.pareja?.includes(p.id) ? "" : ver(juzgaEcuacion(p, S, b, deClase(p.id), p.tipo === "resuelve" ? porque2(M, p, e) : "", sirveSola(p, e) && M.sol.por(solidoDe(M.R.socia(p.id, e))), e.rel, M.R.directa(p, e, M.ej.camino.map(limpio))))}`]);
         filas.sort((p, q) => p[0] - q[0]);
         const act = est.vistas.includes(est.activa) ? est.activa : null, hecha = v.hechas.find((r) => r.ids.some((i) => limpio(i) === act)), sitio = ancho() * (v.hechas.some((r) => r.a) ? 0.8 : 0.94), dib = hecha ? dibujo(hecha, sitio) : fig2(solidoLibre(M.m, S, { ec: act ? M.R.plantear(act, e).e : null, valor: val2(e), ancho: ancho() }), sitio);
@@ -5356,6 +5932,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     escuchaAmpliar(raiz);
     iniciarIdiomas($("#lsw"));
     iniciarTema($("#thm"));
+    iniciarTeoria($("#teoria-c"));
     rotulaVer();
     techo();
     alCambiar(() => {
@@ -5426,10 +6003,10 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     const suma3 = (o, k, s2) => {
       o[k] = (o[k] || 0) + s2;
     };
-    const N = (k) => nudo[k] ?? (nudo[k] = { x: { c: 0 }, y: { c: 0 } });
+    const N2 = (k) => nudo[k] ?? (nudo[k] = { x: { c: 0 }, y: { c: 0 } });
     const NP = (k, id) => {
       const c = (ej.contactos || []).find((q) => q.punto === k);
-      return N(c && m.partes.find((p) => p.id === c.de).piezas.includes(id) ? k + "*" : k);
+      return N2(c && m.partes.find((p) => p.id === c.de).piezas.includes(id) ? k + "*" : k);
     };
     const biela = new Set(m.bielas.map((z) => z.id));
     const grupo = (k, id) => {
@@ -5476,7 +6053,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       const w = ej.cargas.filter((c) => c.tipo === "repartida" && c.pieza === z.id).reduce((s2, c) => s2 + c.q, 0), g2 = [];
       for (const k of z.puntos.slice(1, -1)) if (ej.cargas.some((c) => c.tipo === "puntual" && c.punto === k) || m.bielas.some((q) => q.puntos.includes(k))) {
         const i = v("Q" + z.id + k);
-        suma3(N(k).y, i, -1);
+        suma3(N2(k).y, i, -1);
         g2.push([m.pos(k)[0], i]);
       }
       let D = m.pos(z.conocido);
@@ -5492,14 +6069,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       ec.push([fila({ [a2]: -l / Lc, [h2]: (pA[1] - pB[1]) / Lc }, pB[0], (x3) => (x3 - pB[0]) / Lc), -w * l * l / 2 / Lc]);
       const d = D[0] - pA[0];
       ec.push([fila({ [a2]: -d / Lc, [h2]: (pA[1] - D[1]) / Lc }, D[0], (x3) => (x3 - D[0]) / Lc), -w * d * d / 2 / Lc]);
-      suma3(N(A2).x, h2, 1);
-      suma3(N(A2).y, a2, -1);
-      suma3(N(B).x, h2, -1);
-      suma3(N(B).y, b, -1);
+      suma3(N2(A2).x, h2, 1);
+      suma3(N2(A2).y, a2, -1);
+      suma3(N2(B).x, h2, -1);
+      suma3(N2(B).y, b, -1);
     }
     for (const z of m.piezas) if (z.dato) ec.push([{ [v("N" + m.tramos.find((t2) => t2.pieza === z.id).id)]: 1 }, z.dato.valor]);
     for (const c of ej.cargas) if (c.tipo === "puntual") {
-      const n = N(c.punto);
+      const n = N2(c.punto);
       if (c.incognita) {
         const i = v("F" + c.punto), L2 = Math.hypot(...c.F);
         suma3(n.x, i, c.F[0] / L2);
@@ -5512,20 +6089,20 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     for (const c of ej.cargas) if (c.tipo === "momento") G2(c.punto, c.pieza).c += c.M / Lc;
     for (const c of ej.contactos || []) {
       const i = v("C" + c.punto);
-      suma3(N(c.punto + "*")[c.eje], i, 1);
-      suma3(N(c.punto)[c.eje], i, -1);
+      suma3(N2(c.punto + "*")[c.eje], i, 1);
+      suma3(N2(c.punto)[c.eje], i, -1);
     }
     for (const a2 of ej.apoyos) {
       const gm = () => Object.keys(giro2).filter((k) => k.startsWith(a2.punto + "/")).forEach((k) => suma3(giro2[k], v("R" + a2.punto + "m"), 1 / Lc));
       if (a2.tipo === "guia" || a2.tipo === "movil" && (a2.dir ?? 90) !== 90) {
         const r = a2.dir * Math.PI / 180, i = v("R" + a2.punto + "r");
-        suma3(N(a2.punto).x, i, Math.cos(r));
-        suma3(N(a2.punto).y, i, Math.sin(r));
+        suma3(N2(a2.punto).x, i, Math.cos(r));
+        suma3(N2(a2.punto).y, i, Math.sin(r));
         if (a2.tipo === "guia") gm();
         continue;
       }
-      if (a2.tipo !== "movil") suma3(N(a2.punto).x, v("R" + a2.punto + "x"), 1);
-      suma3(N(a2.punto).y, v("R" + a2.punto + "y"), 1);
+      if (a2.tipo !== "movil") suma3(N2(a2.punto).x, v("R" + a2.punto + "x"), 1);
+      suma3(N2(a2.punto).y, v("R" + a2.punto + "y"), 1);
       if (a2.tipo === "empotramiento") gm();
     }
     for (const k of interior) if (nudo[k] && Object.keys(nudo[k].x).length === 1) delete nudo[k].x;

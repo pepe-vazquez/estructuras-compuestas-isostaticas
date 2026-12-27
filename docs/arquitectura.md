@@ -13,6 +13,7 @@
 | `js/app.js` | Ventana y recorrido. Guarda la lista de pasos y qué se está mirando | |
 | `js/vista/` | Cómo se escribe cada paso: ecuaciones, sustitución, leyes y resultados | |
 | `js/dibujo/despiece.js` | La estructura dividida, donde se elige qué se aísla. `separa`, en cada ejercicio, dice cuánto se aparta cada subestructura | |
+| `js/vista/teoria.js`, `js/dibujo/teoria.js` | «La teoría en una página»: textos y figuras fijas | |
 | `js/dibujo/tramo.js` | Esquema de cada tramo, con proyecciones y brazos | |
 
 **Datos de un ejercicio.** Además de puntos, piezas, apoyos, cargas, partes, preguntas y camino: `grupo` (pestaña), `contactos` (carritos: punto, pieza que rueda y eje de la fuerza), `soldados`, `dir` (dirección de una carga o ángulo del plano de un apoyo), `en` (parte con la que va una carga situada en una articulación), cargas de tipo `momento` y apoyos `empotramiento` y `guia`. En el camino, `~` significa que la ecuación deja una incógnita en función de otra.

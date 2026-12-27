@@ -20,6 +20,7 @@ import { despejada, mayus, nombreParte, planteada, porque, resuelta, sinCero, su
 import { extras as crearExtras } from './vista/extras.js';
 import { ampliar, escuchaAmpliar, figura } from './vista/figura.js';
 import { iniciarTema } from './vista/tema.js';
+import { iniciarTeoria } from './vista/teoria.js';
 
 const memoria = { lee: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, pon: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin memoria */ } } };
 const limpio = id => id.replace('~', ''), esExtra = x => x[0] === '@', solidoDe = id => limpio(id).split(':')[0];
@@ -247,7 +248,7 @@ export function iniciar(raiz, { motor = null } = {}) {
     else if (b.id === 'ver') { const f = $('#flota'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', String(!f.hidden)); rotulaVer(); }
   });
   const rotulaVer = () => { $('#ver').textContent = $('#flota').hidden ? t('Mira el enunciado') : t('Oculta el enunciado'); };
-  escuchaAmpliar(raiz); iniciarIdiomas($('#lsw')); iniciarTema($('#thm')); rotulaVer(); techo();
+  escuchaAmpliar(raiz); iniciarIdiomas($('#lsw')); iniciarTema($('#thm')); iniciarTeoria($('#teoria-c')); rotulaVer(); techo();
   // al cambiar de idioma se rehacen los textos; lo resuelto, lo aislado, lo elegido y lo desplegado siguen igual
   alCambiar(() => { modelos.clear(); M = abre(est.id); rotulaVer(); techo(); pinta({ ancla: null }); });
   raiz.addEventListener('keydown', ev => { const op = ev.target.closest?.('.op'); if (op && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); elige(op.dataset.parte); } });

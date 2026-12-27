@@ -203,4 +203,7 @@ for (const ej of ejercicios) {
   const { sol, R } = monta(ejercicios.find(e => e.id === '1985')), S = sol.por('viga'), n = ids => { const b = R.balance(S, R.rehacer(ids)); return `${b.inc.length} incógnitas, ${tx.utiles(b)}`; };
   ok(n([]) === '4 incógnitas, 3 ecuaciones', '1985, al empezar: ' + n([])); ok(n(['viga:Fx~']) === '3 incógnitas, quedan 2 ecuaciones útiles', '1985, tras el despeje: ' + n(['viga:Fx~']));
 }
+// criterio 5.14 (Pepe, 27-12-2026): en el camino de clase se toman momentos donde quedan menos incógnitas en la ecuación
+for (const e of ejercicios) { const { ej, sol, R } = monta(e); ej.camino.forEach((q, i) => { const [s, t, c] = q.replace('~', '').split(':'); if (t !== 'M') return; const est = R.rehacer(ej.camino.slice(0, i)), n = k => { const p = R.plantear(`${s}:M:${k}`, est); return p.incognitas?.length ?? (p.tipo === 'resuelve' ? 1 : 0); };
+  ok(n(c) === Math.min(...sol.por(s).centros.map(n).filter(Boolean)), `${ej.id}: en ${q} hay un punto de momentos con menos incógnitas`); }); }
 fin('Cálculo');
