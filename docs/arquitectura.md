@@ -7,7 +7,8 @@
 | `js/motor` | Cálculo completo: todas las ecuaciones a la vez y diagnóstico | didáctica, dibujo |
 | `js/didactica` | Método de clase: sólidos, ecuaciones, resolución por pasos, leyes, cable | motor, dibujo |
 | `js/dibujo` | Esquemas, cotas y diagramas en SVG | motor |
-| `js/textos` | Frases de la explicación | motor, didáctica |
+| `js/textos` | Frases de la explicación, artículos y contracciones de cada idioma, y ejercicios traducidos | motor, didáctica |
+| `js/i18n.js`, `js/idiomas/` | Idioma elegido, selector y diccionarios: la clave es el texto en castellano | |
 | `js/contraste.js` | Compara los dos cálculos | |
 | `js/app.js` | Ventana y recorrido. Guarda la lista de pasos y qué se está mirando | |
 | `js/vista/` | Cómo se escribe cada paso: ecuaciones, sustitución, leyes y resultados | |
@@ -21,6 +22,8 @@
 **Una sola fuente.** Cada ecuación es una lista de términos con signo, factores y brazo. De ella salen el texto, el número y el dibujo, así que una cota o un signo no pueden decir algo distinto de lo escrito.
 
 **Estado.** Es la lista de ecuaciones elegidas. Todo se vuelve a obtener de ella, y por eso deshacer o cambiar de camino no pierde lo resuelto.
+
+**Idiomas.** Al cambiar de idioma se rehacen los modelos con el ejercicio traducido y se vuelve a pintar. La lista de pasos no depende del idioma, así que no se pierde nada.
 
 **Rótulos.** `svg.js` los coloca al final, cuando conoce barras, flechas y cotas, y busca el sitio libre más cercano.
 

@@ -1,6 +1,8 @@
 // Sólidos libres: cada parte que se puede aislar, con todas las fuerzas que
 // recibe. Una incógnita positiva actúa en el sentido «u» de su flecha.
 import { resta, unidad, norma, fmt, fmtL, esCero, limpia } from '../comun/numeros.js';
+import { t } from '../i18n.js';
+import { con, conDe } from '../textos/gramatica.js';
 import { enlaza, resultantes, trozos } from '../modelo/cargas.js';
 
 const X = [1, 0], Y = [0, 1], op = u => [-u[0] || 0, -u[1] || 0];
@@ -77,7 +79,7 @@ export function solidos(m) {
   // --- estructura completa ---
   const cableInt = m.cables.flatMap(c => c.puntos);
   const todos = Object.keys(ej.puntos);
-  S.push({ id: 'completa', tipo: 'completa', nombre: 'estructura completa', piezas: m.piezas.map(z => z.id), puntos: todos,
+  S.push({ id: 'completa', tipo: 'completa', nombre: t('estructura completa'), piezas: m.piezas.map(z => z.id), puntos: todos,
     fuerzas: [...ej.apoyos.flatMap(a => reacciones(a.punto)), ...cargasDe(m.piezas.map(z => z.id), todos)],
     centros: todos.filter(k => ej.puntos[k][1] != null && ej.puntos[k][0] != null) });
   // --- partes ---
@@ -92,7 +94,7 @@ export function solidos(m) {
     S.push({ id: c.id, tipo: 'cable', corteEn: { punto: D, bajo: !!c.bajo }, nombre: c.nombre, piezas: [c.id], puntos: c.puntos, centros: c.bajo ? [A, B] : [A, D, B],
       fuerzas: [...ext(A), ...ext(B), ...c.puntos.slice(1, -1).flatMap(en), ...reparto()] });
     for (const lado of ['izq', 'der']) { // el alumno puede quedarse con cualquiera de los dos lados (Pepe, 26-12-2026)
-      const izq = lado === 'izq', ks = izq ? c.puntos.slice(0, iD + 1) : c.puntos.slice(iD), fin = izq ? A : B, nombre = `lado ${izq ? 'izquierdo' : 'derecho'} del cable cortado en ${D}`;
+      const izq = lado === 'izq', ks = izq ? c.puntos.slice(0, iD + 1) : c.puntos.slice(iD), fin = izq ? A : B, nombre = izq ? t`lado izquierdo del cable cortado en ${D}` : t`lado derecho del cable cortado en ${D}`;
       const corte = { punto: D, lado, bajo: !!c.bajo, sig: c.puntos[izq ? iD + 1 : iD - 1] };
       // En el punto más bajo la tracción es horizontal y vale H_c: sirven las tres ecuaciones.
       // En otro punto se corta junto a su carga, sin incluirla; las fuerzas del corte pasan por él: solo tiene sentido ΣM
@@ -105,7 +107,7 @@ export function solidos(m) {
   const enNudo = k => { const bs = m.bielas.filter(z => z.puntos.includes(k)); return [...(m.apoyo(k) ? reacciones(k) : []), ...bs.map(z => axil(z, k)),
     ...m.cables.filter(c => c.puntos.includes(k)).flatMap(c => extremoCable(c, k, 'union').map(f => ({ ...f, u: op(f.u) }))),
     ...(m.deParte(k).length > 1 ? union(k, m.celosias.find(c => c.puntos.includes(k))) : []), ...ej.cargas.filter(c => c.tipo === 'puntual' && c.punto === k).map(puntual)]; };
-  for (const k of [...m.nudosLibres, ...(ej.nudos || [])]) S.push({ id: 'nudo-' + k, tipo: 'nudo', nombre: `nudo ${k}`, piezas: m.bielas.filter(z => z.puntos.includes(k)).map(z => z.id), puntos: [k], centros: [], fuerzas: enNudo(k) });
+  for (const k of [...m.nudosLibres, ...(ej.nudos || [])]) S.push({ id: 'nudo-' + k, tipo: 'nudo', nombre: t`nudo ${k}`, piezas: m.bielas.filter(z => z.puntos.includes(k)).map(z => z.id), puntos: [k], centros: [], fuerzas: enNudo(k) });
   // --- cortes de Ritter en la celosía ---
   for (const corte of ej.cortes || []) {
     const c = m.celosias.find(q => corte.every(b => q.piezas.includes(b))); if (!c) throw new Error(`${ej.id}: corte ${corte} fuera de la celosía`);
@@ -115,8 +117,8 @@ export function solidos(m) {
     if (n !== 2 || corte.some(b => lado.get(m.pieza(b).puntos[0]) === lado.get(m.pieza(b).puntos[1]))) throw new Error(`${ej.id}: el corte ${corte} no separa la celosía en dos partes`);
     const cx = g => { const q = c.puntos.filter(k => lado.get(k) === g).map(k => m.pos(k)[0]); return q.reduce((a, b) => a + b, 0) / q.length; };
     for (const g of [0, 1]) {
-      const ks = c.puntos.filter(k => lado.get(k) === g), pz = resto.filter(z => ks.includes(z.puntos[0])).map(z => z.id), izq = cx(g) < cx(1 - g);
-      S.push({ id: `corte-${corte.join('-')}-${izq ? 'izq' : 'der'}`, tipo: 'corte', nombre: `lado ${izq ? 'izquierdo' : 'derecho'} de la ${c.nombre}, corte por ${corte.join(', ')}`, corte, padre: c.id, celosia: m.celosias.length > 1 ? `la ${c.nombre}` : 'la celosía', piezas: pz, puntos: ks, centros: c.puntos,
+      const ks = c.puntos.filter(k => lado.get(k) === g), pz = resto.filter(z => ks.includes(z.puntos[0])).map(z => z.id), izq = cx(g) < cx(1 - g), suya = con('la', c.nombre);
+      S.push({ id: `corte-${corte.join('-')}-${izq ? 'izq' : 'der'}`, tipo: 'corte', nombre: izq ? t`lado izquierdo ${conDe(suya)}, corte por ${corte.join(', ')}` : t`lado derecho ${conDe(suya)}, corte por ${corte.join(', ')}`, corte, padre: c.id, celosia: m.celosias.length > 1 ? suya : t('la celosía'), piezas: pz, puntos: ks, centros: c.puntos,
         fuerzas: [...corte.map(b => axil(m.pieza(b), m.pieza(b).puntos.find(k => ks.includes(k)))), ...externas({ ...c, puntos: ks }), ...cargasDe(pz, ks, c.id)] });
     }
   }

@@ -8,7 +8,7 @@ const tipo = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
   const casos = [['normal', s => s, true], ['sin motor', s => s.replace('{ motor: resolverCompleto }', '{}'), true],
     ['falseado', s => s.replace('{ motor: resolverCompleto }', '{ motor: m => { const c = resolverCompleto(m); return { ...c, reaccion: (...a) => c.reaccion(...a) * 1.001 + 0.01, cable: z => ({ ...c.cable(z), Hc: c.cable(z).Hc * 1.001 }) }; } }'), false],
     ['que falla', s => s.replace('{ motor: resolverCompleto }', '{ motor: m => { const c = resolverCompleto(m); return { ...c, reaccion: () => { throw new Error(); }, cable: () => { throw new Error(); } }; } }'), false]];
-  for (const [n, f, ve] of casos) { cambia = f; for (const id of IDS) { const p = await (await b.newContext()).newPage(); await p.route(/fonts/, r => r.abort()); await p.goto(url + '#' + id); await p.click('#todo');
+  for (const [n, f, ve] of casos) { cambia = f; for (const id of IDS) { const p = await (await b.newContext({ locale: 'es-ES' })).newPage(); await p.route(/fonts/, r => r.abort()); await p.goto(url + '#' + id); await p.click('#todo');
     const bien = ve ? await p.isVisible('#fin') && !await p.isVisible('#fallo') : await p.isVisible('#fallo') && await p.locator('.paso').count() === 0; if (!bien) { mal++; console.log('  ✗', n, id); } await p.close(); } }
   await b.close(); srv.close(); console.log(`Contraste en la ventana: ${casos.length * IDS.length - mal} bien, ${mal} mal`); process.exitCode = mal ? 1 : 0;
 })();

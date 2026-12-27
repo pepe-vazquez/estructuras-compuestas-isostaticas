@@ -1,26 +1,17 @@
 // La página en un navegador real, recorrida como un alumno: rótulos que se pisan, resultados
 // adelantados, saltos de página, elecciones propias, sustitución, móvil y tema oscuro.
 // Uso: node pruebas/navegador.cjs [ejercicios]   (sin nombres, todos; necesita playwright y haber generado antes entrega/)
-const { chromium } = require('playwright'), path = require('path');
+const { chromium } = require('playwright'), path = require('path'), { mira } = require('./mira.cjs');
 const URL0 = 'file://' + path.resolve(__dirname, '../entrega/estructuras-compuestas.html'), 
   TODOS = ['1984', '2023', '1996', '2025', '2020', '2022', '2007-celosia', 'soporte', '1988-arco', '1984-carrito', '1985', '1988', '1984-puente', '2000', '2002-a', '2002-quebrada', '2006', '2007-rotula', '2024', '2024-control', 'portico-polea', 'mastil', '2005', '2017', '2000-colgada', '2015', '2024-celosia', 'dos-celosias'],
   IDS = process.argv.length > 2 ? process.argv.slice(2) : TODOS, con = id => IDS.includes(id);
 let bien = 0; const mal = []; const ok = (c, t) => { c ? bien++ : mal.push(t); };
-// En cada dibujo: textos contra textos, contra flechas y barras, y fuera del marco
-const mira = () => { const out = []; document.querySelectorAll('svg.esq:not(.mini)').forEach(g => { if (!g.getClientRects().length) return;
-  const T = [...g.querySelectorAll('.c-textos text')].filter(t => !t.closest('.fz:not(.ve)')).flatMap(t => { const b = t.getBBox(); if (t.classList.contains('largo')) { const M = t.transform.baseVal.consolidate().matrix; return [0.15, 0.5, 0.85].map(f => { const x = b.x + b.width * f, y = b.y + b.height / 2, X = M.a * x + M.c * y + M.e, Y = M.b * x + M.d * y + M.f; return { largo: true, s: t.textContent, x: X - 3, y: Y - 3, X: X + 3, Y: Y + 3 }; }); } return { op: !!t.closest('.op'), s: t.textContent.replace(/\u200b/g, ''), x: b.x + 1, y: b.y + b.height * 0.22, X: b.x + b.width - 1, Y: b.y + b.height * 0.8 }; });
-  const V = g.viewBox.baseVal, en = g.closest('.hecho,#mesa')?.querySelector('summary b,h2')?.textContent || 'enunciado';
-  T.forEach((a, k) => { if (a.x < V.x || a.y < V.y || a.X > V.x + V.width || a.Y > V.y + V.height) out.push(`${en}: «${a.s}» se sale`);
-    for (const b of T.slice(k + 1)) if (a.x < b.X && b.x < a.X && a.y < b.Y && b.y < a.Y && !(a.largo && a.s === b.s)) out.push(`${en}: «${a.s}» pisa «${b.s}»`); });
-  const L = [...g.querySelectorAll('.c-fuerzas>g:not(.qa)>line,.c-fondo>g>line,.c-barras>line,.op line:not(.halo):not(.toca):not(.une)')];
-  for (const l of L) { const p = ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k)); const tras = !!l.closest('.c-barras'); for (const a of T) { if (a.op && tras || a.largo) continue; /* la etiqueta es opaca y tapa la celosía de fondo */ let d = 0; for (let j = 0; j <= 60; j++) { const x = p[0] + ((p[2] - p[0]) * j) / 60, y = p[1] + ((p[3] - p[1]) * j) / 60; if (x > a.x && x < a.X && y > a.y && y < a.Y) d++; } if (d) out.push(`${en}: una línea cruza «${a.s}»`); } }
-}); return [...new Set(out)]; };
 /** Valores a la vista que todavía no se han obtenido. */
 const adelanta = saben => { const h = document.querySelector('main').innerHTML.replace(/<[^>]*aria-label="([^"]*)"[^>]*>/g, '$1 ').replace(/<\/(text|p|div|h2|h3|h4|td|th|b|button|small|label|span|option|li)>/g, ' ¦ ').replace(/<[^>]+>/g, '').replace(/[\u200b_]/g, '').replace(/&nbsp;|\u00a0/g, ' ');
   return [...new Set([...h.matchAll(/(?<![ΣA-Za-z])([A-KNTVMR][A-Zxyc]{0,2}) = (?:−)?(?!0(?!,?\d))\d+(?:,\d+)?(?![,\d]| [·+−/])/g)].map(m => m[1]))].filter(x => !saben.includes(x) && !/^([NVM]|V[A-Z]{2})$/.test(x)); };
 const lista = p => p.evaluate(() => [...document.querySelectorAll('#res li b')].map(e => e.textContent.split('=')[0].replace(/\s/g, '')));
 (async () => {
-  const b = await chromium.launch(), nueva = async (w, tema) => { const c = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: tema }), p = await c.newPage(); p.setDefaultTimeout(4000); await p.route(/^https?:/, r => r.abort()); p.on('pageerror', e => mal.push('error de página: ' + e.message)); return p; };
+  const b = await chromium.launch(), nueva = async (w, tema) => { const c = await b.newContext({ locale: 'es-ES', viewport: { width: w, height: 900 }, colorScheme: tema }), p = await c.newPage(); p.setDefaultTimeout(4000); await p.route(/^https?:/, r => r.abort()); p.on('pageerror', e => mal.push('error de página: ' + e.message)); return p; };
   const abre = async (p, id) => { await p.goto(URL0 + '#' + id); await p.reload(); if (await p.isEnabled('#cero')) await p.click('#cero'); };
   const tareas = [], junta1 = async () => { while (tareas.length) await junta(tareas.splice(0, 3).map(f => f())); };
   const junta = l => Promise.all(l.map(t => t.catch(e => mal.push('se interrumpe: ' + String(e.message).split('\n').slice(0, 4).join(' ')))));

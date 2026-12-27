@@ -1,6 +1,7 @@
 // Una ecuación de equilibrio como dato: sus términos, cada uno con su signo,
 // sus factores y sus brazos. De aquí salen el texto, el número y el dibujo.
 import { resta, cruz, norma, fmt, fmtL, fmtPar, fmtAng, esCero, limpia } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 
 const ang = u => Math.atan2(Math.abs(u[1]), Math.abs(u[0]));
 
@@ -53,7 +54,7 @@ export const posibles = (m, S) => [...(S.soloMomentos ? [] : ['Fx', 'Fy'].map(t 
 
 export const titulo = e => (e.tipo === 'M' ? `ΣM_${e.centro} = 0` : e.tipo === 'Fx' ? 'ΣF_x = 0' : 'ΣF_y = 0');
 
-const cola = t => (t.trig ? ` · ${t.trig[0]} ${fmtAng(t.trig[1])}` : '') + (t.arm ? ` · ${fmtL(t.arm.d)}` : '');
+const cola = t => (t.trig ? ` · ${tx(t.trig[0])} ${fmtAng(t.trig[1])}` : '') + (t.arm ? ` · ${fmtL(t.arm.d)}` : '');
 const une = l => l.map((s, i) => (i ? (s[0] > 0 ? ' + ' : ' − ') : s[0] > 0 ? '' : '−') + s[1]).join('') || '0';
 
 /** Con letras: cada fuerza por su nombre. */

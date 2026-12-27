@@ -2,6 +2,7 @@
 // N, V y Mf positivos en la sección, cada fuerza proyectada sobre la barra y su
 // perpendicular, el ángulo de la barra y los brazos escritos como en la ley.
 import { esCero, fmt, fmtAng } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 import { Lienzo, ajustar, r1 } from './svg.js';
 import { cota, giro, ladoLibre, mapa, monigoteSeccion, repartida } from './figuras.js';
 import { caja, nudos, posiciones } from './esquema.js';
@@ -20,7 +21,7 @@ function proyecta(g, a, v, t, par, per, ejes = false) {
 
 export function esquemaLey(m, l, { valor, ancho = 520 } = {}) {
   const pos = posiciones(m, null), tr = l.tramo, ks = [...l.lado.puntos], A = m.pos(l.desde), B = m.pos(l.origen ? tr.b : tr.a), f0 = 0.66, C = [A[0] + (B[0] - A[0]) * f0, A[1] + (B[1] - A[1]) * f0], incl = l.angulo != null, pr0 = l.propia?.carga.medida === 'proyeccion';
-  const aqui = incl ? fmtAng(l.angulo) : '', corto = q => q.replace(/(sen|cos) ([\d,]+°)/g, (z, f, a) => (a === aqui ? `${f} α` : z)); // el ángulo de la barra se escribe una vez, junto a ella
+  const aqui = incl ? fmtAng(l.angulo) : '', corto = q => q.replace(/(sen|sin|cos) ([\d.,]+°)/g, (z, f, a) => (a === aqui ? `${f} α` : z)); // el ángulo de la barra se escribe una vez, junto a ella
   return ajustar(ancho, caja([...ks.map(pos), C]), k => {
     const g = new Lienzo(), T = mapa(k), a = T(A), c = T(C), s = l.origen ? 1 : -1, biela = m.bielas.some(z => z.id === tr.pieza);
     for (const id of l.lado.tramos) { const t = m.tramo(id); g.linea('barras', T(m.pos(t.a)), T(m.pos(t.b)), 'ba', 3); }
@@ -90,6 +91,6 @@ export function esquemaLey(m, l, { valor, ancho = 520 } = {}) {
       g.rotulo(b.txt, media(p, r), { cls: 'tc', dir: [m0[0] * s, m0[1] * s], sep: 3, prio: 2 }); g.coloca(); }
     D.filter(b => b.e === 1).sort((x, y) => dist(x) - dist(y)).forEach((b, i) => { cota(g, c, b.q, 'h', g.ext[3] + (i ? 20 : 24), b.txt, 'ct bz'); g.coloca(); });
     D.filter(b => b.e === 0).sort((x, y) => dist(x) - dist(y)).forEach(b => { cota(g, c, b.q, 'v', g.ext[0] - 24, b.txt, 'ct bz'); g.coloca(); });
-    return g.svg(`Lado aislado para el tramo ${tr.a}${tr.b}, con N, V y Mf en su sentido positivo`);
+    return g.svg(tx`Lado aislado para el tramo ${tr.a + tr.b}, con N, V y Mf en su sentido positivo`);
   }, { altoMax: incl ? 200 : 230, margen: 190, minimo: incl ? Math.max(13, (l.propia && pr0 ? 130 : 95) / (tr.L * f0)) : 13 });
 }

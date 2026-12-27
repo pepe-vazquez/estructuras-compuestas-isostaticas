@@ -6,7 +6,7 @@ export { esc, r1 };
 
 const SUB = /([A-ZΣ][A-Z]?|q)_([A-Za-z0-9]+)|(?<![A-Za-z])([A-Z])([xy])(?![A-Za-z])/g;
 /** «N_DE» y «Ay» llevan subíndice; el resto se deja igual. */
-const junto = s => s.replace(/ · /g, '\u00a0·\u00a0').replace(/(sen|cos|tan) (?=\d)/g, '$1\u00a0').replace(/(\d) (kN|m)(?![a-zñ])/g, '$1\u00a0$2').replace(/ \/ (?=[\d(])/g, '\u00a0/\u00a0').replace(/ ([+−]) /g, ' $1\u00a0').replace(/ = (?=[−\d,]+$)/, '\u00a0=\u00a0').replace(/\([^()]{1,30}\)/g, t => t.replace(/ /g, '\u00a0'));
+const junto = s => s.replace(/ · /g, '\u00a0·\u00a0').replace(/(sen|sin|cos|tan) (?=\d)/g, '$1\u00a0').replace(/(\d) (kN|m)(?![a-zñ])/g, '$1\u00a0$2').replace(/ \/ (?=[\d(])/g, '\u00a0/\u00a0').replace(/ ([+−]) /g, ' $1\u00a0').replace(/ = (?=−?\d+(?:[.,]\d+)?$)/, '\u00a0=\u00a0').replace(/\([^()]{1,30}\)/g, t => t.replace(/ /g, '\u00a0'));
 export const html = s => esc(junto(String(s))).replace(SUB, (_, a, b, c, d) => `${a || c}<sub>${b || d}</sub>`);
 export const tspan = s => esc(s).replace(SUB, (_, a, b, c, d) => `${a || c}<tspan class="sb" dy="4">${b || d}</tspan><tspan dy="-4">\u200b</tspan>`);
 /** Longitud en caracteres de ancho fijo (el subíndice va al 75 %). */

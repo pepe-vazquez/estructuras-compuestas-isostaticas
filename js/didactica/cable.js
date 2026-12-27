@@ -1,6 +1,7 @@
 // Tracción, ángulo y desnivel de cada tramo de un cable con cargas verticales,
 // una vez conocidas su componente horizontal y la vertical de un extremo.
 import { fmt, fmtL, fmtK, fmtPar, fmtAng, limpia } from '../comun/numeros.js';
+import { t } from '../i18n.js';
 
 export function tramosCable(m, id, valor) {
   const z = m.pieza(id); if (z.bajo) return cableParabolico(m, z, valor);
@@ -12,7 +13,7 @@ export function tramosCable(m, id, valor) {
     const antes = V; if (c) V -= c.valor; V = limpia(V, H);
     const T = Math.hypot(H, V), ang = Math.atan2(Math.abs(V), H), baja = (V / H) * L; y -= baja; forma[b] = [m.pos(b)[0], y];
     const n = `V_${a}${b}`;
-    filas.push({ a, b, L, V, T, ang, baja, desc: baja > 0 ? 'baja' : baja < 0 ? 'sube' : 'horizontal',
+    filas.push({ a, b, L, V, T, ang, baja, desc: baja > 0 ? t('baja') : baja < 0 ? t('sube') : t('horizontal'),
       lineaV: c ? { letras: `${n} = ${ant} − ${c.nombre}`, numeros: `${n} = ${fmtPar(antes)} − ${fmt(c.valor)} = ${fmt(V)}` } : { letras: `${n} = V_${A}`, numeros: `${n} = ${fmt(V)}` },
       lineaT: { letras: `T_${a}${b} = √(H_c² + ${n}²)`, numeros: `T_${a}${b} = √(${fmt(H)}² + ${fmt(Math.abs(V))}²) = ${fmt(T)}` },
       lineaA: { letras: `tan θ = |${n}| / H_c`, numeros: `θ = arctan (${fmt(Math.abs(V))} / ${fmt(H)}) = ${fmtAng(ang)}` },

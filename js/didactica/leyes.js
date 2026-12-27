@@ -2,6 +2,7 @@
 // Convenio de clase (C-08 y C-09): N a tracción; en la sección que limita la
 // parte del origen, V hacia arriba y Mf antihorario. Por eso dMf/dx = −V.
 import { resta, fmt, fmtL, fmtPar, fmtAng, limpia, esCero } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 import { trozos } from '../modelo/cargas.js';
 import { une } from './ecuaciones.js';
 
@@ -45,7 +46,7 @@ export function crearLeyes(m, sol) {
     const falta = l.fuerzas.filter(f => f.inc && valor(f.inc) == null).map(f => f.inc); if (falta.length) return { falta };
     const s = o ? 1 : -1, t = tr.t, n = [-t[1], t[0]], O = m.pos(o ? tr.a : tr.b), d = [t[0] * s, t[1] * s];
     const x = o ? 'x' : 'x′', al = Math.atan2(Math.abs(t[1]), Math.abs(t[0]));
-    const cs = esCero(t[0]) ? null : esCero(t[1]) ? '' : ` · cos ${fmtAng(al)}`, sn = esCero(t[1]) ? null : esCero(t[0]) ? '' : ` · sen ${fmtAng(al)}`;
+    const cs = esCero(t[0]) ? null : esCero(t[1]) ? '' : ` · cos ${fmtAng(al)}`, sn = esCero(t[1]) ? null : esCero(t[0]) ? '' : ` · ${tx('sen')} ${fmtAng(al)}`;
     const N = [], V = [], M = [], dib = []; // dib: lo que se dibuja de cada fuerza, con los mismos textos que la ecuación
     const pelado = q => (/^\([^()]*\)$/.test(q) ? q.slice(1, -1) : q), inclinada = cs && sn;
     const mete = (L, k, letra, num) => { if (k.some(Boolean)) { const g = Math.sign(k.find(Boolean)); L.push({ signo: g, letra, num, k }); } };
@@ -59,7 +60,7 @@ export function crearLeyes(m, sol) {
     const fuerza = (p, F, letra, num) => {
       const r = resta(p, O).map(v => limpia(v)), oblicua = F[0] && F[1], v = Math.hypot(...F), u = F.map(q => limpia(q / v)), fi = fmtAng(Math.atan2(Math.abs(F[1]), Math.abs(F[0])));
       const ft = limpia(u[0] * t[0] + u[1] * t[1]), fn = limpia(u[0] * n[0] + u[1] * n[1]), e = F[0] ? 0 : 1, enBarra = oblicua && esCero(r[0] * t[1] - r[1] * t[0]), partida = oblicua && !(enBarra && !(ft && fn));
-      const comp = c => (oblicua ? ` · ${c ? 'sen' : 'cos'} ${fi}` : ''), D = { p, e, u, letra, brazo: '', par: '', per: '' };
+      const comp = c => (oblicua ? ` · ${c ? tx('sen') : 'cos'} ${fi}` : ''), D = { p, e, u, letra, brazo: '', par: '', per: '' };
       if (partida) for (const c of [0, 1]) {
         const a = c ? sn : cs, b = c ? cs : sn, w = comp(c);
         if (a != null) mete(N, [limpia(-s * F[c] * t[c])], letra + w + a, num + w + a);

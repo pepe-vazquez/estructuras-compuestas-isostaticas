@@ -2,6 +2,7 @@
 // debajo) y negativos por fuera (C-10 a C-13): las piezas se recorren de modo
 // que el interior queda a la derecha de la marcha.
 import { fmt } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 import { Lienzo, ajustar, r1 } from './svg.js';
 import { mapa } from './figuras.js';
 import { simbolo } from './esquema.js';
@@ -40,6 +41,6 @@ export function diagrama(m, leyes, mag, { ancho = 620 } = {}) {
     }
     const c = ks.reduce((a, q) => { const p = T(m.pos(q)); return [a[0] + p[0] / ks.length, a[1] + p[1] / ks.length]; }, [0, 0]);
     for (const q of ks) { const p = T(m.pos(q)); g.dibujadas = new Set(); simbolo(g, m, q, T, k => m.pos(k)); g.rotulo(q, p, { cls: 'tn', dir: [p[0] - c[0] || 0.1, p[1] - c[1] || 0.1], sep: 6, prio: 2, tam: 14 }); }
-    return g.svg(`Diagrama de ${mag} en ${uni}. ${leyes.map(l => `${l.id}: de ${fmt(l.enS(0)[mag])} a ${fmt(l.enS(l.tramo.L)[mag])}${mag === 'Mf' && l.ext != null ? `, extremo ${fmt(l.esfuerzos.Mf.en(l.ext))}` : ''}`).join('; ')}`, 'dia');
+    return g.svg(tx`Diagrama de ${mag} en ${uni}. ${leyes.map(l => { const v = [l.id, fmt(l.enS(0)[mag]), fmt(l.enS(l.tramo.L)[mag])]; return mag === 'Mf' && l.ext != null ? tx`${v[0]}: de ${v[1]} a ${v[2]}, extremo ${fmt(l.esfuerzos.Mf.en(l.ext))}` : tx`${v[0]}: de ${v[1]} a ${v[2]}`; }).join('; ')}`, 'dia');
   }, { altoMax: 300, margen: 190, minimo: Math.max(13, Math.min(66 / Math.min(...leyes.map(l => l.tramo.L)), 300 / Math.max(mundo[0], 0.5))) });
 }

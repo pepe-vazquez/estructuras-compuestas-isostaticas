@@ -2,6 +2,7 @@
 // la ecuación escrita: si una fuerza no entra en ella, aquí queda apagada; si
 // hay un brazo, se acota ese brazo y no otro.
 import { fmt, fmtL, fmtAng, esCero, resta, unidad } from '../comun/numeros.js';
+import { t as tr } from '../i18n.js';
 import { Lienzo, ajustar, r1 } from './svg.js';
 import { pintaAxiles, pintaReacciones } from './resultados.js';
 import { arco, cotaSuelta, cotasPropias, pintaPoleas, rueda } from './poleas.js';
@@ -165,7 +166,7 @@ export function solidoLibre(m, S, { ec = null, valor = () => null, ancho = 620, 
     }
     // --- componentes que entran en la ecuación ---
     for (const t of (brazos && ec?.terminos) || []) if (t.trig && F.find(x => x.f === t.f).a) {
-      const o = F.find(x => x.f === t.f), nom = t.f.inc || t.f.simb, tx = `${nom} · ${t.trig[0]} ${fmtAng(t.trig[1])}`, corto = t.f.reparto ? `${fmt(t.f.valor)} · ${t.trig[0]} ${fmtAng(t.trig[1])}` : null; // si no cabe, la resultante con su valor
+      const o = F.find(x => x.f === t.f), nom = t.f.inc || t.f.simb, tx = `${nom} · ${tr(t.trig[0])} ${fmtAng(t.trig[1])}`, corto = t.f.reparto ? `${fmt(t.f.valor)} · ${tr(t.trig[0])} ${fmtAng(t.trig[1])}` : null; // si no cabe, la resultante con su valor
       if (ec.tipo !== 'M') { // cateto del triángulo de la fuerza
         const [a, b] = [o.a, o.b], c = ec.tipo === 'Fx' ? [a[0], b[1]] : [b[0], a[1]]; g.flecha('fuerzas', c, b, 'fc', 8); g.linea('cotas', a, c, 'ref', 0);
         g.rotulo(tx, [(c[0] + b[0]) / 2, (c[1] + b[1]) / 2], { cls: 'tcmp', corto, dir: ec.tipo === 'Fx' ? [0, b[1] - a[1]] : [b[0] - a[0], 0], prio: 4 });
@@ -200,6 +201,6 @@ export function solidoLibre(m, S, { ec = null, valor = () => null, ancho = 620, 
     if (nudo && ec && brazos) for (const t of ec.terminos) if (t.trig && F.find(x => x.f === t.f).a) { // ángulo con la horizontal
       const o = F.find(x => x.f === t.f), s = Math.sign(o.u[0]) || 1, v = Math.sign(o.u[1]), a = t.trig[1], r = 24; g.pon('cotas', `<path class="ang" d="M${r1(o.q[0] + s * r)} ${r1(o.q[1])}A${r} ${r} 0 0 ${s * v > 0 ? 1 : 0} ${r1(o.q[0] + s * r * Math.cos(a))} ${r1(o.q[1] + v * r * Math.sin(a))}"/>`);
       g.linea('cotas', o.q, [o.q[0] + s * 34, o.q[1]], 'ref', 0); }
-    return Object.assign(g.svg(alt || `Sólido libre: ${S.nombre}`), { nulas });
+    return Object.assign(g.svg(alt || tr`Sólido libre: ${S.nombre}`), { nulas });
   }, { altoMax: nudo ? 40 : 270, margen: 170, minimo: nudo ? 22 : Math.max(Math.min(22, 260 / caja(mundo)[0]), 210 / Math.max(...caja(mundo))) });
 }

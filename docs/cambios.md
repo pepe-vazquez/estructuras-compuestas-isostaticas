@@ -1,5 +1,22 @@
 # Cambios
 
+## Terminología común en los tres idiomas (27-12-2026)
+- Inglés: «barra quebrada» es *cranked member* (antes *broken*) y el voladizo que sobresale de un apoyo, *overhang*. *Cantilever* queda para la ménsula. *Carriage* se mantiene para el carrito entre dos barras.
+- Gallego: «deslizadera» es *deslizadeira* (antes *corredoira*).
+- En el ejercicio de 2000 se dice que la deslizadera es rígida (*ríxida*, *rigidly connected*), porque impide el giro.
+- El README ya no dice «fase 3 en revisión». El cálculo y el recorrido no cambian.
+
+## Versión 1.3: gallego e inglés (27-12-2026)
+- La aplicación se puede usar en castellano, gallego e inglés, con el selector de la cabecera y el mismo comportamiento que Articuladas y Cables: idioma del navegador la primera vez, elección recordada y enlace directo con `?lang=`.
+- Se traduce todo: enunciados, preguntas, explicaciones, dibujos y lectura para lectores de pantalla. En inglés, los números llevan punto decimal y «sen» se escribe «sin».
+- Cambiar de idioma no pierde lo resuelto, lo que está aislado, las ecuaciones a la vista ni la pregunta elegida.
+- Los textos en castellano, el cálculo y el recorrido no cambian.
+- README en gallego e inglés.
+- Pruebas nuevas: `pruebas/idiomas.mjs` y `pruebas/idiomas.cjs`.
+
+## Autoría común en el pie (27-12-2026)
+- El primer párrafo del pie y el README nombran a Claude como principal desarrollador y a ChatGPT como supervisor del trabajo, igual que en las otras aplicaciones.
+
 ## Versión 1.2: fuerzas al señalar (26-12-2026)
 - En el dibujo donde se elige, al pasar el ratón por una opción, o al llegar a ella con el teclado, aparecen sus fuerzas con su nombre y se atenúa lo demás (criterio común 8.12). También en la estructura completa, los nudos y los cortes.
 - Las reacciones van en rosa y las fuerzas de unión y los axiles en naranja discontinuo, también en la lista de la caja. Lo ya calculado lleva su valor.

@@ -27,43 +27,44 @@
 </div>
 </div></div>
 <header class="band hd"><div class="wrap">
-<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.2</span></h1>
+<div><h1>Estructuras compuestas isostáticas. <span class="version">v1.3</span></h1>
 <p class="sub">Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.</p></div>
+<div class="lsw" id="lsw" role="group" aria-label="Idioma" data-no-t></div>
 </div></header>
 <main class="band sec"><div class="wrap">
-  <div id="grupos" class="grupos" role="tablist" aria-label="Tipo de estructura"></div>
-  <div id="ejs" class="ejs" role="radiogroup" aria-label="Ejercicio"></div>
+  <div id="grupos" data-no-t class="grupos" role="tablist" aria-label="Tipo de estructura"></div>
+  <div id="ejs" data-no-t class="ejs" role="radiogroup" aria-label="Ejercicio"></div>
   <div class="plano">
-  <aside class="izq">
+  <aside class="izq" data-no-t>
     <h2 id="tit"></h2><p id="enu"></p>
     <div class="fig" id="dibujo"></div><div class="resu" id="res"></div>
   </aside>
   <div id="der">
     <div class="arriba">
-      <label>Qué se resuelve <select id="pide"></select></label>
+      <label>Qué se resuelve <select id="pide" data-no-t></select></label>
       <span class="bar"><button type="button" class="btn" id="todo">Resolver hasta el final</button><button type="button" class="btn" id="cero">Empezar de nuevo</button></span>
     </div>
     <p id="fallo" class="fallo" role="alert" hidden>Los dos cálculos de la aplicación no coinciden en este ejercicio, así que la resolución no se muestra. Avisa a tu profesor.</p>
     <div id="cuerpo">
       <section id="lista" aria-label="Pasos resueltos" hidden>
-        <div class="cabl"><h3>Lo ya resuelto</h3><button type="button" class="lnk" id="abre">Desplegar todo</button></div>
-        <ol id="hechos"></ol>
+        <div class="cabl"><h3>Lo ya resuelto</h3><button type="button" class="lnk" id="abre" data-no-t>Desplegar todo</button></div>
+        <ol id="hechos" data-no-t></ol>
       </section>
-      <section id="mesa" aria-label="Paso en curso"></section>
+      <section id="mesa" data-no-t aria-label="Paso en curso"></section>
       <div id="barra">
-        <p id="guia"></p><p id="falta"></p>
-        <div class="bar"><button type="button" class="btn" id="ver" aria-expanded="false" aria-controls="flota">Enunciado</button><button type="button" class="btn" id="atras">Deshacer</button><button type="button" class="btn pri" id="sig">Siguiente</button></div>
+        <p id="guia" data-no-t></p><p id="falta" data-no-t></p>
+        <div class="bar"><button type="button" class="btn" id="ver" aria-expanded="false" aria-controls="flota" data-no-t>Enunciado</button><button type="button" class="btn" id="atras">Deshacer</button><button type="button" class="btn pri" id="sig" data-no-t>Siguiente</button></div>
       </div>
     </div>
   </div>
   </div>
-  <div id="flota" class="fig resu" hidden></div>
-  <p id="voz" class="voz" role="status"></p>
+  <div id="flota" data-no-t class="fig resu" hidden></div>
+  <p id="voz" data-no-t class="voz" role="status"></p>
 </div></main>
 <!-- Entre el ejercicio y el pie: sitio para el apartado de teoría, <section class="band"><div class="wrap">…</div></section> -->
 <footer class="band ft"><div class="wrap">
-<p class="autoria">Aplicación realizada por Pepe Vázquez-Rodríguez, con Claude como principal desarrollador, como herramienta de aprendizaje para el estudiantado de la materia Fundamentos Físicos para la Arquitectura 1 de la Escuela Técnica Superior de Arquitectura de A Coruña. Forma parte de un conjunto de <a href="https://pepe-vazquez.github.io/apps/" target="_blank" rel="noopener" title="Catálogo de aplicaciones de Física 1">aplicaciones de estructuras</a>.<br>Los resultados que aparecen en pantalla deben ser revisados con cuidado por el usuario de acuerdo con la documentación compartida por el profesor en el campus virtual y en el equipo de Teams de la materia.<br><span class="mut">Unidades: kN, m y kN·m. Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Se muestran dos decimales, pero se calcula con todos.</span></p>
-<div class="fab"><a href="https://fabacademy.org/2025/labs/aindustriosa/students/pepe-vazquez/" target="_blank" rel="noopener" title="Fab Academy: Pepe Vázquez-Rodríguez"><img class="lgi" src="img/logo-fabacademy.png" alt="Logotipo de Pepe Vázquez-Rodríguez en Fab Academy" width="52" height="52"></a><span class="fabt"><span class="pv">Pepe Vázquez-Rodríguez © 2026</span><span class="lic">Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.</span></span><button type="button" class="thm" id="thm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Modo oscuro</span></button></div>
+<p class="autoria" data-t>Aplicación realizada por Pepe Vázquez-Rodríguez, con Claude como principal desarrollador y ChatGPT como supervisor del trabajo, como herramienta de aprendizaje para el estudiantado de la materia Fundamentos Físicos para la Arquitectura 1 de la Escuela Técnica Superior de Arquitectura de A Coruña. Forma parte de un conjunto de <a href="https://pepe-vazquez.github.io/apps/" target="_blank" rel="noopener" title="Catálogo de aplicaciones de Física 1">aplicaciones de estructuras</a>.<br>Los resultados que aparecen en pantalla deben ser revisados con cuidado por el usuario de acuerdo con la documentación compartida por el profesor en el campus virtual y en el equipo de Teams de la materia.<br><span class="mut">Unidades: kN, m y kN·m. Signos: fuerzas positivas hacia la derecha y hacia arriba, momentos positivos en sentido antihorario, axil positivo a tracción. Se muestran dos decimales, pero se calcula con todos.</span></p>
+<div class="fab"><a href="https://fabacademy.org/2025/labs/aindustriosa/students/pepe-vazquez/" target="_blank" rel="noopener" title="Fab Academy: Pepe Vázquez-Rodríguez"><img class="lgi" src="img/logo-fabacademy.png" alt="Logotipo de Pepe Vázquez-Rodríguez en Fab Academy" width="52" height="52"></a><span class="fabt"><span class="pv">Pepe Vázquez-Rodríguez © 2026</span><span class="lic">Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.</span></span><button type="button" class="thm" id="thm" data-no-t aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Modo oscuro</span></button></div>
 </div></footer>
 </div>
 <script type="module" src="js/principal.js"></script>

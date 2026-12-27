@@ -1,5 +1,6 @@
 // Poleas, anclajes del cable y cotas propias de los ejercicios de cables.
 import { fmt, fmtL } from '../comun/numeros.js';
+import { t } from '../i18n.js';
 import { r1 } from './svg.js';
 import { apoyo, cota } from './figuras.js';
 
@@ -18,7 +19,7 @@ export function pintaPoleas(g, m, T, pos) {
       g.linea('barras', [c[0] - R, c[1]], [c[0] - R, yG], 'cb', 3); g.linea('barras', [c[0] + R, c[1]], [c[0] + R, yP], 'cb', 3);
       g.pon('barras', `<path class="cb" fill="none" d="M${r1(c[0] - R)} ${r1(c[1])}A${R} ${R} 0 0 1 ${r1(c[0] + R)} ${r1(c[1])}"/>`);
       const h = [...Array(6)].map((_, i) => `M${r1(c[0] - R - 15 + i * 6)} ${r1(yG)}l-5 7`).join(''); g.pon('barras', `<g class="ap"><path class="aps" d="M${r1(c[0] - R - 18)} ${r1(yG)}h36"/><path class="aph" d="${h}"/></g>`); g.caja(c[0] - R - 20, yG, c[0] - R + 18, yG + 8);
-      g.flecha('fuerzas', [c[0] + R, yP], [c[0] + R, yP + 34], 'fp', 11); g.rotulo(p.peso, [c[0] + R, yP + 22], { cls: 'tp', dir: [1, 0], prio: 3 }); g.rotulo(p.ancla, [c[0] - R, yG - 8], { cls: 'tn', dir: [-1, 0], prio: 2, tam: 14.5 }); g.rotulo('polea', c, { cls: 'tc', dir: [1, 0], sep: R + 4, prio: 3, tam: 12.5 });
+      g.flecha('fuerzas', [c[0] + R, yP], [c[0] + R, yP + 34], 'fp', 11); g.rotulo(p.peso, [c[0] + R, yP + 22], { cls: 'tp', dir: [1, 0], prio: 3 }); g.rotulo(p.ancla, [c[0] - R, yG - 8], { cls: 'tn', dir: [-1, 0], prio: 2, tam: 14.5 }); g.rotulo(t('polea'), c, { cls: 'tc', dir: [1, 0], sep: R + 4, prio: 3, tam: 12.5 });
     } else {
       if (p.sigue) { // el cable continúa hasta su anclaje
         const a = (p.angulo * Math.PI) / 180, P = pos(p.punto), e = T([P[0] + p.baja / Math.tan(a), P[1] - p.baja]), d = [Math.cos(a), Math.sin(a)]; g.linea('barras', q, e, 'cb', 3); apoyo(g, { tipo: 'fijo', punto: p.sigue }, e); eje(g, e); g.rotulo(p.sigue, e, { cls: 'tn', dir: [1, -0.4], tira: 9, prio: 2, tam: 14.5 });

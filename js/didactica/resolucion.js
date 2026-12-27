@@ -2,6 +2,7 @@
 // todo lo demás se vuelve a obtener de ella, así que deshacer o cambiar de
 // camino no pierde lo ya demostrado. No conoce el motor completo.
 import { fmt, fmtL, fmtK, fmtPar, esCero } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 
 /** «0,38 − 0,50 · Jy»: la incógnita de una relación en función de la otra (o de su valor, ya escrito). */
 const enFuncion = (r, de) => { const k = Math.abs(Math.abs(r.k) - 1) < 1e-9 ? '' : fmtK(Math.abs(r.k)) + ' · ', n = r.k < 0; return r.c ? `${fmtK(r.c)} ${n ? '−' : '+'} ${k}${de}` : `${n ? '−' : ''}${k}${de}`; };
@@ -46,13 +47,13 @@ export function crearResolucion(m, sol) {
   function despeje(e, est, x, k, num, v) {
     if (v === 0) return `${x} = 0`;
     const T = e.terminos.filter(t => t.f.inc && !est.valores.has(t.f.inc)), t = T[0];
-    const coef = q => [q.trig && `${q.trig[0]} ${fmt((q.trig[1] * 180) / Math.PI)}°`, q.arm && fmtL(q.arm.d)].filter(Boolean).join(' · ') || '1';
+    const coef = q => [q.trig && `${tx(q.trig[0])} ${fmt((q.trig[1] * 180) / Math.PI)}°`, q.arm && fmtL(q.arm.d)].filter(Boolean).join(' · ') || '1';
     if (T.length > 1 && T.every(q => q.f.inc === x) && new Set(T.map(coef)).size > 1) // las dos componentes de una fuerza: el divisor es la suma de las dos, tal como se plantea
       return `${x} = ${fmt(num)} / (${une(T.map(q => [q.signo * Math.sign(k), coef(q)]))}) = ${fmt(v)}`;
     const den = []; const base = Math.abs(t.k), veces = Math.abs(k) / base;
     if (Math.abs(veces - Math.round(veces)) > 1e-9) return `${x} = ${fmt(num)} / ${fmtK(Math.abs(k))} = ${fmt(v)}`; // tras sustituir: el factor ya sumado
     if (Math.abs(veces - 1) > 1e-9) den.push(fmt(veces));
-    if (t.trig) den.push(`${t.trig[0]} ${fmt((t.trig[1] * 180) / Math.PI)}°`);
+    if (t.trig) den.push(`${tx(t.trig[0])} ${fmt((t.trig[1] * 180) / Math.PI)}°`);
     if (t.arm && Math.abs(t.arm.d - 1) > 1e-9) den.push(fmtL(t.arm.d));
     if (!den.length) return `${x} = ${fmt(v)}`;
     return `${x} = ${fmt(num)} / ${den.length > 1 ? `(${den.join(' · ')})` : den[0]} = ${fmt(v)}`;

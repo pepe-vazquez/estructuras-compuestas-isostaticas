@@ -1,6 +1,7 @@
 // Símbolos de clase: apoyos, articulaciones, cargas repartidas, cotas y monigote.
 import { r1 } from './svg.js';
 import { esCero, fmt, unidad } from '../comun/numeros.js';
+import { t as tx } from '../i18n.js';
 import { trozos } from '../modelo/cargas.js';
 
 export const mapa = k => p => [p[0] * k, -p[1] * k];
@@ -65,7 +66,7 @@ export function repartida(g, m, c, T, { solo = null, rot = true, tramoMax = null
     g.toca(A, B, a, b);
   }
   if (rot) { const l = bases.slice().sort((p, q) => Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) - Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]))[0], f = (k, h = H) => en([l[0][0] * (1 - k) + l[1][0] * k, l[0][1] * (1 - k) + l[1][1] * k], h);
-    g.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m${c.medida === 'proyeccion' ? ' (en proyección)' : ''}`, debajo ? [f(0.25, 0), f(0.75, 0), f(0.5, 0)] : [f(0.5), f(0.2), f(0.8), f(0, H / 2), f(1, H / 2)], { cls: 'tq', dir: debajo ? [0, 1] : sesgo ? u : [0, -1], prio: 3, sep: 4, corto: entero ? null : c.nombre }); }
+    g.rotulo(`${c.nombre} = ${fmt(c.q)} kN/m${c.medida === 'proyeccion' ? ` (${tx('en proyección')})` : ''}`, debajo ? [f(0.25, 0), f(0.75, 0), f(0.5, 0)] : [f(0.5), f(0.2), f(0.8), f(0, H / 2), f(1, H / 2)], { cls: 'tq', dir: debajo ? [0, 1] : sesgo ? u : [0, -1], prio: 3, sep: 4, corto: entero ? null : c.nombre }); }
 }
 /** Lado libre de una barra vertical con carga vertical: el contrario al resto de la carga. */
 export const ladoLibre = (x, pts) => (x > pts.reduce((s, p) => s + p[0], 0) / pts.length + 1 ? 1 : -1);
