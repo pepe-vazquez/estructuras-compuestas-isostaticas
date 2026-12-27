@@ -18,7 +18,7 @@ export function porque(M, p, e0) {
 }
 const lectura = (M, p, dos = false) => { const d = M.sol.inc.get(p.incognita); return d ? tx.lectura(d, p.valor, dos) : ''; };
 const conUnidad = p => p.despeje + (p.valor ? ' ' + unidadDe(p.incognita) : '');
-const plegado = (M, clave, cuerpo) => `<details class="ops" data-k="${esc(clave)}" ${M.abiertos.has(clave) ? 'open' : ''}><summary>${t('Ver operaciones')}</summary>${cuerpo}</details>`;
+const plegado = (M, clave, cuerpo) => `<details class="ops" data-k="${esc(clave)}" ${M.abiertos.has(clave) ? 'open' : ''}><summary>${t('Mira las operaciones')}</summary>${cuerpo}</details>`;
 
 /** Con letras y, si ya hay algo conocido, con números. */
 export const planteada = p => eq(p.letras) + (p.numeros !== p.letras ? eq(p.numeros) : '');

@@ -36,5 +36,5 @@ export function clavesPagina() {
   return out;
 }
 const PROPIOS = [/^v\d/, /^(ETSAC|Universidade da Coruña|Fab Academy: .*|Pepe Vázquez-Rodríguez © \d+)$/]; // no se traducen
-export const claves = () => new Set([...archivos().flatMap(clavesDe), ...ejercicios.flatMap(textosDe), ...clavesPagina(), 'Ver', 'Ocultar'].filter(k => !PROPIOS.some(r => r.test(k))));
+export const claves = () => new Set([...archivos().flatMap(clavesDe), ...ejercicios.flatMap(textosDe), ...clavesPagina(), 'Mira', 'Oculta'].filter(k => !PROPIOS.some(r => r.test(k))));
 if (process.argv[1]?.endsWith('claves.mjs')) for (const k of claves()) console.log(JSON.stringify(k));

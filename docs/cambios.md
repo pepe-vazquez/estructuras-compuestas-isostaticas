@@ -1,5 +1,10 @@
 # Cambios
 
+## Preguntas en las decisiones e imperativos en los botones (27-12-2026)
+- La tira de cada paso pregunta: «¿Qué conviene aislar?», «¿Qué ecuación conviene plantear?» y «¿Cómo se resuelve?». El título de la primera etapa dice lo que se puede pulsar.
+- Los botones de acción van en imperativo en los tres idiomas. «Modo oscuro» y la vuelta al portal no cambian, porque son comunes a todas las aplicaciones.
+- El selector pregunta «¿Qué quieres resolver?». Las explicaciones, el cálculo y el recorrido no cambian.
+
 ## Terminología común en los tres idiomas (27-12-2026)
 - Inglés: «barra quebrada» es *cranked member* (antes *broken*) y el voladizo que sobresale de un apoyo, *overhang*. *Cantilever* queda para la ménsula. *Carriage* se mantiene para el carrito entre dos barras.
 - Gallego: «deslizadera» es *deslizadeira* (antes *corredoira*).

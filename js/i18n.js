@@ -61,7 +61,7 @@ export const alCambiar = f => avisos.push(f);
 function pintar() {
   doc.documentElement.lang = IDIOMAS[L].html; if (!ORIG.has(doc)) ORIG.set(doc, doc.title); doc.title = t(ORIG.get(doc)); aplicar();
   doc.querySelectorAll('#lsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
-  for (const [v, s] of [['--ver', t('Ver')], ['--ocultar', t('Ocultar')]]) doc.documentElement.style.setProperty(v, JSON.stringify(s)); // los escribe la hoja de estilo
+  for (const [v, s] of [['--ver', t('Mira')], ['--ocultar', t('Oculta')]]) doc.documentElement.style.setProperty(v, JSON.stringify(s)); // los escribe la hoja de estilo
 }
 export function setLang(l) {
   if (!Object.hasOwn(IDIOMAS, l) || l === L) return;

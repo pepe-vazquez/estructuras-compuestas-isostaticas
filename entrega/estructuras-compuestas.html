@@ -48,7 +48,7 @@ html{overflow-anchor:none}.plano{display:grid;grid-template-columns:clamp(370px,
 .izq{position:sticky;top:calc(var(--techo,0px) + 12px);align-self:start;max-height:calc(100vh - var(--techo,0px) - 24px);overflow:auto}.izq>p{font-size:15px;color:var(--mut)}
 .arriba{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}.arriba label{flex:1 1 260px;font-weight:500;font-size:14px;color:var(--mut)}select{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;text-overflow:ellipsis}
 #cuerpo section{margin-top:18px}.cabl{display:flex;justify-content:space-between;align-items:center}.cabl h3{margin:0}
-.hecho{border-top:1px solid var(--line)}.hecho>summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;list-style:none}.hecho>summary::-webkit-details-marker{display:none}.hecho>summary::after{content:var(--ver,"Ver");margin-left:auto;color:var(--p);font-size:14px}.hecho[open]>summary::after{content:var(--ocultar,"Ocultar")}.hecho[open]{padding-bottom:18px}.da{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;color:var(--kn)}
+.hecho{border-top:1px solid var(--line)}.hecho>summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;list-style:none}.hecho>summary::-webkit-details-marker{display:none}.hecho>summary::after{content:var(--ver,"Mira");margin-left:auto;color:var(--p);font-size:14px}.hecho[open]>summary::after{content:var(--ocultar,"Oculta")}.hecho[open]{padding-bottom:18px}.da{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;color:var(--kn)}
 .n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--panel);font-size:14px;font-weight:700}
 #mesa{border:1.5px solid var(--p);border-radius:12px;padding:16px 18px 18px;min-height:calc(100vh - 330px)}#mesa header{display:flex;align-items:center;gap:10px;margin-bottom:12px}#mesa header h2{margin:0}#mesa header .n{background:var(--p);color:var(--bg)}
 .tres{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.tres li{padding:3px 12px;border-radius:14px;font-size:14px;color:var(--mut);background:var(--panel)}.tres li.si{color:var(--ok)}.tres li[aria-current]{background:var(--p);color:var(--bg);font-weight:500}
@@ -238,19 +238,19 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
   </aside>
   <div id="der">
     <div class="arriba">
-      <label>Qué se resuelve <select id="pide" data-no-t></select></label>
-      <span class="bar"><button type="button" class="btn" id="todo">Resolver hasta el final</button><button type="button" class="btn" id="cero">Empezar de nuevo</button></span>
+      <label>¿Qué quieres resolver? <select id="pide" data-no-t></select></label>
+      <span class="bar"><button type="button" class="btn" id="todo">Resuelve hasta el final</button><button type="button" class="btn" id="cero">Empieza de nuevo</button></span>
     </div>
     <p id="fallo" class="fallo" role="alert" hidden>Los dos cálculos de la aplicación no coinciden en este ejercicio, así que la resolución no se muestra. Avisa a tu profesor.</p>
     <div id="cuerpo">
       <section id="lista" aria-label="Pasos resueltos" hidden>
-        <div class="cabl"><h3>Lo ya resuelto</h3><button type="button" class="lnk" id="abre" data-no-t>Desplegar todo</button></div>
+        <div class="cabl"><h3>Lo ya resuelto</h3><button type="button" class="lnk" id="abre" data-no-t>Despliega todo</button></div>
         <ol id="hechos" data-no-t></ol>
       </section>
       <section id="mesa" data-no-t aria-label="Paso en curso"></section>
       <div id="barra">
         <p id="guia" data-no-t></p><p id="falta" data-no-t></p>
-        <div class="bar"><button type="button" class="btn" id="ver" aria-expanded="false" aria-controls="flota" data-no-t>Enunciado</button><button type="button" class="btn" id="atras">Deshacer</button><button type="button" class="btn pri" id="sig" data-no-t>Siguiente</button></div>
+        <div class="bar"><button type="button" class="btn" id="ver" aria-expanded="false" aria-controls="flota" data-no-t>Mira el enunciado</button><button type="button" class="btn" id="atras">Deshaz</button><button type="button" class="btn pri" id="sig" data-no-t>Siguiente</button></div>
       </div>
     </div>
   </div>
@@ -1013,48 +1013,47 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "{0}, por sustitución": "{0}, por substitución",
     "{0}: se despeja {1}": "{0}: despéxase {1}",
     "{0}, con la sustitución": "{0}, coa substitución",
-    "Plegar todo": "Pregar todo",
-    "Desplegar todo": "Despregar todo",
-    "Ver {0}": "Ver {0}",
-    "Elegir qué aíslas ahora": "Elixir que illas agora",
-    "Ver qué conviene aislar": "Ver que convén illar",
-    "Elegir qué aíslas": "Elixir que illas",
+    "Pliega todo": "Prega todo",
+    "Despliega todo": "Desprega todo",
+    "Mira {0}": "Mira {0}",
+    "Elige qué aislar": "Elixe que illar",
+    "Mira qué conviene aislar": "Mira que convén illar",
     "Antes de cortar el cable hay que saber dónde está su punto más bajo.": "Antes de cortar o cable hai que saber onde está o seu punto máis baixo.",
     "Ya se conocen todas las fuerzas que hacen falta.": "Xa se coñecen todas as forzas que fan falta.",
     "Pulsa en el dibujo lo que quieras aislar. Si dudas, pulsa el botón.": "Preme no debuxo o que queiras illar. Se dubidas, preme o botón.",
-    "Resolver {0}": "Resolver {0}",
+    "Resuelve {0}": "Resolve {0}",
     "Despeja {0} en tu cuaderno y compruébalo.": "Despexa {0} no teu caderno e compróbao.",
-    "Resolver por sustitución": "Resolver por substitución",
+    "Resuelve por sustitución": "Resolve por substitución",
     "Las dos ecuaciones tienen las mismas dos incógnitas. Inténtalo antes en tu cuaderno.": "As dúas ecuacións teñen as mesmas dúas incógnitas. Inténtao antes no teu caderno.",
-    "Despejar {0} en función de {1}": "Despexar {0} en función de {1}",
+    "Despeja {0} en función de {1}": "Despexa {0} en función de {1}",
     "Después se sustituye en una ecuación {0}.": "Despois substitúese nunha ecuación {0}.",
-    "Ver qué ecuación conviene": "Ver que ecuación convén",
+    "Mira qué ecuación conviene": "Mira que ecuación convén",
     "Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.": "Preme unha ecuación para vela e outra vez para ocultala. Se dubidas, preme o botón.",
-    "Ver qué otra ecuación conviene": "Ver que outra ecuación convén",
-    "Cortar el cable en {0}": "Cortar o cable en {0}",
+    "Mira qué otra ecuación conviene": "Mira que outra ecuación convén",
+    "Corta el cable en {0}": "Corta o cable en {0}",
     "Falta una ecuación: {0}.": "Falta unha ecuación: {0}.",
     "Aquí ya no hace falta nada más.": "Aquí xa non fai falta nada máis.",
     "Tiempos del paso": "Tempos do paso",
-    "Elige la ecuación": "Elixe a ecuación",
-    "Resuelve": "Resolve",
-    "Volver al dibujo para elegir": "Volver ao debuxo para elixir",
+    "¿Qué ecuación conviene plantear?": "Que ecuación convén formular?",
+    "¿Cómo se resuelve?": "Como se resolve?",
+    "Vuelve al dibujo para elegir": "Volve ao debuxo para elixir",
     "Antes de empezar": "Antes de empezar",
     "Ecuaciones terminadas": "Ecuacións rematadas",
     "Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo.": "Os dous extremos do cable non están á mesma altura. Antes de illar nada, hai que saber a que distancia queda o punto máis baixo.",
     "Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es {0}.": "Xa se coñecen todas as forzas que fan falta. O seguinte é {0}.",
-    "¿Qué aíslas?": "Que illas?",
+    "¿Qué conviene aislar?": "Que convén illar?",
     "Ahora tienes {0}.": "Agora tes {0}.",
-    "Seguir con esa elección": "Seguir con esa elección",
+    "Sigue con esa elección": "Segue con esa elección",
     "Ecuaciones: pulsa para verla, y otra vez para ocultarla": "Ecuacións: preme para vela, e outra vez para ocultala",
     "resuelta": "resolta",
-    "Ver en el dibujo": "Ver no debuxo",
+    "Mira el dibujo": "Mira o debuxo",
     "Todavía no hay ninguna ecuación a la vista.": "Aínda non hai ningunha ecuación á vista.",
     "Estas dos ecuaciones tienen las mismas dos incógnitas, {0}. Sola, ninguna se puede resolver; juntas, sí, por sustitución.": "Estas dúas ecuacións teñen as mesmas dúas incógnitas, {0}. Soa, ningunha se pode resolver; xuntas, si, por substitución.",
     "Falta sustituir {0} en otra ecuación.": "Falta substituír {0} noutra ecuación.",
     "{0} queda por conocer {1}.": "{0} queda por coñecer {1}.",
     "{0} quedan por conocer {1}.": "{0} quedan por coñecer {1}.",
     "{0} ya se conoce todo.": "{0} xa se coñece todo.",
-    "Cambiar de elección": "Cambiar de elección",
+    "Cambia de elección": "Cambia de elección",
     "El ejercicio está resuelto.": "O exercicio está resolto.",
     "La pregunta está resuelta.": "A pregunta está resolta.",
     "Arriba tienes todos los pasos: pulsa cualquiera para abrirlo.": "Arriba tes todos os pasos: preme calquera para abrilo.",
@@ -1063,8 +1062,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "No queda nada por resolver.": "Non queda nada por resolver.",
     "Resuelto": "Resolto",
     "los tramos {0}": "os tramos {0}",
-    "Enunciado": "Enunciado",
-    "Ocultar": "Ocultar",
+    "Mira el enunciado": "Mira o enunciado",
+    "Oculta el enunciado": "Oculta o enunciado",
     "todo conocido": "todo coñecido",
     "Nudos {0}": "Nós {0}",
     "la celosía": "a celosía",
@@ -1240,7 +1239,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "corte {0}": "corte {0}",
     "cable cortado en {0}, {1}": "cable cortado en {0}, {1}",
     "corte {0}: {1}": "corte {0}: {1}",
-    "Ver operaciones": "Ver operacións",
+    "Mira las operaciones": "Mira as operacións",
     "Tiene dos incógnitas, {0}. Se despeja {1} para sustituirla en otra ecuación que tenga esas mismas dos.": "Ten dúas incógnitas, {0}. Despéxase {1} para substituíla noutra ecuación que teña esas mesmas dúas.",
     "{0} ya estaban en función de {1}. Con ese valor se obtienen:": "{0} xa estaban en función de {1}. Con ese valor obtéñense:",
     "{0} ya estaba en función de {1}. Con ese valor se obtiene:": "{0} xa estaba en función de {1}. Con ese valor obtense:",
@@ -1319,9 +1318,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Desnivel (m)": "Desnivel (m)",
     "Punto": "Punto",
     "Horizontal (kN)": "Horizontal (kN)",
-    "Ampliar dibujo": "Ampliar debuxo",
+    "Amplía el dibujo": "Amplía o debuxo",
     "Deslízalo hacia los lados.": "Deslízao cara aos lados.",
-    "Ver entero": "Ver enteiro",
+    "Mira el dibujo entero": "Mira o debuxo enteiro",
     "Modo claro": "Modo claro",
     "Modo oscuro": "Modo escuro",
     "Cambiar a modo claro": "Cambiar a modo claro",
@@ -1556,14 +1555,15 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Grupo de innovación educativa: Diseño de Estructuras Arquitectónicas. Escuela Técnica Superior de Arquitectura. Universidade da Coruña. Diciembre 2026.": "Grupo de innovación educativa: Deseño de Estruturas Arquitectónicas. Escola Técnica Superior de Arquitectura. Universidade da Coruña. Decembro 2026.",
     "Estructuras compuestas isostáticas.": "Estruturas compostas isostáticas.",
     "Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.": "Vinte e oito exercicios preparados: separa cada estrutura, elixe as ecuacións e segue a resolución paso a paso, coa comprobación e os diagramas.",
-    "Qué se resuelve": "Que se resolve",
-    "Resolver hasta el final": "Resolver ata o final",
-    "Empezar de nuevo": "Empezar de novo",
+    "¿Qué quieres resolver?": "Que queres resolver?",
+    "Resuelve hasta el final": "Resolve ata o final",
+    "Empieza de nuevo": "Empeza de novo",
     "Los dos cálculos de la aplicación no coinciden en este ejercicio, así que la resolución no se muestra. Avisa a tu profesor.": "Os dous cálculos da aplicación non coinciden neste exercicio, así que a resolución non se mostra. Avisa ao teu profesor.",
     "Lo ya resuelto": "O xa resolto",
-    "Deshacer": "Desfacer",
+    "Deshaz": "Desfai",
     "Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.": "Licenza MIT. Os logotipos institucionais pertencen aos seus respectivos titulares e non están incluídos nesta licenza.",
-    "Ver": "Ver"
+    "Mira": "Mira",
+    "Oculta": "Oculta"
   };
 
   // js/idiomas/en.js
@@ -1579,48 +1579,47 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "{0}, por sustitución": "{0}, by substitution",
     "{0}: se despeja {1}": "{0}: solve for {1}",
     "{0}, con la sustitución": "{0}, with the substitution",
-    "Plegar todo": "Collapse all",
-    "Desplegar todo": "Expand all",
-    "Ver {0}": "Show {0}",
-    "Elegir qué aíslas ahora": "Choose what to isolate",
-    "Ver qué conviene aislar": "Show what to isolate",
-    "Elegir qué aíslas": "Choose what to isolate",
+    "Pliega todo": "Collapse all",
+    "Despliega todo": "Expand all",
+    "Mira {0}": "Show {0}",
+    "Elige qué aislar": "Choose what to isolate",
+    "Mira qué conviene aislar": "Show what to isolate",
     "Antes de cortar el cable hay que saber dónde está su punto más bajo.": "Before cutting the cable you need to know where its lowest point is.",
     "Ya se conocen todas las fuerzas que hacen falta.": "All the forces needed are now known.",
     "Pulsa en el dibujo lo que quieras aislar. Si dudas, pulsa el botón.": "Press what you want to isolate in the drawing. If in doubt, press the button.",
-    "Resolver {0}": "Solve {0}",
+    "Resuelve {0}": "Solve {0}",
     "Despeja {0} en tu cuaderno y compruébalo.": "Solve for {0} in your notebook and check it.",
-    "Resolver por sustitución": "Solve by substitution",
+    "Resuelve por sustitución": "Solve by substitution",
     "Las dos ecuaciones tienen las mismas dos incógnitas. Inténtalo antes en tu cuaderno.": "Both equations have the same two unknowns. Try it first in your notebook.",
-    "Despejar {0} en función de {1}": "Solve for {0} in terms of {1}",
+    "Despeja {0} en función de {1}": "Solve for {0} in terms of {1}",
     "Después se sustituye en una ecuación {0}.": "It is then substituted into an equation {0}.",
-    "Ver qué ecuación conviene": "Show which equation to use",
+    "Mira qué ecuación conviene": "Show which equation to use",
     "Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.": "Press an equation to show it and press it again to hide it. If in doubt, press the button.",
-    "Ver qué otra ecuación conviene": "Show which other equation to use",
-    "Cortar el cable en {0}": "Cut the cable at {0}",
+    "Mira qué otra ecuación conviene": "Show which other equation to use",
+    "Corta el cable en {0}": "Cut the cable at {0}",
     "Falta una ecuación: {0}.": "One equation is missing: {0}.",
     "Aquí ya no hace falta nada más.": "Nothing else is needed here.",
     "Tiempos del paso": "Stages of the step",
-    "Elige la ecuación": "Choose the equation",
-    "Resuelve": "Solve",
-    "Volver al dibujo para elegir": "Go back to the drawing to choose",
+    "¿Qué ecuación conviene plantear?": "Which equation should you use?",
+    "¿Cómo se resuelve?": "How do you solve it?",
+    "Vuelve al dibujo para elegir": "Go back to the drawing to choose",
     "Antes de empezar": "Before you start",
     "Ecuaciones terminadas": "Equations finished",
     "Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo.": "The two ends of the cable are not at the same height. Before isolating anything, you need to know how far away the lowest point is.",
     "Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es {0}.": "All the forces needed are now known. Next comes {0}.",
-    "¿Qué aíslas?": "What do you isolate?",
+    "¿Qué conviene aislar?": "What should you isolate?",
     "Ahora tienes {0}.": "You now have {0}.",
-    "Seguir con esa elección": "Continue with that choice",
+    "Sigue con esa elección": "Continue with that choice",
     "Ecuaciones: pulsa para verla, y otra vez para ocultarla": "Equations: press to show one, and press again to hide it",
     "resuelta": "solved",
-    "Ver en el dibujo": "Show in the drawing",
+    "Mira el dibujo": "Show in the drawing",
     "Todavía no hay ninguna ecuación a la vista.": "No equation is shown yet.",
     "Estas dos ecuaciones tienen las mismas dos incógnitas, {0}. Sola, ninguna se puede resolver; juntas, sí, por sustitución.": "These two equations have the same two unknowns, {0}. Neither can be solved on its own; together they can, by substitution.",
     "Falta sustituir {0} en otra ecuación.": "{0} still has to be substituted into another equation.",
     "{0} queda por conocer {1}.": "{0}, {1} is still unknown.",
     "{0} quedan por conocer {1}.": "{0}, {1} are still unknown.",
     "{0} ya se conoce todo.": "{0}, everything is now known.",
-    "Cambiar de elección": "Change choice",
+    "Cambia de elección": "Change choice",
     "El ejercicio está resuelto.": "The exercise is solved.",
     "La pregunta está resuelta.": "The question is solved.",
     "Arriba tienes todos los pasos: pulsa cualquiera para abrirlo.": "All the steps are above: press any of them to open it.",
@@ -1629,8 +1628,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "No queda nada por resolver.": "There is nothing left to solve.",
     "Resuelto": "Solved",
     "los tramos {0}": "segments {0}",
-    "Enunciado": "Statement",
-    "Ocultar": "Hide",
+    "Mira el enunciado": "Show statement",
+    "Oculta el enunciado": "Hide statement",
     "todo conocido": "everything known",
     "Nudos {0}": "Joints {0}",
     "la celosía": "the truss",
@@ -1806,7 +1805,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "corte {0}": "cut {0}",
     "cable cortado en {0}, {1}": "cable cut at {0}, {1}",
     "corte {0}: {1}": "cut {0}: {1}",
-    "Ver operaciones": "Show working",
+    "Mira las operaciones": "Show working",
     "Tiene dos incógnitas, {0}. Se despeja {1} para sustituirla en otra ecuación que tenga esas mismas dos.": "It has two unknowns, {0}. Solve for {1} and substitute it into another equation that has the same two.",
     "{0} ya estaban en función de {1}. Con ese valor se obtienen:": "{0} were already in terms of {1}. With that value we obtain:",
     "{0} ya estaba en función de {1}. Con ese valor se obtiene:": "{0} was already in terms of {1}. With that value we obtain:",
@@ -1885,9 +1884,9 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Desnivel (m)": "Difference in height (m)",
     "Punto": "Point",
     "Horizontal (kN)": "Horizontal (kN)",
-    "Ampliar dibujo": "Enlarge drawing",
+    "Amplía el dibujo": "Enlarge drawing",
     "Deslízalo hacia los lados.": "Slide it sideways.",
-    "Ver entero": "Show whole",
+    "Mira el dibujo entero": "Show whole",
     "Modo claro": "Light mode",
     "Modo oscuro": "Dark mode",
     "Cambiar a modo claro": "Switch to light mode",
@@ -2122,14 +2121,15 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     "Grupo de innovación educativa: Diseño de Estructuras Arquitectónicas. Escuela Técnica Superior de Arquitectura. Universidade da Coruña. Diciembre 2026.": "Educational innovation group: Design of Architectural Structures. School of Architecture. Universidade da Coruña. December 2026.",
     "Estructuras compuestas isostáticas.": "Statically determinate compound structures.",
     "Veintiocho ejercicios preparados: separa cada estructura, elige las ecuaciones y sigue la resolución paso a paso, con la comprobación y los diagramas.": "Twenty-eight ready-made exercises: split each structure, choose the equations and follow the solution step by step, with the check and the diagrams.",
-    "Qué se resuelve": "What to solve",
-    "Resolver hasta el final": "Solve to the end",
-    "Empezar de nuevo": "Start again",
+    "¿Qué quieres resolver?": "What do you want to solve?",
+    "Resuelve hasta el final": "Solve to the end",
+    "Empieza de nuevo": "Start again",
     "Los dos cálculos de la aplicación no coinciden en este ejercicio, así que la resolución no se muestra. Avisa a tu profesor.": "The app's two calculations do not agree in this exercise, so the solution is not shown. Please tell your lecturer.",
     "Lo ya resuelto": "Already solved",
-    "Deshacer": "Undo",
+    "Deshaz": "Undo",
     "Licencia MIT. Los logotipos institucionales pertenecen a sus respectivos titulares y no están incluidos en esta licencia.": "MIT licence. The institutional logos belong to their respective owners and are not covered by this licence.",
-    "Ver": "Show"
+    "Mira": "Show",
+    "Oculta": "Hide"
   };
 
   // js/i18n.js
@@ -2200,7 +2200,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     doc.title = t(ORIG.get(doc));
     aplicar();
     doc.querySelectorAll("#lsw button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
-    for (const [v, s2] of [["--ver", t("Ver")], ["--ocultar", t("Ocultar")]]) doc.documentElement.style.setProperty(v, JSON.stringify(s2));
+    for (const [v, s2] of [["--ver", t("Mira")], ["--ocultar", t("Oculta")]]) doc.documentElement.style.setProperty(v, JSON.stringify(s2));
   }
   function setLang(l) {
     if (!Object.hasOwn(IDIOMAS, l) || l === L) return;
@@ -4464,7 +4464,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
     return d ? lectura(d, p.valor, dos) : "";
   };
   var conUnidad = (p) => p.despeje + (p.valor ? " " + unidadDe(p.incognita) : "");
-  var plegado = (M, clave2, cuerpo) => `<details class="ops" data-k="${esc(clave2)}" ${M.abiertos.has(clave2) ? "open" : ""}><summary>${t("Ver operaciones")}</summary>${cuerpo}</details>`;
+  var plegado = (M, clave2, cuerpo) => `<details class="ops" data-k="${esc(clave2)}" ${M.abiertos.has(clave2) ? "open" : ""}><summary>${t("Mira las operaciones")}</summary>${cuerpo}</details>`;
   var planteada = (p) => eq(p.letras) + (p.numeros !== p.letras ? eq(p.numeros) : "");
   function resuelta(M, p, e0) {
     const l = p.letras === `${p.incognita} = 0` ? "" : planteada(p), ops = p.operada !== p.numeros && p.operada !== conUnidad(p) ? plegado(M, "op" + p.id, eq(p.operada)) : "", nota = lectura2(M, p);
@@ -4761,14 +4761,14 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
 
   // js/vista/figura.js
   var LEGIBLE = 450;
-  var ampliar = (o) => o.ancho > LEGIBLE ? `<div class="amp"><button type="button" class="lnk" data-ampliar aria-pressed="false">${t("Ampliar dibujo")}</button> <span>${t("Deslízalo hacia los lados.")}</span></div>` : "";
+  var ampliar = (o) => o.ancho > LEGIBLE ? `<div class="amp"><button type="button" class="lnk" data-ampliar aria-pressed="false">${t("Amplía el dibujo")}</button> <span>${t("Deslízalo hacia los lados.")}</span></div>` : "";
   var figura = (o, sitio = 1e9) => `<figure class="fig${o.ancho * 0.7 > sitio ? " larga" : ""}">${o.svg}${ampliar(o)}</figure>`;
   function escuchaAmpliar(doc2) {
     doc2.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-ampliar]");
       if (!b) return;
       const f = b.closest(".amp").previousElementSibling.parentElement, si = f.classList.toggle("grande");
-      b.textContent = si ? t("Ver entero") : t("Ampliar dibujo");
+      b.textContent = si ? t("Mira el dibujo entero") : t("Amplía el dibujo");
       b.setAttribute("aria-pressed", si);
     });
   }
@@ -5052,7 +5052,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         return `<li><details class="hecho" data-k="${k}" ${ab ? "open" : ""}><summary><span class="n">${i + 1}</span><b>${html(S ? nombreParte(S) : mayus2(sinArticulo(nombreExtra(g2.x))))}</b><span class="da">${html(da)}</span></summary>${cuerpo}</details></li>`;
       }).join("");
       $("#lista").hidden = !G2.length;
-      $("#abre").textContent = abiertos === G2.length ? t("Plegar todo") : t("Desplegar todo");
+      $("#abre").textContent = abiertos === G2.length ? t("Pliega todo") : t("Despliega todo");
       return G2.length;
     }
     const mesaExtra = () => est.desde < est.pasos.length && esExtra(est.pasos[est.desde]) ? est.pasos[est.desde] : null;
@@ -5069,31 +5069,31 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       return !f.rel.size && pide.every((i) => f.valores.has(i));
     };
     function accion(e, v) {
-      const n = pendiente(), sig = n && (esExtra(n) ? { txt: t`Ver ${nombreExtra(n)}`, fn: () => muestraExtra(n) } : { txt: v.S ? t("Elegir qué aíslas ahora") : t("Ver qué conviene aislar"), fn: () => v.S ? otraParte() : elige2(solidoDe(n)) });
-      if (mesaExtra()) return !n ? null : esExtra(n) ? sig : { txt: t("Elegir qué aíslas"), fn: otraParte };
+      const n = pendiente(), sig = n && (esExtra(n) ? { txt: t`Mira ${nombreExtra(n)}`, fn: () => muestraExtra(n) } : { txt: v.S ? t("Elige qué aislar") : t("Mira qué conviene aislar"), fn: () => v.S ? otraParte() : elige2(solidoDe(n)) });
+      if (mesaExtra()) return !n ? null : esExtra(n) ? sig : { txt: t("Elige qué aislar"), fn: otraParte };
       if (!v.S) return sig && { ...sig, guia: n.startsWith("@bajo") ? t("Antes de cortar el cable hay que saber dónde está su punto más bajo.") : esExtra(n) ? t("Ya se conocen todas las fuerzas que hacen falta.") : t("Pulsa en el dibujo lo que quieras aislar. Si dudas, pulsa el botón.") };
       const r = v.planes.find((p) => p.id === est.activa && p.tipo === "resuelve") || v.planes.find((p) => p.tipo === "resuelve");
-      if (r) return { txt: t`Resolver ${sinCero(r.titulo)}`, fn: () => resuelve([r.id]), guia: t`Despeja ${r.incognita} en tu cuaderno y compruébalo.` };
-      if (v.pareja) return { txt: t("Resolver por sustitución"), fn: () => resuelve([v.pareja[0] + "~", v.pareja[1]]), guia: t("Las dos ecuaciones tienen las mismas dos incógnitas. Inténtalo antes en tu cuaderno.") };
+      if (r) return { txt: t`Resuelve ${sinCero(r.titulo)}`, fn: () => resuelve([r.id]), guia: t`Despeja ${r.incognita} en tu cuaderno y compruébalo.` };
+      if (v.pareja) return { txt: t("Resuelve por sustitución"), fn: () => resuelve([v.pareja[0] + "~", v.pareja[1]]), guia: t("Las dos ecuaciones tienen las mismas dos incógnitas. Inténtalo antes en tu cuaderno.") };
       const sola = v.planes.find((p) => p.id === est.activa && sirveSola(p, e)) || v.planes.find((p) => sirveSola(p, e));
       if (sola) {
         const q = M.R.aplicar(sola.id, e, { relacionar: true }).paso;
-        return { txt: t`Despejar ${q.incognita} en función de ${q.de}`, fn: () => resuelve([sola.id + "~"]), guia: t`Después se sustituye en una ecuación ${de(M.sol.por(solidoDe(M.R.socia(sola.id, e))))}.` };
+        return { txt: t`Despeja ${q.incognita} en función de ${q.de}`, fn: () => resuelve([sola.id + "~"]), guia: t`Después se sustituye en una ecuación ${de(M.sol.por(solidoDe(M.R.socia(sola.id, e))))}.` };
       }
       const lado2 = v.S.tipo === "corte-cable" && !v.hechas.length && !v.libres.length && M.R.posibles(v.S).find((q) => sirveSola(M.R.plantear(q.id, e), e));
-      if (lado2) return { txt: t("Ver qué ecuación conviene"), fn: () => muestra(lado2.id), guia: t("Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.") };
+      if (lado2) return { txt: t("Mira qué ecuación conviene"), fn: () => muestra(lado2.id), guia: t("Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.") };
       if (n && !esExtra(n) && solidoDe(n) === est.parte) {
         const i = v.libres.includes(limpio(n)) ? limpio(M.ej.camino[M.ej.camino.indexOf(n) + 1]) : limpio(n);
-        return { txt: v.hechas.length || v.libres.length ? t("Ver qué otra ecuación conviene") : t("Ver qué ecuación conviene"), fn: () => muestra(i), guia: t("Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.") };
+        return { txt: v.hechas.length || v.libres.length ? t("Mira qué otra ecuación conviene") : t("Mira qué ecuación conviene"), fn: () => muestra(i), guia: t("Pulsa una ecuación para verla y otra vez para ocultarla. Si dudas, pulsa el botón.") };
       }
       if (!n) return null;
       const C = !esExtra(n) && e.rel.size && M.sol.por(solidoDe(n));
-      if (C && C.tipo === "corte-cable" && v.S.tipo === "cable") return { txt: t`Cortar el cable en ${C.corte.punto}`, fn: () => elige2(C.id), guia: t`Falta una ecuación: ${faltaCable(v.S.corteEn)}.` };
-      return v.hechas.length || esExtra(n) ? { ...sig, guia: t("Aquí ya no hace falta nada más.") } : { txt: t("Ver qué conviene aislar"), fn: () => elige2(solidoDe(n)), guia: caminoSigue(M.sol.por(solidoDe(n))) };
+      if (C && C.tipo === "corte-cable" && v.S.tipo === "cable") return { txt: t`Corta el cable en ${C.corte.punto}`, fn: () => elige2(C.id), guia: t`Falta una ecuación: ${faltaCable(v.S.corteEn)}.` };
+      return v.hechas.length || esExtra(n) ? { ...sig, guia: t("Aquí ya no hace falta nada más.") } : { txt: t("Mira qué conviene aislar"), fn: () => elige2(solidoDe(n)), guia: caminoSigue(M.sol.por(solidoDe(n))) };
     }
     function mesa(e, n0) {
       const x2 = mesaExtra(), v = mirada(e), a2 = accion(e, v), n = pendiente(), num = n0 + 1, S = v.S, falta = [...new Set(activas().flatMap(pideDe))].filter((i) => !e.valores.has(i)), luego = activas().flatMap(extras2).filter((q) => !est.pasos.includes(q));
-      const marcha = (i) => `<ol class="tres" aria-label="${t("Tiempos del paso")}">${[elige(M.sol), t("Elige la ecuación"), t("Resuelve")].map((s2, j) => `<li ${j === i ? 'aria-current="step"' : ""} class="${j < i ? "si" : ""}">${j || !i ? s2 : `<button type="button" id="paso1" title="${t("Volver al dibujo para elegir")}">${s2}</button>`}</li>`).join("")}</ol>`;
+      const marcha = (i) => `<ol class="tres" aria-label="${t("Tiempos del paso")}">${[t("¿Qué conviene aislar?"), t("¿Qué ecuación conviene plantear?"), t("¿Cómo se resuelve?")].map((s2, j) => `<li ${j === i ? 'aria-current="step"' : ""} class="${j < i ? "si" : ""}">${j || !i ? s2 : `<button type="button" id="paso1" title="${t("Vuelve al dibujo para elegir")}">${s2}</button>`}</li>`).join("")}</ol>`;
       let h2 = "", c = "";
       if (x2) {
         h2 = mayus2(sinArticulo(nombreExtra(x2)));
@@ -5107,8 +5107,8 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
         c = `<p>${antes ? t("Los dos extremos del cable no están a la misma altura. Antes de aislar nada, hay que saber a qué distancia queda el punto más bajo.") : t`Ya se conocen todas las fuerzas que hacen falta. Lo siguiente es ${html(nombreExtra(n))}.`}</p>`;
       } else if (!S) {
         const T = est.parte && M.sol.por(est.parte), w2 = anchoT(), F = figuras(M.m, M.sol), dos = $("#der").clientWidth >= 700, senala2 = w2 >= 560 && matchMedia("(hover:hover)").matches, dib = (f2, o) => despiece(M.m, M.sol, f2, { datos: (q) => ({ nombre: q.tipo === "corte" || q.tipo === "corte-cable" ? mayus2(lado(!/der$/.test(q.id))) : nombreParte(q), b: M.R.balance(q, e) }), elegida: est.parte, valor: senala2 ? val2(e) : null, ...o });
-        h2 = t("¿Qué aíslas?");
-        c = `${marcha(0)}<p>${comoElegir(M.sol)}${senala2 ? " " + alSenalar() : ""}</p>${T ? `<p class="otra">${html(t`Ahora tienes ${parte(T)}.`)} <button type="button" class="lnk" id="vuelve">${t("Seguir con esa elección")}</button></p>` : ""}${fig2(dib(F[0], { ancho: Math.min(w2, 860), breve: w2 < 560, altoMax: 290 }))}
+        h2 = elige(M.sol);
+        c = `${marcha(0)}<p>${comoElegir(M.sol)}${senala2 ? " " + alSenalar() : ""}</p>${T ? `<p class="otra">${html(t`Ahora tienes ${parte(T)}.`)} <button type="button" class="lnk" id="vuelve">${t("Sigue con esa elección")}</button></p>` : ""}${fig2(dib(F[0], { ancho: Math.min(w2, 860), breve: w2 < 560, altoMax: 290 }))}
         ${F.length > 1 ? `<div class="cortes">${F.slice(1).map((f2) => {
           const muchos = f2.grupos.filter((q) => q.S.tipo === "nudo").length > 2, a3 = dos && !muchos && !(senala2 && !f2.cable) ? (w2 - 20) / 2 : w2, o = { altoMax: muchos || senala2 && !f2.cable ? 230 : 150 };
           let d = dib(f2, { ...o, ancho: a3, breve: a3 < 380 });
@@ -5130,10 +5130,10 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
           const r = v.hechas.find((z) => z.ids.some((i) => limpio(i) === q.id));
           return `<button type="button" class="chip ec" data-ec="${esc(q.id)}" aria-pressed="${est.vistas.includes(q.id)}">${html(q.tipo === "M" ? `ΣM_${q.centro}` : q.tipo === "Fx" ? "ΣF_x" : "ΣF_y")}${r ? `<small>${t("resuelta")}</small>` : ""}</button>`;
         }).join("")}</div>
-        <div class="dos${v.hechas.some((r) => r.a) ? " ancha" : ""}"><div class="txt" id="filas">${filas.map(([, id, s2, d]) => `<article class="fila" id="f-${esc(id)}"><h4><span>${html(s2)}</span>${id !== act && !hecha?.ids.map(limpio).includes(id) ? `<button type="button" class="lnk" data-dib="${esc(id)}">${t("Ver en el dibujo")}</button>` : ""}</h4>${d}</article>`).join("") || `<p class="hueco">${t("Todavía no hay ninguna ecuación a la vista.")}</p>`}${v.pareja ? ver({ bien: true, texto: t`Estas dos ecuaciones tienen las mismas dos incógnitas, ${lista(v.planes.find((p) => p.id === v.pareja[0]).incognitas)}. Sola, ninguna se puede resolver; juntas, sí, por sustitución.` }) : ""}</div><div class="lam">${dib}</div></div>${v.hechas.length ? `<p class="otra">${v.hechas.at(-1).sola ? S.tipo === "cable" && b.inc.length - b.rango === 1 ? html(t`Falta una ecuación: ${faltaCable(S.corteEn)}.`) : t`Falta sustituir ${html(v.hechas.at(-1).b.incognita)} en otra ecuación.` : b.inc.length ? mayus2(b.inc.length === 1 ? t`${en(S)} queda por conocer ${html(b.inc[0])}.` : t`${en(S)} quedan por conocer ${html(lista(b.inc))}.`) : html(mayus2(t`${en(S)} ya se conoce todo.`))}</p>` : ""}`;
+        <div class="dos${v.hechas.some((r) => r.a) ? " ancha" : ""}"><div class="txt" id="filas">${filas.map(([, id, s2, d]) => `<article class="fila" id="f-${esc(id)}"><h4><span>${html(s2)}</span>${id !== act && !hecha?.ids.map(limpio).includes(id) ? `<button type="button" class="lnk" data-dib="${esc(id)}">${t("Mira el dibujo")}</button>` : ""}</h4>${d}</article>`).join("") || `<p class="hueco">${t("Todavía no hay ninguna ecuación a la vista.")}</p>`}${v.pareja ? ver({ bien: true, texto: t`Estas dos ecuaciones tienen las mismas dos incógnitas, ${lista(v.planes.find((p) => p.id === v.pareja[0]).incognitas)}. Sola, ninguna se puede resolver; juntas, sí, por sustitución.` }) : ""}</div><div class="lam">${dib}</div></div>${v.hechas.length ? `<p class="otra">${v.hechas.at(-1).sola ? S.tipo === "cable" && b.inc.length - b.rango === 1 ? html(t`Falta una ecuación: ${faltaCable(S.corteEn)}.`) : t`Falta sustituir ${html(v.hechas.at(-1).b.incognita)} en otra ecuación.` : b.inc.length ? mayus2(b.inc.length === 1 ? t`${en(S)} queda por conocer ${html(b.inc[0])}.` : t`${en(S)} quedan por conocer ${html(lista(b.inc))}.`) : html(mayus2(t`${en(S)} ya se conoce todo.`))}</p>` : ""}`;
       }
       const acabado = !n && !v.libres.length;
-      $("#mesa").innerHTML = `${h2 ? `<header><span class="n">${num}</span><h2 tabindex="-1">${html(h2)}</h2>${S ? '<button type="button" class="btn" id="otra">' + t("Cambiar de elección") + "</button>" : ""}</header>${c}` : ""}${acabado ? `<p class="fin" id="fin">${est.pregunta === "todo" ? t("El ejercicio está resuelto.") : t("La pregunta está resuelta.")} ${t("Arriba tienes todos los pasos: pulsa cualquiera para abrirlo.")}</p>` : ""}`;
+      $("#mesa").innerHTML = `${h2 ? `<header><span class="n">${num}</span><h2 tabindex="-1">${html(h2)}</h2>${S ? '<button type="button" class="btn" id="otra">' + t("Cambia de elección") + "</button>" : ""}</header>${c}` : ""}${acabado ? `<p class="fin" id="fin">${est.pregunta === "todo" ? t("El ejercicio está resuelto.") : t("La pregunta está resuelta.")} ${t("Arriba tienes todos los pasos: pulsa cualquiera para abrirlo.")}</p>` : ""}`;
       const f = [falta.length ? t`Por obtener: ${lista(falta)}.` : "", luego.length ? t`Después: ${lista([...new Set(resume(luego))])}.` : ""].filter(Boolean);
       $("#falta").innerHTML = html(f.join(" "));
       $("#guia").innerHTML = html(a2?.guia || (a2 || !acabado ? "" : t("No queda nada por resolver.")));
@@ -5351,7 +5351,7 @@ path.dN{fill:var(--N);stroke:var(--N)}path.dV{fill:var(--V);stroke:var(--V)}path
       }
     });
     const rotulaVer = () => {
-      $("#ver").textContent = $("#flota").hidden ? t("Enunciado") : t("Ocultar");
+      $("#ver").textContent = $("#flota").hidden ? t("Mira el enunciado") : t("Oculta el enunciado");
     };
     escuchaAmpliar(raiz);
     iniciarIdiomas($("#lsw"));
